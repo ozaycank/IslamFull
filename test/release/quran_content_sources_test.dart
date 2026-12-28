@@ -7,95 +7,73 @@ void main() {
     final sourceScreen = File(
       'lib/features/quran/presentation/screens/quran_sources_screen.dart',
     ).readAsStringSync();
-    final sourceMetadata = File(
-      'assets/data/quran/SOURCE.md',
-    ).readAsStringSync();
+    final sourceMetadata = File('assets/data/quran/SOURCE.md')
+        .readAsStringSync();
 
     expect(sourceScreen, contains('Tanzil Project'));
     expect(sourceScreen, contains('https://tanzil.net'));
-    expect(
-      sourceScreen,
-      contains('https://tanzil.net/docs/Text_License'),
-    );
+    expect(sourceScreen, contains('https://tanzil.net/docs/Text_License'));
     expect(sourceScreen, contains('CC BY 3.0'));
-    expect(
-      sourceMetadata,
-      contains('https://tanzil.net/docs/Text_License'),
-    );
+    expect(sourceMetadata, contains('https://tanzil.net/docs/Text_License'));
   });
 
-  test(
-    'Turkish translation provenance is disclosed as unverified and rights remain a release check',
-    () {
-      final metadata = File(
-        'assets/data/quran/translations/tr/SOURCE.md',
-      ).readAsStringSync();
+  test('Turkish translation provenance, version and QuranEnc policy are documented and visible in the app', () {
+    final metadata = File('assets/data/quran/translations/tr/SOURCE.md')
+        .readAsStringSync();
 
-      final sourceScreen = File(
-        'lib/features/quran/presentation/screens/quran_sources_screen.dart',
-      ).readAsStringSync();
+    final sourceScreen = File(
+      'lib/features/quran/presentation/screens/quran_sources_screen.dart',
+    ).readAsStringSync();
 
-      expect(
-        metadata,
-        contains('**Source provenance:** Not independently verified.'),
-      );
+    expect(metadata, contains('turkish_rwwad'));
+    expect(metadata, contains('V1.0.4'));
+    expect(metadata, contains('Rowad Tercüme Merkezi'));
+    expect(metadata, contains('Rowwad Translation Center'));
+    expect(metadata, contains('https://quranenc.com/tr/browse/turkish_rwwad'));
+    expect(
+      metadata,
+      contains(
+        'https://github.com/IslamHouse-API/multilingual-quran-hadith-islamic-content-database-api-hub',
+      ),
+    );
+    expect(metadata, contains('info@quranenc.com'));
+    expect(metadata, isNot(contains('Not independently verified.')));
+    expect(metadata, isNot(contains('Erhan Aktaş')));
+    expect(metadata, isNot(contains('CC BY-NC-SA 4.0')));
 
-      expect(
-        metadata,
+    expect(sourceScreen, contains('Rowad Tercüme Merkezi'));
+    expect(sourceScreen, contains('Rowwad Translation Center'));
+    expect(sourceScreen, contains('مركز رواد للترجمة'));
+    expect(sourceScreen, contains('QuranEnc.com'));
+    expect(sourceScreen, contains('V1.0.4'));
+    expect(
+      sourceScreen,
+      contains('https://quranenc.com/tr/browse/turkish_rwwad'),
+    );
+    expect(
+      sourceScreen,
+      contains(
+        'https://github.com/IslamHouse-API/multilingual-quran-hadith-islamic-content-database-api-hub',
+      ),
+    );
+    expect(sourceScreen, contains('info@quranenc.com'));
+
+    expect(sourceScreen, isNot(contains('not been independently verified')));
+    expect(
+      sourceScreen,
+      isNot(
         contains(
-            '**Translator / rights holder:** Not verified from the bundled dataset.',),
-      );
-
-      expect(
-        metadata,
-        contains('**License / redistribution:** Not verified.'),
-      );
-
-      expect(
-        metadata,
-        contains(
-            'https://quran.com/tr/bakara/26/translations/quran.tr.diyanet',),
-      );
-
-      expect(
-        sourceScreen,
-        contains('not been independently verified'),
-      );
-
-      expect(
-        sourceScreen,
-        contains(
-            'Before release, obtain and verify a license or written permission',),
-      );
-
-      expect(
-        sourceScreen,
-        contains('yayın öncesinde doğrulanmalıdır'),
-      );
-
-      expect(
-        sourceScreen,
-        contains(
-            'https://quran.com/tr/bakara/26/translations/quran.tr.diyanet',),
-      );
-
-      expect(
-        sourceScreen,
-        contains('https://quran.com/terms-and-conditions'),
-      );
-
-      expect(sourceScreen, isNot(contains('Erhan Aktaş')));
-      expect(sourceScreen, isNot(contains('CC BY-NC-SA 4.0')));
-    },
-  );
+          'https://quran.com/tr/bakara/26/translations/quran.tr.diyanet',
+        ),
+      ),
+    );
+    expect(sourceScreen, isNot(contains('Erhan Aktaş')));
+    expect(sourceScreen, isNot(contains('CC BY-NC-SA 4.0')));
+  });
 
   test('Quran sources screen is reachable from the Quran home screen', () {
-    final routes = File(
-      'lib/core/routing/app_routes.dart',
-    ).readAsStringSync();
-    final router = File(
-      'lib/core/routing/app_router.dart',
-    ).readAsStringSync();
+    final routes = File('lib/core/routing/app_routes.dart').readAsStringSync();
+    final router = File('lib/core/routing/app_router.dart').readAsStringSync();
     final home = File(
       'lib/features/quran/presentation/screens/quran_home_screen.dart',
     ).readAsStringSync();

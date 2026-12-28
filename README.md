@@ -149,10 +149,12 @@ The Arabic text source record identifies the Tanzil Project. Preserve the
 required source attribution, follow its text-usage conditions, and keep the
 visible source and license links available in the application.
 
-The Turkish translation source record identifies Erhan Aktaş and *Kerim Kur'an*,
-obtained through AçıkKuran API. The API repository lists CC BY-NC-SA 4.0 for
-the project. Before public distribution, verify that the applicable rights
-cover the exact bundled translation data and the intended distribution method.
+The Turkish translation source record identifies the Rowwad Translation Center
+team's Turkish translation (`turkish_rwwad`, version `V1.0.4`, updated
+`2025-09-28`), obtained from QuranEnc.com under the official QuranEnc /
+IslamHouse republishing policy. Preserve the unmodified text, source and
+version attribution, and review the republishing policy conditions before
+distribution.
 
 The English translation source record attributes the text to Marmaduke
 Pickthall's *The Meaning of the Glorious Koran* (1930). Verify the provenance
