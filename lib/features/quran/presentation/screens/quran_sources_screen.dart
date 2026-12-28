@@ -174,13 +174,13 @@ class _QuranSourceCopy {
             'Lisans: Creative Commons Attribution 3.0 (CC BY 3.0).',
         tanzilLinkLabel: 'Tanzil web sitesini aç',
         licenseLinkLabel: 'Tanzil lisans koşullarını aç',
-        turkishTranslationTitle: 'Turkish translation',
+        turkishTranslationTitle: 'Türkçe meal',
         turkishTranslationDescription:
-            'The provenance and translator or rights holder of the bundled dataset have not been independently verified. Representative passages match the text labeled "Turkish Translation (Diyanet)" on Quran.com; this comparison alone does not establish the dataset source or redistribution rights.',
+            'Paketlenen veri kümesinin kaynağı ve çevirmeni bağımsız olarak doğrulanmadı. Örnek bölümler Quran.com üzerinde "Turkish Translation (Diyanet)" adıyla gösterilen metinle eşleşiyor; bu karşılaştırma tek başına kaynağı veya yeniden dağıtım hakkını kanıtlamaz.',
         turkishTranslationLicense:
-            'License / redistribution: Not verified. Before release, obtain and verify a license or written permission that permits distributing the bundled translation text in this application.',
-        turkishComparisonLinkLabel: 'Open Quran.com comparison reference',
-        turkishTermsLinkLabel: 'View Quran.com terms of use',
+            'Lisans / yeniden dağıtım: Doğrulanmadı. Paketlenen meal metninin bu uygulama içinde dağıtımına izin veren lisans veya yazılı izin yayın öncesinde doğrulanmalıdır.',
+        turkishComparisonLinkLabel: 'Quran.com karşılaştırma referansını aç',
+        turkishTermsLinkLabel: 'Quran.com kullanım koşullarını aç',
         englishTranslationTitle: 'İngilizce meal',
         englishTranslationDescription:
             'Depodaki kaynak kaydı metni Marmaduke Pickthall’ın The Meaning of the Glorious Koran (1930) eserine atfediyor.',
@@ -229,13 +229,13 @@ class _QuranSourceCopy {
           'License: Creative Commons Attribution 3.0 (CC BY 3.0).',
       tanzilLinkLabel: 'Open Tanzil website',
       licenseLinkLabel: 'View Tanzil license terms',
-      turkishTranslationTitle: 'Türkçe meal',
+      turkishTranslationTitle: 'Turkish translation',
       turkishTranslationDescription:
-          'Paketlenen veri kümesinin kaynağı ve çevirmeni bağımsız olarak doğrulanmadı. Örnek bölümler Quran.com üzerinde "Turkish Translation (Diyanet)" adıyla gösterilen metinle eşleşiyor; bu karşılaştırma tek başına kaynağı veya yeniden dağıtım hakkını kanıtlamaz.',
+          'The provenance and translator or rights holder of the bundled dataset have not been independently verified. Representative passages match the text labeled "Turkish Translation (Diyanet)" on Quran.com; this comparison alone does not establish the dataset source or redistribution rights.',
       turkishTranslationLicense:
-          'Lisans / yeniden dağıtım: Doğrulanmadı. Paketlenen meal metninin bu uygulama içinde dağıtımına izin veren lisans veya yazılı izin yayın öncesinde doğrulanmalıdır.',
-      turkishComparisonLinkLabel: 'Quran.com karşılaştırma referansını aç',
-      turkishTermsLinkLabel: 'Quran.com kullanım koşullarını aç',
+          'License / redistribution: Not verified. Before release, obtain and verify a license or written permission that permits distributing the bundled translation text in this application.',
+      turkishComparisonLinkLabel: 'Open Quran.com comparison reference',
+      turkishTermsLinkLabel: 'View Quran.com terms of use',
       englishTranslationTitle: 'English translation',
       englishTranslationDescription:
           'The repository source record attributes this text to Marmaduke Pickthall’s The Meaning of the Glorious Koran (1930).',

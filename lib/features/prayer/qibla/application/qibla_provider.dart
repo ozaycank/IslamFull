@@ -116,20 +116,23 @@ String? _buildLocationName(
   PrayerLocation location,
 ) {
   final city = location.cityName.trim();
-
+  final administrativeArea = location.administrativeArea?.trim() ?? '';
   final country = location.countryName.trim();
 
-  if (city.isEmpty && country.isEmpty) {
+  final parts = <String>[
+    if (city.isNotEmpty) city,
+    if (administrativeArea.isNotEmpty &&
+        administrativeArea.toLowerCase() != city.toLowerCase())
+      administrativeArea,
+    if (country.isNotEmpty &&
+        country.toLowerCase() != city.toLowerCase() &&
+        country.toLowerCase() != administrativeArea.toLowerCase())
+      country,
+  ];
+
+  if (parts.isEmpty) {
     return null;
   }
 
-  if (city.isEmpty) {
-    return country;
-  }
-
-  if (country.isEmpty) {
-    return city;
-  }
-
-  return '$city, $country';
+  return parts.join(', ');
 }

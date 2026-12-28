@@ -9,6 +9,7 @@ class PrayerLocationModel extends PrayerLocation {
     required super.latitude,
     required super.longitude,
     required super.cityName,
+    super.administrativeArea,
     required super.countryName,
     required super.timezoneIdentifier,
   });

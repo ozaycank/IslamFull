@@ -3,6 +3,7 @@ import 'package:geocoding/geocoding.dart';
 import 'package:mocktail/mocktail.dart';
 
 import 'package:islamfull/core/base/result.dart';
+import 'package:islamfull/features/prayer/location/domain/interfaces/location_geocoding_service.dart';
 import 'package:islamfull/features/prayer/location/domain/interfaces/location_service.dart';
 import 'package:islamfull/features/prayer/location/infrastructure/datasources/geocoding_data_source.dart';
 import 'package:islamfull/features/prayer/location/infrastructure/services/location_geocoding_service_impl.dart';
@@ -22,7 +23,7 @@ void main() {
   });
 
   test(
-    'returns city and country from platform geocoding',
+    'returns city and country from platform geocoding without inventing province',
     () async {
       when(
         () => dataSource.getPlacemarks(
@@ -45,19 +46,24 @@ void main() {
 
       expect(
         result,
-        isA<Success<(String, String), LocationFailure>>(),
+        isA<Success<GeocodedLocation, LocationFailure>>(),
       );
 
       final value =
-          (result as Success<(String, String), LocationFailure>).value;
+          (result as Success<GeocodedLocation, LocationFailure>).value;
 
       expect(
-        value.$1,
+        value.city,
         'Istanbul',
       );
 
       expect(
-        value.$2,
+        value.administrativeArea,
+        isNull,
+      );
+
+      expect(
+        value.country,
         'Türkiye',
       );
     },
@@ -82,11 +88,11 @@ void main() {
 
       expect(
         result,
-        isA<ResultFailure<(String, String), LocationFailure>>(),
+        isA<ResultFailure<GeocodedLocation, LocationFailure>>(),
       );
 
       final failure =
-          (result as ResultFailure<(String, String), LocationFailure>).failure;
+          (result as ResultFailure<GeocodedLocation, LocationFailure>).failure;
 
       expect(
         failure.code,
@@ -116,11 +122,11 @@ void main() {
 
       expect(
         result,
-        isA<ResultFailure<(String, String), LocationFailure>>(),
+        isA<ResultFailure<GeocodedLocation, LocationFailure>>(),
       );
 
       final failure =
-          (result as ResultFailure<(String, String), LocationFailure>).failure;
+          (result as ResultFailure<GeocodedLocation, LocationFailure>).failure;
 
       expect(
         failure.code,
@@ -150,12 +156,12 @@ void main() {
 
       expect(
         result,
-        isA<ResultFailure<(String, String), LocationFailure>>(),
+        isA<ResultFailure<GeocodedLocation, LocationFailure>>(),
       );
     },
   );
   test(
-    'finds Malazgirt district in a later placemark after a country-only result',
+    'finds Malazgirt district and Muş province in a later placemark after a country-only result',
     () async {
       when(() => dataSource.getPlacemarks(39.15, 42.54)).thenAnswer(
         (_) async => [
@@ -170,11 +176,12 @@ void main() {
       );
 
       final result = await service.reverseGeocode(39.15, 42.54);
-      expect(result, isA<Success<(String, String), LocationFailure>>());
+      expect(result, isA<Success<GeocodedLocation, LocationFailure>>());
       final names =
-          (result as Success<(String, String), LocationFailure>).value;
-      expect(names.$1, 'Malazgirt');
-      expect(names.$2, 'Türkiye');
+          (result as Success<GeocodedLocation, LocationFailure>).value;
+      expect(names.city, 'Malazgirt');
+      expect(names.administrativeArea, 'Muş');
+      expect(names.country, 'Türkiye');
     },
   );
 
@@ -186,11 +193,36 @@ void main() {
       );
 
       final result = await service.reverseGeocode(39.0, 42.0);
-      expect(result, isA<Success<(String, String), LocationFailure>>());
+      expect(result, isA<Success<GeocodedLocation, LocationFailure>>());
       final names =
-          (result as Success<(String, String), LocationFailure>).value;
-      expect(names.$1, isEmpty);
-      expect(names.$2, 'Türkiye');
+          (result as Success<GeocodedLocation, LocationFailure>).value;
+      expect(names.city, isEmpty);
+      expect(names.administrativeArea, isNull);
+      expect(names.country, 'Türkiye');
+    },
+  );
+
+  test(
+    'skips Merkez district placeholder and retains province name',
+    () async {
+      when(() => dataSource.getPlacemarks(38.7432, 41.5064)).thenAnswer(
+        (_) async => [
+          const Placemark(
+            subAdministrativeArea: 'Merkez',
+            locality: 'Muş',
+            administrativeArea: 'Muş',
+            country: 'Türkiye',
+          ),
+        ],
+      );
+
+      final result = await service.reverseGeocode(38.7432, 41.5064);
+      expect(result, isA<Success<GeocodedLocation, LocationFailure>>());
+      final names =
+          (result as Success<GeocodedLocation, LocationFailure>).value;
+      expect(names.city, 'Muş');
+      expect(names.administrativeArea, 'Muş');
+      expect(names.country, 'Türkiye');
     },
   );
 }

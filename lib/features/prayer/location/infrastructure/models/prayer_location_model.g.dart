@@ -11,6 +11,7 @@ PrayerLocationModel _$PrayerLocationModelFromJson(Map<String, dynamic> json) =>
       latitude: (json['latitude'] as num).toDouble(),
       longitude: (json['longitude'] as num).toDouble(),
       cityName: json['cityName'] as String,
+      administrativeArea: json['administrativeArea'] as String?,
       countryName: json['countryName'] as String,
       timezoneIdentifier: json['timezoneIdentifier'] as String,
     );
@@ -21,6 +22,7 @@ Map<String, dynamic> _$PrayerLocationModelToJson(
       'latitude': instance.latitude,
       'longitude': instance.longitude,
       'cityName': instance.cityName,
+      'administrativeArea': instance.administrativeArea,
       'countryName': instance.countryName,
       'timezoneIdentifier': instance.timezoneIdentifier,
     };

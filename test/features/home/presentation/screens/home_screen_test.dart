@@ -32,17 +32,23 @@ import 'package:islamfull/features/prayer/prayer_times/domain/entities/prayer_ti
 import 'package:islamfull/features/prayer/prayer_times/domain/value_objects/prayer_name.dart';
 
 class FakeLocationNotifier extends LocationNotifier {
+  final LocationState initialState;
+
+  FakeLocationNotifier([
+    this.initialState = const LocationState(
+      status: LocationStatus.success,
+      location: PrayerLocation(
+        latitude: 41.0,
+        longitude: 28.0,
+        cityName: 'Istanbul',
+        countryName: 'Turkey',
+        timezoneIdentifier: 'Europe/Istanbul',
+      ),
+    ),
+  ]);
+
   @override
-  LocationState build() => const LocationState(
-        status: LocationStatus.success,
-        location: PrayerLocation(
-          latitude: 41.0,
-          longitude: 28.0,
-          cityName: 'Istanbul',
-          countryName: 'Turkey',
-          timezoneIdentifier: 'Europe/Istanbul',
-        ),
-      );
+  LocationState build() => initialState;
 }
 
 class FakePrayerTimesNotifier extends PrayerTimesNotifier {
@@ -141,6 +147,7 @@ void main() {
   Widget buildTestableWidget(
     Widget widget, {
     required List<Override> overrides,
+    Locale locale = const Locale('en'),
   }) {
     return ProviderScope(
       overrides: overrides,
@@ -151,16 +158,15 @@ void main() {
           GlobalWidgetsLocalizations.delegate,
           GlobalCupertinoLocalizations.delegate,
         ],
-        supportedLocales: const [
-          Locale('en'),
-        ],
-        locale: const Locale('en'),
+        supportedLocales: AppLocalizations.supportedLocales,
+        locale: locale,
         home: widget,
       ),
     );
   }
 
   List<Override> baseOverrides({
+    LocationState? locationState,
     RamadanDayState ramadanState = const RamadanDayState.outsideRamadan(),
     QurbanSeasonState qurbanState = const QurbanSeasonState.outsideSeason(),
     PrayerLiveState liveState = const PrayerLiveState(
@@ -173,7 +179,9 @@ void main() {
         FakeReligiousProgressConsentNotifier.new,
       ),
       locationNotifierProvider.overrideWith(
-        () => FakeLocationNotifier(),
+        () => locationState == null
+            ? FakeLocationNotifier()
+            : FakeLocationNotifier(locationState),
       ),
       prayerTimesNotifierProvider.overrideWith(
         () => FakePrayerTimesNotifier(),
@@ -469,6 +477,112 @@ void main() {
           find.text('Eid al-Adha · Day 2'),
           findsOneWidget,
         );
+      });
+    },
+  );
+
+  testWidgets(
+    'Home displays district, province, and country for Malazgirt',
+    (tester) async {
+      const locationState = LocationState(
+        status: LocationStatus.success,
+        location: PrayerLocation(
+          latitude: 39.1466,
+          longitude: 42.5438,
+          cityName: 'Malazgirt',
+          administrativeArea: 'Muş',
+          countryName: 'Türkiye',
+          timezoneIdentifier: 'Europe/Istanbul',
+        ),
+      );
+
+      await tester.runAsync(() async {
+        await tester.pumpWidget(
+          buildTestableWidget(
+            const HomeScreen(),
+            locale: const Locale('tr'),
+            overrides: baseOverrides(
+              locationState: locationState,
+            ),
+          ),
+        );
+
+        await tester.pumpAndSettle();
+
+        expect(
+          find.text('Malazgirt, Muş, Türkiye'),
+          findsOneWidget,
+        );
+      });
+    },
+  );
+
+  testWidgets(
+    'Home never displays raw Current Location or Unknown placeholders',
+    (tester) async {
+      const placeholderLocationState = LocationState(
+        status: LocationStatus.success,
+        location: PrayerLocation(
+          latitude: 39.1466,
+          longitude: 42.5438,
+          cityName: 'Current Location',
+          countryName: 'Unknown',
+          timezoneIdentifier: 'Europe/Istanbul',
+        ),
+      );
+
+      await tester.runAsync(() async {
+        await tester.pumpWidget(
+          buildTestableWidget(
+            const HomeScreen(),
+            locale: const Locale('tr'),
+            overrides: baseOverrides(
+              locationState: placeholderLocationState,
+            ),
+          ),
+        );
+
+        await tester.pumpAndSettle();
+
+        expect(find.textContaining('Current Location'), findsNothing);
+        expect(find.textContaining('Unknown'), findsNothing);
+        expect(find.text('39.1466, 42.5438'), findsOneWidget);
+      });
+    },
+  );
+
+  testWidgets(
+    'Home displays localized unavailable location fallback in TR, EN, and AR',
+    (tester) async {
+      const unavailableState = LocationState(
+        status: LocationStatus.failure,
+        location: null,
+      );
+
+      final expectedByLocale = <Locale, String>{
+        const Locale('tr'): 'Konum bulunamadı',
+        const Locale('en'): 'Location unavailable',
+        const Locale('ar'): 'الموقع غير متاح',
+      };
+
+      await tester.runAsync(() async {
+        for (final entry in expectedByLocale.entries) {
+          await tester.pumpWidget(
+            buildTestableWidget(
+              const HomeScreen(),
+              locale: entry.key,
+              overrides: baseOverrides(
+                locationState: unavailableState,
+              ),
+            ),
+          );
+
+          await tester.pumpAndSettle();
+
+          expect(find.text(entry.value), findsOneWidget);
+          expect(find.textContaining('Current Location'), findsNothing);
+          expect(find.textContaining('Unknown'), findsNothing);
+        }
       });
     },
   );

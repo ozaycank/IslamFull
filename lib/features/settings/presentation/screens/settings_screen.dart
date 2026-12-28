@@ -342,7 +342,7 @@ class _LocationSection extends ConsumerWidget {
         ? PresentationLocalizer.formatLocation(
             context: context,
             cityName: location.cityName,
-            subAdminArea: null,
+            subAdminArea: location.administrativeArea,
             countryName: location.countryName,
             lat: location.latitude,
             lon: location.longitude,

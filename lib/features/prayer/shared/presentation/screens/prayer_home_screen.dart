@@ -156,6 +156,7 @@ class PrayerHomeScreen extends ConsumerWidget {
                   if (today != null && location != null)
                     PrayerHeader(
                       cityName: location.cityName,
+                      subAdministrativeArea: location.administrativeArea,
                       countryName: location.countryName,
                       latitude: location.latitude,
                       longitude: location.longitude,

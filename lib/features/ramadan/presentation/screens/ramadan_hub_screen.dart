@@ -61,6 +61,7 @@ class RamadanHubScreen extends ConsumerWidget {
         : PresentationLocalizer.formatLocation(
             context: context,
             cityName: location.cityName,
+            subAdminArea: location.administrativeArea,
             countryName: location.countryName,
             lat: location.latitude,
             lon: location.longitude,

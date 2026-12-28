@@ -144,15 +144,20 @@ class PresentationLocalizer {
     if (cityIsKnown) {
       parts.add(city);
     }
-    final district = subAdminArea?.trim() ?? '';
-    if (district.isNotEmpty && district != city) {
-      parts.add(district);
+    final province = subAdminArea?.trim() ?? '';
+    final provinceIsKnown = province.isNotEmpty &&
+        province.toLowerCase() != 'current location' &&
+        province.toLowerCase() != 'mevcut konum' &&
+        province.toLowerCase() != 'unknown';
+    if (provinceIsKnown &&
+        (!cityIsKnown || province.toLowerCase() != city.toLowerCase())) {
+      parts.add(province);
     }
     final country = countryName?.trim() ?? '';
     if (country.isNotEmpty &&
         country.toLowerCase() != 'unknown' &&
-        country != city &&
-        country != district) {
+        (!cityIsKnown || country.toLowerCase() != city.toLowerCase()) &&
+        (!provinceIsKnown || country.toLowerCase() != province.toLowerCase())) {
       parts.add(country);
     }
 

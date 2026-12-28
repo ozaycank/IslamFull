@@ -89,7 +89,9 @@ void main() {
           28.9784,
         ),
       ).thenAnswer(
-        (_) async => const Success(('Istanbul', 'Türkiye')),
+        (_) async => const Success(
+          (city: 'Istanbul', administrativeArea: null, country: 'Türkiye'),
+        ),
       );
 
       final result = await locationService.getCurrentLocation();
@@ -104,6 +106,11 @@ void main() {
       expect(
         location.cityName,
         'Istanbul',
+      );
+
+      expect(
+        location.administrativeArea,
+        isNull,
       );
 
       expect(
@@ -158,6 +165,11 @@ void main() {
       expect(
         location.cityName,
         'Current Location',
+      );
+
+      expect(
+        location.administrativeArea,
+        isNull,
       );
 
       expect(
@@ -224,7 +236,7 @@ void main() {
         ),
       ).thenAnswer(
         (_) async => const Success(
-          ('Aktuzla', 'Türkiye'),
+          (city: 'Aktuzla', administrativeArea: 'Muş', country: 'Türkiye'),
         ),
       );
 
@@ -253,6 +265,11 @@ void main() {
       expect(
         location.cityName,
         'Aktuzla',
+      );
+
+      expect(
+        location.administrativeArea,
+        'Muş',
       );
 
       expect(
@@ -333,13 +350,13 @@ void main() {
   );
 
   test(
-    'refreshes cached place name without GPS or permission',
+    'refreshes cached place name and province without GPS or permission',
     () async {
       const cached = PrayerLocation(
         latitude: 39.15,
         longitude: 42.54,
         cityName: 'Current Location',
-        countryName: 'TÃ¼rkiye',
+        countryName: 'Türkiye',
         timezoneIdentifier: 'Europe/Istanbul',
       );
       when(
@@ -349,7 +366,7 @@ void main() {
         ),
       ).thenAnswer(
         (_) async => const Success(
-          ('Malazgirt', 'TÃ¼rkiye'),
+          (city: 'Malazgirt', administrativeArea: 'Muş', country: 'Türkiye'),
         ),
       );
 
@@ -357,6 +374,8 @@ void main() {
         cached,
       );
       expect(updated.cityName, 'Malazgirt');
+      expect(updated.administrativeArea, 'Muş');
+      expect(updated.countryName, 'Türkiye');
       expect(updated.latitude, cached.latitude);
       expect(updated.longitude, cached.longitude);
       expect(updated.timezoneIdentifier, cached.timezoneIdentifier);
@@ -373,7 +392,7 @@ void main() {
         latitude: 39.15,
         longitude: 42.54,
         cityName: 'Current Location',
-        countryName: 'TÃ¼rkiye',
+        countryName: 'Türkiye',
         timezoneIdentifier: 'Europe/Istanbul',
       );
       when(

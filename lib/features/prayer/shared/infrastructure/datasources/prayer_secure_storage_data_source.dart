@@ -198,6 +198,7 @@ class PrayerSecureStorageDataSource implements PrayerLocalDataSource {
       latitude: location.latitude,
       longitude: location.longitude,
       cityName: location.cityName,
+      administrativeArea: location.administrativeArea,
       countryName: location.countryName,
       timezoneIdentifier: location.timezoneIdentifier,
     );
