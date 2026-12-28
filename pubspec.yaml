@@ -69,3 +69,4 @@ flutter:
     - assets/data/quran/translations/en/translation.json
     - assets/data/quran/translations/tr/SOURCE.md
     - assets/data/quran/translations/en/SOURCE.md
+    - assets/data/religious_days/religious_days.json

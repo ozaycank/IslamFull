@@ -20,6 +20,7 @@ import '../../../quran/application/providers/quran_progress_provider.dart';
 import '../../../quran/application/providers/quran_provider.dart';
 import '../../../ramadan/application/ramadan_day_provider.dart';
 import '../../../ramadan/domain/ramadan_day_state.dart';
+import '../../../religious_days/presentation/widgets/upcoming_religious_days_section.dart';
 import '../../../qurban/application/qurban_season_provider.dart';
 import '../../../qurban/domain/qurban_season_state.dart';
 import '../widgets/home_onboarding_cards.dart';
@@ -65,6 +66,8 @@ class HomeScreen extends ConsumerWidget {
                 _QurbanSeasonShortcut(),
                 _PrayerSummary(),
                 HomeNotificationSetupCard(),
+                SizedBox(height: AppSpacing.xl),
+                UpcomingReligiousDaysSection(),
                 SizedBox(height: AppSpacing.xl),
                 _QuranContinueReading(),
                 SizedBox(height: AppSpacing.xl),

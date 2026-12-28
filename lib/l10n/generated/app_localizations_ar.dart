@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -2485,4 +2486,97 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get turkishTermsLinkLabel => 'عرض شروط استخدام Quran.com';
+
+  @override
+  String get homeUpcomingReligiousDaysTitle => 'الأيام الدينية القادمة';
+
+  @override
+  String religiousDaysCalendarFootnote(int startYear, int endYear) {
+    return 'تقويم تركيا — رئاسة الشؤون الدينية ($startYear–$endYear)';
+  }
+
+  @override
+  String get religiousDaysCategoryKandil => 'الليلة المباركة القادمة';
+
+  @override
+  String get religiousDaysCategoryBayram => 'العيد القادم';
+
+  @override
+  String get religiousDaysCategoryReligiousDay => 'اليوم الديني القادم';
+
+  @override
+  String get religiousDaysCountdownToday => 'اليوم';
+
+  @override
+  String get religiousDaysCountdownTonight => 'هذا المساء';
+
+  @override
+  String get religiousDaysCountdownTomorrow => 'غدًا';
+
+  @override
+  String religiousDaysCountdownInDays(int days) {
+    return 'بقي $days يومًا';
+  }
+
+  @override
+  String religiousDaysBayramOngoing(int day) {
+    return 'العيد مستمر · اليوم $day';
+  }
+
+  @override
+  String religiousDaysEveningStart(String weekday) {
+    return 'مساء $weekday';
+  }
+
+  @override
+  String religiousDaysCalendarOutdated(int year) {
+    return 'لا يتوفر بعد تقويم محدّث للأيام الدينية لتركيا (رئاسة الشؤون الدينية) لما بعد عام $year.';
+  }
+
+  @override
+  String religiousDaysCategoryNoUpcoming(int startYear, int endYear) {
+    return 'لا توجد تواريخ أخرى ضمن تقويم $startYear–$endYear المرفق';
+  }
+
+  @override
+  String get religiousDaysLoadFailed => 'تعذّر تحميل تقويم الأيام الدينية.';
+
+  @override
+  String get religiousDayMiracKandili => 'ليلة الإسراء والمعراج';
+
+  @override
+  String get religiousDayBeratKandili => 'ليلة النصف من شعبان (البراءة)';
+
+  @override
+  String get religiousDayRamazanBaslangici => 'بداية شهر رمضان';
+
+  @override
+  String get religiousDayKadirGecesi => 'ليلة القدر';
+
+  @override
+  String get religiousDayRamazanBayramiArefesi => 'وقفة عيد الفطر';
+
+  @override
+  String get religiousDayRamazanBayrami => 'عيد الفطر';
+
+  @override
+  String get religiousDayKurbanBayramiArefesi => 'يوم عرفة';
+
+  @override
+  String get religiousDayKurbanBayrami => 'عيد الأضحى';
+
+  @override
+  String get religiousDayHicriYilbasi => 'رأس السنة الهجرية';
+
+  @override
+  String get religiousDayAsureGunu => 'يوم عاشوراء';
+
+  @override
+  String get religiousDayMevlidKandili => 'المولد النبوي الشريف';
+
+  @override
+  String get religiousDayUcAylarinBaslangici => 'بداية الأشهر الثلاثة';
+
+  @override
+  String get religiousDayRegaibKandili => 'ليلة الرغائب';
 }

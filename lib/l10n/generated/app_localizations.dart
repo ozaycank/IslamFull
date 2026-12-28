@@ -64,7 +64,7 @@ import 'app_localizations_tr.dart';
 /// property.
 abstract class AppLocalizations {
   AppLocalizations(String locale)
-      : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -87,17 +87,17 @@ abstract class AppLocalizations {
   /// of delegates is preferred or required.
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
-    delegate,
-    GlobalMaterialLocalizations.delegate,
-    GlobalCupertinoLocalizations.delegate,
-    GlobalWidgetsLocalizations.delegate,
-  ];
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
     Locale('ar'),
     Locale('en'),
-    Locale('tr')
+    Locale('tr'),
   ];
 
   /// Application title
@@ -4515,6 +4515,168 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'View Quran.com terms of use'**
   String get turkishTermsLinkLabel;
+
+  /// Section title for upcoming religious days on the Home screen
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming Special Days'**
+  String get homeUpcomingReligiousDaysTitle;
+
+  /// Note indicating that religious day dates follow Türkiye Diyanet calendar coverage
+  ///
+  /// In en, this message translates to:
+  /// **'Türkiye (Diyanet) calendar ({startYear}–{endYear})'**
+  String religiousDaysCalendarFootnote(int startYear, int endYear);
+
+  /// Category label for upcoming Kandil or blessed night
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming Kandil / Blessed Night'**
+  String get religiousDaysCategoryKandil;
+
+  /// Category label for upcoming Eid holiday
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming Eid'**
+  String get religiousDaysCategoryBayram;
+
+  /// Category label for upcoming religious day
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming Religious Day'**
+  String get religiousDaysCategoryReligiousDay;
+
+  /// Countdown label when a religious day is today
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get religiousDaysCountdownToday;
+
+  /// Countdown label when a Kandil or blessed night starts this evening
+  ///
+  /// In en, this message translates to:
+  /// **'Tonight'**
+  String get religiousDaysCountdownTonight;
+
+  /// Countdown label when a religious event is tomorrow
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow'**
+  String get religiousDaysCountdownTomorrow;
+
+  /// Countdown label when a religious event is multiple days away
+  ///
+  /// In en, this message translates to:
+  /// **'{days} days left'**
+  String religiousDaysCountdownInDays(int days);
+
+  /// Status label while a multi-day Eid holiday is ongoing
+  ///
+  /// In en, this message translates to:
+  /// **'Eid ongoing · Day {day}'**
+  String religiousDaysBayramOngoing(int day);
+
+  /// Clarifies which evening a Kandil or blessed night starts
+  ///
+  /// In en, this message translates to:
+  /// **'{weekday} evening'**
+  String religiousDaysEveningStart(String weekday);
+
+  /// Notice shown when the current date is beyond the bundled calendar coverage
+  ///
+  /// In en, this message translates to:
+  /// **'An updated Türkiye (Diyanet) religious days calendar is not yet available after {year}.'**
+  String religiousDaysCalendarOutdated(int year);
+
+  /// Fallback shown for a category with no remaining events in the bundled coverage range
+  ///
+  /// In en, this message translates to:
+  /// **'No further dates in the bundled {startYear}–{endYear} calendar'**
+  String religiousDaysCategoryNoUpcoming(int startYear, int endYear);
+
+  /// Error message when the bundled religious days asset fails to load
+  ///
+  /// In en, this message translates to:
+  /// **'Religious days calendar could not be loaded.'**
+  String get religiousDaysLoadFailed;
+
+  /// Title of Miraj Kandili
+  ///
+  /// In en, this message translates to:
+  /// **'Miraj Night'**
+  String get religiousDayMiracKandili;
+
+  /// Title of Berat Kandili
+  ///
+  /// In en, this message translates to:
+  /// **'Bara\'ah Night'**
+  String get religiousDayBeratKandili;
+
+  /// Title of Start of Ramadan
+  ///
+  /// In en, this message translates to:
+  /// **'Start of Ramadan'**
+  String get religiousDayRamazanBaslangici;
+
+  /// Title of Laylat al-Qadr
+  ///
+  /// In en, this message translates to:
+  /// **'Laylat al-Qadr'**
+  String get religiousDayKadirGecesi;
+
+  /// Title of Eve of Eid al-Fitr
+  ///
+  /// In en, this message translates to:
+  /// **'Eve of Eid al-Fitr'**
+  String get religiousDayRamazanBayramiArefesi;
+
+  /// Title of Eid al-Fitr
+  ///
+  /// In en, this message translates to:
+  /// **'Eid al-Fitr'**
+  String get religiousDayRamazanBayrami;
+
+  /// Title of Eve of Eid al-Adha
+  ///
+  /// In en, this message translates to:
+  /// **'Eve of Eid al-Adha (Arafah)'**
+  String get religiousDayKurbanBayramiArefesi;
+
+  /// Title of Eid al-Adha
+  ///
+  /// In en, this message translates to:
+  /// **'Eid al-Adha'**
+  String get religiousDayKurbanBayrami;
+
+  /// Title of Islamic New Year
+  ///
+  /// In en, this message translates to:
+  /// **'Islamic New Year'**
+  String get religiousDayHicriYilbasi;
+
+  /// Title of Day of Ashura
+  ///
+  /// In en, this message translates to:
+  /// **'Day of Ashura'**
+  String get religiousDayAsureGunu;
+
+  /// Title of Mawlid Kandili
+  ///
+  /// In en, this message translates to:
+  /// **'Mawlid Night'**
+  String get religiousDayMevlidKandili;
+
+  /// Title of Start of the Three Months
+  ///
+  /// In en, this message translates to:
+  /// **'Start of the Three Months'**
+  String get religiousDayUcAylarinBaslangici;
+
+  /// Title of Regaib Kandili
+  ///
+  /// In en, this message translates to:
+  /// **'Raghaib Night'**
+  String get religiousDayRegaibKandili;
 }
 
 class _AppLocalizationsDelegate
@@ -4546,8 +4708,9 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
   }
 
   throw FlutterError(
-      'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
-      'an issue with the localizations generation tool. Please file an issue '
-      'on GitHub with a reproducible sample app and the gen-l10n configuration '
-      'that was used.');
+    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.',
+  );
 }

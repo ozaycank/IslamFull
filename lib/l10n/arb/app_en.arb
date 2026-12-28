@@ -2959,5 +2959,149 @@
   "turkishTermsLinkLabel": "View Quran.com terms of use",
   "@turkishTermsLinkLabel": {
     "description": "Label for the link to the Quran.com terms of use"
+  },
+  "homeUpcomingReligiousDaysTitle": "Upcoming Special Days",
+  "@homeUpcomingReligiousDaysTitle": {
+    "description": "Section title for upcoming religious days on the Home screen"
+  },
+  "religiousDaysCalendarFootnote": "Türkiye (Diyanet) calendar ({startYear}–{endYear})",
+  "@religiousDaysCalendarFootnote": {
+    "description": "Note indicating that religious day dates follow Türkiye Diyanet calendar coverage",
+    "placeholders": {
+      "startYear": {
+        "type": "int"
+      },
+      "endYear": {
+        "type": "int"
+      }
+    }
+  },
+  "religiousDaysCategoryKandil": "Upcoming Kandil / Blessed Night",
+  "@religiousDaysCategoryKandil": {
+    "description": "Category label for upcoming Kandil or blessed night"
+  },
+  "religiousDaysCategoryBayram": "Upcoming Eid",
+  "@religiousDaysCategoryBayram": {
+    "description": "Category label for upcoming Eid holiday"
+  },
+  "religiousDaysCategoryReligiousDay": "Upcoming Religious Day",
+  "@religiousDaysCategoryReligiousDay": {
+    "description": "Category label for upcoming religious day"
+  },
+  "religiousDaysCountdownToday": "Today",
+  "@religiousDaysCountdownToday": {
+    "description": "Countdown label when a religious day is today"
+  },
+  "religiousDaysCountdownTonight": "Tonight",
+  "@religiousDaysCountdownTonight": {
+    "description": "Countdown label when a Kandil or blessed night starts this evening"
+  },
+  "religiousDaysCountdownTomorrow": "Tomorrow",
+  "@religiousDaysCountdownTomorrow": {
+    "description": "Countdown label when a religious event is tomorrow"
+  },
+  "religiousDaysCountdownInDays": "{days} days left",
+  "@religiousDaysCountdownInDays": {
+    "description": "Countdown label when a religious event is multiple days away",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "religiousDaysBayramOngoing": "Eid ongoing · Day {day}",
+  "@religiousDaysBayramOngoing": {
+    "description": "Status label while a multi-day Eid holiday is ongoing",
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "religiousDaysEveningStart": "{weekday} evening",
+  "@religiousDaysEveningStart": {
+    "description": "Clarifies which evening a Kandil or blessed night starts",
+    "placeholders": {
+      "weekday": {
+        "type": "String"
+      }
+    }
+  },
+  "religiousDaysCalendarOutdated": "An updated Türkiye (Diyanet) religious days calendar is not yet available after {year}.",
+  "@religiousDaysCalendarOutdated": {
+    "description": "Notice shown when the current date is beyond the bundled calendar coverage",
+    "placeholders": {
+      "year": {
+        "type": "int"
+      }
+    }
+  },
+  "religiousDaysCategoryNoUpcoming": "No further dates in the bundled {startYear}–{endYear} calendar",
+  "@religiousDaysCategoryNoUpcoming": {
+    "description": "Fallback shown for a category with no remaining events in the bundled coverage range",
+    "placeholders": {
+      "startYear": {
+        "type": "int"
+      },
+      "endYear": {
+        "type": "int"
+      }
+    }
+  },
+  "religiousDaysLoadFailed": "Religious days calendar could not be loaded.",
+  "@religiousDaysLoadFailed": {
+    "description": "Error message when the bundled religious days asset fails to load"
+  },
+  "religiousDayMiracKandili": "Miraj Night",
+  "@religiousDayMiracKandili": {
+    "description": "Title of Miraj Kandili"
+  },
+  "religiousDayBeratKandili": "Bara'ah Night",
+  "@religiousDayBeratKandili": {
+    "description": "Title of Berat Kandili"
+  },
+  "religiousDayRamazanBaslangici": "Start of Ramadan",
+  "@religiousDayRamazanBaslangici": {
+    "description": "Title of Start of Ramadan"
+  },
+  "religiousDayKadirGecesi": "Laylat al-Qadr",
+  "@religiousDayKadirGecesi": {
+    "description": "Title of Laylat al-Qadr"
+  },
+  "religiousDayRamazanBayramiArefesi": "Eve of Eid al-Fitr",
+  "@religiousDayRamazanBayramiArefesi": {
+    "description": "Title of Eve of Eid al-Fitr"
+  },
+  "religiousDayRamazanBayrami": "Eid al-Fitr",
+  "@religiousDayRamazanBayrami": {
+    "description": "Title of Eid al-Fitr"
+  },
+  "religiousDayKurbanBayramiArefesi": "Eve of Eid al-Adha (Arafah)",
+  "@religiousDayKurbanBayramiArefesi": {
+    "description": "Title of Eve of Eid al-Adha"
+  },
+  "religiousDayKurbanBayrami": "Eid al-Adha",
+  "@religiousDayKurbanBayrami": {
+    "description": "Title of Eid al-Adha"
+  },
+  "religiousDayHicriYilbasi": "Islamic New Year",
+  "@religiousDayHicriYilbasi": {
+    "description": "Title of Islamic New Year"
+  },
+  "religiousDayAsureGunu": "Day of Ashura",
+  "@religiousDayAsureGunu": {
+    "description": "Title of Day of Ashura"
+  },
+  "religiousDayMevlidKandili": "Mawlid Night",
+  "@religiousDayMevlidKandili": {
+    "description": "Title of Mawlid Kandili"
+  },
+  "religiousDayUcAylarinBaslangici": "Start of the Three Months",
+  "@religiousDayUcAylarinBaslangici": {
+    "description": "Title of Start of the Three Months"
+  },
+  "religiousDayRegaibKandili": "Raghaib Night",
+  "@religiousDayRegaibKandili": {
+    "description": "Title of Regaib Kandili"
   }
 }
