@@ -123,6 +123,49 @@ void main() {
           );
         },
       );
+
+      test(
+        'includes administrativeArea in locationName when distinct from city',
+        () {
+          const location = PrayerLocation(
+            latitude: 39.1466,
+            longitude: 42.5438,
+            cityName: 'Malazgirt',
+            administrativeArea: 'Muş',
+            countryName: 'Türkiye',
+            timezoneIdentifier: 'Europe/Istanbul',
+          );
+
+          final container = ProviderContainer(
+            overrides: [
+              currentPrayerLocationProvider.overrideWithValue(
+                location,
+              ),
+              currentPrayerLocationStatusProvider.overrideWithValue(
+                LocationStatus.success,
+              ),
+            ],
+          );
+
+          addTearDown(
+            container.dispose,
+          );
+
+          final state = container.read(
+            qiblaProvider,
+          );
+
+          expect(
+            state.status,
+            QiblaStatus.success,
+          );
+
+          expect(
+            state.locationName,
+            'Malazgirt, Muş, Türkiye',
+          );
+        },
+      );
     },
   );
 }

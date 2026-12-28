@@ -1,7 +1,10 @@
+import 'dart:convert';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
 import 'package:islamfull/core/storage/secure_storage_service.dart';
+import 'package:islamfull/features/prayer/location/domain/entities/prayer_location.dart';
 import 'package:islamfull/features/prayer/shared/infrastructure/datasources/prayer_secure_storage_data_source.dart';
 
 class MockSecureStorageService extends Mock implements SecureStorageService {}
@@ -242,6 +245,78 @@ void main() {
       ).called(
         1,
       );
+    },
+  );
+
+  test(
+    'persists and restores PrayerLocation including administrativeArea independently',
+    () async {
+      String? writtenJson;
+
+      when(
+        () => storage.write(
+          key: 'prayer_location',
+          value: any(named: 'value'),
+        ),
+      ).thenAnswer((invocation) async {
+        writtenJson = invocation.namedArguments[#value] as String;
+      });
+
+      when(
+        () => storage.read(
+          key: 'prayer_location',
+        ),
+      ).thenAnswer((_) async => writtenJson);
+
+      const location = PrayerLocation(
+        latitude: 39.1466,
+        longitude: 42.5438,
+        cityName: 'Malazgirt',
+        administrativeArea: 'Muş',
+        countryName: 'Türkiye',
+        timezoneIdentifier: 'Europe/Istanbul',
+      );
+
+      await dataSource.saveSelectedLocation(location);
+
+      final restored = await dataSource.getSelectedLocation();
+
+      expect(restored, isNotNull);
+      expect(restored!.latitude, 39.1466);
+      expect(restored.longitude, 42.5438);
+      expect(restored.cityName, 'Malazgirt');
+      expect(restored.administrativeArea, 'Muş');
+      expect(restored.countryName, 'Türkiye');
+      expect(restored.timezoneIdentifier, 'Europe/Istanbul');
+    },
+  );
+
+  test(
+    'reads legacy serialized PrayerLocation JSON without administrativeArea',
+    () async {
+      final legacyPayload = jsonEncode(<String, dynamic>{
+        'latitude': 39.1466,
+        'longitude': 42.5438,
+        'cityName': 'Malazgirt',
+        'countryName': 'Türkiye',
+        'timezoneIdentifier': 'Europe/Istanbul',
+      });
+
+      when(
+        () => storage.read(
+          key: 'prayer_location',
+        ),
+      ).thenAnswer((_) async => legacyPayload);
+
+      final restored = await dataSource.getSelectedLocation();
+
+      expect(restored, isNotNull);
+      expect(restored!.latitude, 39.1466);
+      expect(restored.longitude, 42.5438);
+      expect(restored.cityName, 'Malazgirt');
+      expect(restored.administrativeArea, isNull);
+      expect(restored.countryName, 'Türkiye');
+      expect(restored.timezoneIdentifier, 'Europe/Istanbul');
     },
   );
 }

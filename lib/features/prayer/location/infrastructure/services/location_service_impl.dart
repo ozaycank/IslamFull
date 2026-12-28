@@ -154,18 +154,25 @@ class LocationServiceImpl implements LocationService {
       );
 
       if (result case Success(value: final names)) {
-        final city = names.$1.trim();
-        final country = names.$2.trim();
+        final city = names.city.trim();
+        final administrativeArea = names.administrativeArea?.trim();
+        final country = names.country.trim();
 
         // Do not replace a cached name with another empty or generic label.
         if (city.isEmpty) {
           return location;
         }
 
+        final updatedAdministrativeArea =
+            (administrativeArea != null && administrativeArea.isNotEmpty)
+                ? administrativeArea
+                : location.administrativeArea;
+
         final updatedCountry =
             country.isNotEmpty ? country : location.countryName;
 
         if (city == location.cityName &&
+            updatedAdministrativeArea == location.administrativeArea &&
             updatedCountry == location.countryName) {
           return location;
         }
@@ -174,6 +181,7 @@ class LocationServiceImpl implements LocationService {
           latitude: location.latitude,
           longitude: location.longitude,
           cityName: city,
+          administrativeArea: updatedAdministrativeArea,
           countryName: updatedCountry,
           timezoneIdentifier: location.timezoneIdentifier,
         );
@@ -206,6 +214,7 @@ class LocationServiceImpl implements LocationService {
     }
 
     var resolvedCity = 'Current Location';
+    String? resolvedAdministrativeArea;
     var resolvedCountry = 'Unknown';
 
     // Geocoding is optional. It must not block valid prayer calculations.
@@ -217,11 +226,16 @@ class LocationServiceImpl implements LocationService {
 
       switch (geocodingResult) {
         case Success(value: final result):
-          final city = result.$1.trim();
-          final country = result.$2.trim();
+          final city = result.city.trim();
+          final administrativeArea = result.administrativeArea?.trim();
+          final country = result.country.trim();
 
           if (city.isNotEmpty) {
             resolvedCity = city;
+          }
+
+          if (administrativeArea != null && administrativeArea.isNotEmpty) {
+            resolvedAdministrativeArea = administrativeArea;
           }
 
           if (country.isNotEmpty) {
@@ -240,6 +254,7 @@ class LocationServiceImpl implements LocationService {
         latitude: latitude,
         longitude: longitude,
         cityName: resolvedCity,
+        administrativeArea: resolvedAdministrativeArea,
         countryName: resolvedCountry,
         timezoneIdentifier: timezoneId,
       ),

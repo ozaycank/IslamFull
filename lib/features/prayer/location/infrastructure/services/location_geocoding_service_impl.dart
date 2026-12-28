@@ -15,7 +15,7 @@ class LocationGeocodingServiceImpl implements LocationGeocodingService {
   );
 
   @override
-  Future<Result<(String, String), LocationFailure>> reverseGeocode(
+  Future<Result<GeocodedLocation, LocationFailure>> reverseGeocode(
     double latitude,
     double longitude,
   ) async {
@@ -42,6 +42,12 @@ class LocationGeocodingServiceImpl implements LocationGeocodingService {
         (place) => place.country ?? place.isoCountryCode,
       );
 
+      final administrativeArea = _firstUsable(
+        placemarks,
+        (place) => place.administrativeArea,
+        country: country,
+      );
+
       // Turkish districts usually arrive in subAdministrativeArea. Prefer
       // the district to a neighborhood or a broad provincial label.
       final city = _firstUsable(
@@ -54,11 +60,7 @@ class LocationGeocodingServiceImpl implements LocationGeocodingService {
             (place) => place.locality,
             country: country,
           ) ??
-          _firstUsable(
-            placemarks,
-            (place) => place.administrativeArea,
-            country: country,
-          ) ??
+          administrativeArea ??
           _firstUsable(
             placemarks,
             (place) => place.subLocality,
@@ -74,7 +76,9 @@ class LocationGeocodingServiceImpl implements LocationGeocodingService {
           ) ??
           '';
 
-      if (city.isEmpty && (country == null || country.isEmpty)) {
+      if (city.isEmpty &&
+          (administrativeArea == null || administrativeArea.isEmpty) &&
+          (country == null || country.isEmpty)) {
         return const ResultFailure(
           LocationFailure(
             'Platform geocoding returned no usable place name.',
@@ -85,8 +89,9 @@ class LocationGeocodingServiceImpl implements LocationGeocodingService {
 
       return Success(
         (
-          city,
-          country ?? '',
+          city: city,
+          administrativeArea: administrativeArea,
+          country: country ?? '',
         ),
       );
     } catch (_) {

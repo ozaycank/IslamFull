@@ -125,17 +125,17 @@ class _HomeHeader extends ConsumerWidget {
           )
         : '...';
 
-    String locationText = l10n.homeLocationUnavailable;
-
-    if (locationState.location != null) {
-      final location = locationState.location!;
-
-      if (location.cityName.isNotEmpty && location.countryName.isNotEmpty) {
-        locationText = '${location.cityName}, ${location.countryName}';
-      } else if (location.cityName.isNotEmpty) {
-        locationText = location.cityName;
-      }
-    }
+    final location = locationState.location;
+    final locationText = location != null
+        ? PresentationLocalizer.formatLocation(
+            context: context,
+            cityName: location.cityName,
+            subAdminArea: location.administrativeArea,
+            countryName: location.countryName,
+            lat: location.latitude,
+            lon: location.longitude,
+          )
+        : l10n.homeLocationUnavailable;
 
     final isLoading = locationState.status == LocationStatus.requesting;
 
