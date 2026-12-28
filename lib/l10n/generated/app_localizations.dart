@@ -832,12 +832,6 @@ abstract class AppLocalizations {
   /// **'Quran Reading'**
   String get activityQuranReading;
 
-  /// Activity read today status
-  ///
-  /// In en, this message translates to:
-  /// **'Read Today'**
-  String get activityReadToday;
-
   /// Activity not recorded status
   ///
   /// In en, this message translates to:
@@ -861,18 +855,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{1 Day} other{{count} Days}}'**
   String statsDays(int count);
-
-  /// 7-day average completion
-  ///
-  /// In en, this message translates to:
-  /// **'7-Day Avg'**
-  String get statsAvgCompletion;
-
-  /// Quran days in last 7 days
-  ///
-  /// In en, this message translates to:
-  /// **'Quran (7d)'**
-  String get statsQuranDays;
 
   /// Title for daily verse card
   ///
@@ -3787,7 +3769,7 @@ abstract class AppLocalizations {
   /// Activity screen explanation shown when optional local religious progress saving is disabled
   ///
   /// In en, this message translates to:
-  /// **'To record completed prayers and Quran-reading activity in this section, allow optional local progress saving. These activity records stay on this device and are not required to use IslamFull.'**
+  /// **'To record daily prayers, Quran reading, dhikr, fasting, personal worship goals, and notes in this section, allow optional local progress saving. These records stay strictly on this device and are not required to use IslamFull.'**
   String get activityReligiousProgressConsentDesc;
 
   /// New Muslim Journey explanation shown when optional local progress saving is disabled
@@ -4221,6 +4203,498 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Surah {number}'**
   String quranSurahNumber(int number);
+
+  /// Switch label for optional daily worship log reminder in notification settings
+  ///
+  /// In en, this message translates to:
+  /// **'Daily Worship Reminder'**
+  String get activityReminderEnabled;
+
+  /// Setting label for daily worship log reminder time
+  ///
+  /// In en, this message translates to:
+  /// **'Worship Reminder Time'**
+  String get activityReminderTime;
+
+  /// Title of the optional daily worship log reminder notification
+  ///
+  /// In en, this message translates to:
+  /// **'Daily Worship Log'**
+  String get activityReminderNotificationTitle;
+
+  /// Body of the optional daily worship log reminder notification
+  ///
+  /// In en, this message translates to:
+  /// **'Take a quiet moment to update today\'s prayers and worship.'**
+  String get activityReminderNotificationBody;
+
+  /// Activity screen tab label for daily worship log
+  ///
+  /// In en, this message translates to:
+  /// **'Daily'**
+  String get activityTabDaily;
+
+  /// Activity screen tab label for monthly calendar and history
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar'**
+  String get activityTabCalendar;
+
+  /// Activity screen tab label for worship statistics and insights
+  ///
+  /// In en, this message translates to:
+  /// **'Insights'**
+  String get activityTabInsights;
+
+  /// Tooltip and semantic label for navigating to the previous day
+  ///
+  /// In en, this message translates to:
+  /// **'Previous day'**
+  String get activityPreviousDay;
+
+  /// Tooltip and semantic label for navigating to the next day
+  ///
+  /// In en, this message translates to:
+  /// **'Next day'**
+  String get activityNextDay;
+
+  /// Button label to return from a past date to today
+  ///
+  /// In en, this message translates to:
+  /// **'Jump to Today'**
+  String get activityBackToToday;
+
+  /// Overview card title when viewing a past date
+  ///
+  /// In en, this message translates to:
+  /// **'Day Overview'**
+  String get activityDailySummaryTitle;
+
+  /// Summary text showing how many tracked worship items were recorded on the selected day
+  ///
+  /// In en, this message translates to:
+  /// **'{recorded} of {total} worship items recorded'**
+  String activityDailyRecordedProgress(int recorded, int total);
+
+  /// Calm helper text shown when no worship items are recorded on the selected day
+  ///
+  /// In en, this message translates to:
+  /// **'No entries recorded for this day yet. Tap any item below to log it.'**
+  String get activityDailyUnrecordedHint;
+
+  /// Action label to mark all five daily prayers recorded for the selected day
+  ///
+  /// In en, this message translates to:
+  /// **'Mark all'**
+  String get activityMarkAllPrayers;
+
+  /// Action label to remove all recorded entries for the selected day
+  ///
+  /// In en, this message translates to:
+  /// **'Clear day'**
+  String get activityClearDay;
+
+  /// Confirmation dialog title before clearing the selected day's records
+  ///
+  /// In en, this message translates to:
+  /// **'Clear this day\'s entries?'**
+  String get activityClearDayConfirmTitle;
+
+  /// Confirmation dialog message before clearing the selected day's records
+  ///
+  /// In en, this message translates to:
+  /// **'This removes all saved worship entries and notes for the selected date. You can undo right away.'**
+  String get activityClearDayConfirmDesc;
+
+  /// Snackbar confirmation shown after clearing a day's activity entries
+  ///
+  /// In en, this message translates to:
+  /// **'Day\'s entries cleared.'**
+  String get activityDayClearedMessage;
+
+  /// Snackbar action label to restore a cleared day's activity entries
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get activityUndo;
+
+  /// Cancel button label in activity sheets and dialogs
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get activityCancel;
+
+  /// Section header for Quran reading, dhikr, and fasting controls
+  ///
+  /// In en, this message translates to:
+  /// **'Daily Worship'**
+  String get activityCoreWorshipSection;
+
+  /// Worship log item label for daily dua and dhikr
+  ///
+  /// In en, this message translates to:
+  /// **'Dua & Dhikr'**
+  String get activityDhikr;
+
+  /// Worship log item label for fasting
+  ///
+  /// In en, this message translates to:
+  /// **'Fasting'**
+  String get activityFasting;
+
+  /// Section header for user-defined custom worship habits
+  ///
+  /// In en, this message translates to:
+  /// **'Personal Worship Goals'**
+  String get activityPersonalGoalsSection;
+
+  /// Action label and sheet title to manage personal worship goals
+  ///
+  /// In en, this message translates to:
+  /// **'Manage goals'**
+  String get activityManageGoals;
+
+  /// Action label and sheet title to add a new personal worship goal
+  ///
+  /// In en, this message translates to:
+  /// **'Add personal goal'**
+  String get activityAddGoal;
+
+  /// Action label and sheet title to edit a personal worship goal
+  ///
+  /// In en, this message translates to:
+  /// **'Edit goal'**
+  String get activityEditGoal;
+
+  /// Tooltip label for deleting a personal worship goal
+  ///
+  /// In en, this message translates to:
+  /// **'Delete goal'**
+  String get activityDeleteGoal;
+
+  /// Input label for personal worship goal title
+  ///
+  /// In en, this message translates to:
+  /// **'Goal name'**
+  String get activityGoalNameLabel;
+
+  /// Input placeholder for personal worship goal title
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Duha prayer or daily charity'**
+  String get activityGoalNameHint;
+
+  /// Section label for selecting an icon for a personal worship goal
+  ///
+  /// In en, this message translates to:
+  /// **'Icon'**
+  String get activityGoalIconLabel;
+
+  /// Section label for suggested personal worship goal presets
+  ///
+  /// In en, this message translates to:
+  /// **'Suggestions'**
+  String get activityGoalSuggestionsLabel;
+
+  /// Validation message shown when a duplicate personal worship goal name is entered
+  ///
+  /// In en, this message translates to:
+  /// **'A goal with this name already exists.'**
+  String get activityGoalDuplicateError;
+
+  /// Empty state explanation for personal worship goals
+  ///
+  /// In en, this message translates to:
+  /// **'Optionally add your own worship practices such as Duha, Tahajjud, Salawat, or charity to track at your own pace.'**
+  String get activityPersonalGoalsEmptyDesc;
+
+  /// Suggested personal worship goal preset for Duha prayer
+  ///
+  /// In en, this message translates to:
+  /// **'Duha Prayer'**
+  String get activityPresetDuha;
+
+  /// Suggested personal worship goal preset for Tahajjud night prayer
+  ///
+  /// In en, this message translates to:
+  /// **'Tahajjud'**
+  String get activityPresetTahajjud;
+
+  /// Suggested personal worship goal preset for charity
+  ///
+  /// In en, this message translates to:
+  /// **'Charity (Sadaqah)'**
+  String get activityPresetCharity;
+
+  /// Suggested personal worship goal preset for sending blessings upon the Prophet
+  ///
+  /// In en, this message translates to:
+  /// **'Salawat'**
+  String get activityPresetSalawat;
+
+  /// Suggested personal worship goal preset for morning and evening remembrance
+  ///
+  /// In en, this message translates to:
+  /// **'Morning & Evening Adhkar'**
+  String get activityPresetAdhkar;
+
+  /// Accessible label for sparkle worship goal icon
+  ///
+  /// In en, this message translates to:
+  /// **'Remembrance'**
+  String get activityIconSparkle;
+
+  /// Accessible label for sun worship goal icon
+  ///
+  /// In en, this message translates to:
+  /// **'Daytime'**
+  String get activityIconSun;
+
+  /// Accessible label for moon worship goal icon
+  ///
+  /// In en, this message translates to:
+  /// **'Night'**
+  String get activityIconMoon;
+
+  /// Accessible label for heart worship goal icon
+  ///
+  /// In en, this message translates to:
+  /// **'Devotion'**
+  String get activityIconHeart;
+
+  /// Accessible label for book worship goal icon
+  ///
+  /// In en, this message translates to:
+  /// **'Reading'**
+  String get activityIconBook;
+
+  /// Accessible label for charity worship goal icon
+  ///
+  /// In en, this message translates to:
+  /// **'Charity'**
+  String get activityIconCharity;
+
+  /// Section header for daily personal reflection note
+  ///
+  /// In en, this message translates to:
+  /// **'Personal Note'**
+  String get activityNoteSection;
+
+  /// Placeholder text shown on the daily note card when no note is saved
+  ///
+  /// In en, this message translates to:
+  /// **'Add a private reflection or note for this day...'**
+  String get activityAddNoteHint;
+
+  /// Bottom sheet title for editing the daily reflection note
+  ///
+  /// In en, this message translates to:
+  /// **'Daily Reflection Note'**
+  String get activityEditNote;
+
+  /// Input hint inside the daily reflection note sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Write a short personal reminder or gratitude note (stays only on this device).'**
+  String get activityNotePlaceholder;
+
+  /// Save button label in activity sheets
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get activitySave;
+
+  /// Button label to remove an existing daily reflection note
+  ///
+  /// In en, this message translates to:
+  /// **'Remove note'**
+  String get activityRemoveNote;
+
+  /// Tooltip label for navigating to the previous month in the calendar
+  ///
+  /// In en, this message translates to:
+  /// **'Previous month'**
+  String get activityPreviousMonth;
+
+  /// Tooltip label for navigating to the next month in the calendar
+  ///
+  /// In en, this message translates to:
+  /// **'Next month'**
+  String get activityNextMonth;
+
+  /// Calendar legend label for days with recorded worship entries
+  ///
+  /// In en, this message translates to:
+  /// **'Recorded'**
+  String get activityLegendRecorded;
+
+  /// Calendar legend label for days without saved entries
+  ///
+  /// In en, this message translates to:
+  /// **'Not recorded'**
+  String get activityLegendUnrecorded;
+
+  /// Calm note below the calendar explaining unrecorded days are not treated as missed worship
+  ///
+  /// In en, this message translates to:
+  /// **'Days without a dot simply have no saved log entry and are never treated as missed worship.'**
+  String get activityCalendarHonestyNote;
+
+  /// Message shown in the calendar selected-day card when no record exists
+  ///
+  /// In en, this message translates to:
+  /// **'No worship log entry has been saved for this date.'**
+  String get activityCalendarNoRecordForDay;
+
+  /// Button label to open an unrecorded date in the daily log view
+  ///
+  /// In en, this message translates to:
+  /// **'Log this day'**
+  String get activityLogThisDay;
+
+  /// Button label to edit a recorded date in the daily log view
+  ///
+  /// In en, this message translates to:
+  /// **'Edit this day'**
+  String get activityEditThisDay;
+
+  /// Pluralized count of recorded worship items on a history list tile
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 recorded item} other{{count} recorded items}}'**
+  String activityRecordedItemsCount(int count);
+
+  /// Empty state description when the currently displayed calendar month has no recorded days
+  ///
+  /// In en, this message translates to:
+  /// **'No entries have been recorded in this month yet. Select any past or current date above to add one.'**
+  String get activityMonthEmptyDesc;
+
+  /// Insights period option for trailing 7 days
+  ///
+  /// In en, this message translates to:
+  /// **'7 Days'**
+  String get activityPeriodWeek;
+
+  /// Insights period option for trailing 30 days
+  ///
+  /// In en, this message translates to:
+  /// **'30 Days'**
+  String get activityPeriodMonth;
+
+  /// Empty state title on the Activity insights tab
+  ///
+  /// In en, this message translates to:
+  /// **'No recorded days in this period'**
+  String get activityInsightsEmptyTitle;
+
+  /// Empty state explanation on the Activity insights tab
+  ///
+  /// In en, this message translates to:
+  /// **'Insights are calculated strictly from days you record. Add an entry in the Daily view to see your personal trends here.'**
+  String get activityInsightsEmptyDesc;
+
+  /// Button label on insights empty state to switch to the Daily tab
+  ///
+  /// In en, this message translates to:
+  /// **'Go to Daily Log'**
+  String get activityInsightsGoToDaily;
+
+  /// Scope header indicating how many days in the selected window have saved entries
+  ///
+  /// In en, this message translates to:
+  /// **'Recorded on {recorded} of {total} days'**
+  String activityInsightsRecordedScope(int recorded, int total);
+
+  /// Honesty note on the insights screen explaining that unrecorded days are excluded from averages
+  ///
+  /// In en, this message translates to:
+  /// **'All averages and breakdowns are calculated strictly from your recorded days. Unrecorded days are never counted as missed.'**
+  String get activityInsightsHonestNote;
+
+  /// Insights metric card title for count of recorded days
+  ///
+  /// In en, this message translates to:
+  /// **'Recorded Days'**
+  String get activityMetricRecordedDays;
+
+  /// Insights metric card title for total recorded prayers
+  ///
+  /// In en, this message translates to:
+  /// **'Recorded Prayers'**
+  String get activityMetricRecordedPrayers;
+
+  /// Caption showing average recorded prayers per recorded day
+  ///
+  /// In en, this message translates to:
+  /// **'Avg {average} / 5 on recorded days'**
+  String activityAvgPrayersPerRecordedDay(String average);
+
+  /// Neutral period-over-period increase caption
+  ///
+  /// In en, this message translates to:
+  /// **'+{count} vs previous period'**
+  String activityDeltaMore(int count);
+
+  /// Neutral period-over-period decrease caption
+  ///
+  /// In en, this message translates to:
+  /// **'-{count} vs previous period'**
+  String activityDeltaLess(int count);
+
+  /// Neutral period-over-period unchanged caption
+  ///
+  /// In en, this message translates to:
+  /// **'Same as previous period'**
+  String get activityDeltaSame;
+
+  /// Section header for the worship recording trend bar chart
+  ///
+  /// In en, this message translates to:
+  /// **'Recording Trend'**
+  String get activityTrendTitle;
+
+  /// Short week label used on the 30-day trend chart
+  ///
+  /// In en, this message translates to:
+  /// **'W{weekNumber}'**
+  String activityTrendWeekLabel(int weekNumber);
+
+  /// Section header for per-prayer breakdown in Insights
+  ///
+  /// In en, this message translates to:
+  /// **'Prayer Distribution'**
+  String get activityPrayerDistributionTitle;
+
+  /// Section header for personal worship goals breakdown in Insights
+  ///
+  /// In en, this message translates to:
+  /// **'Personal Goals Distribution'**
+  String get activityGoalsDistributionTitle;
+
+  /// Localized error message for invalid or future activity date
+  ///
+  /// In en, this message translates to:
+  /// **'The selected date is not valid for recording.'**
+  String get activityErrorInvalidDate;
+
+  /// Localized error message when loading worship records fails
+  ///
+  /// In en, this message translates to:
+  /// **'Your worship records could not be loaded right now. Please try again.'**
+  String get activityErrorLoadFailed;
+
+  /// Localized error message when saving worship records fails
+  ///
+  /// In en, this message translates to:
+  /// **'Your changes could not be saved right now. Please try again.'**
+  String get activityErrorSaveFailed;
+
+  /// Localized error message when loading past worship history fails
+  ///
+  /// In en, this message translates to:
+  /// **'Some past records could not be loaded right now.'**
+  String get activityErrorHistoryFailed;
 }
 
 class _AppLocalizationsDelegate

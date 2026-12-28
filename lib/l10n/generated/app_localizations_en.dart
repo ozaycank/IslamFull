@@ -404,9 +404,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get activityQuranReading => 'Quran Reading';
 
   @override
-  String get activityReadToday => 'Read Today';
-
-  @override
   String get activityNotRecorded => 'Not Recorded';
 
   @override
@@ -425,12 +422,6 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
-
-  @override
-  String get statsAvgCompletion => '7-Day Avg';
-
-  @override
-  String get statsQuranDays => 'Quran (7d)';
 
   @override
   String get dailyVerseTitle => 'Verse of the Day';
@@ -2142,7 +2133,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get activityReligiousProgressConsentDesc =>
-      'To record completed prayers and Quran-reading activity in this section, allow optional local progress saving. These activity records stay on this device and are not required to use IslamFull.';
+      'To record daily prayers, Quran reading, dhikr, fasting, personal worship goals, and notes in this section, allow optional local progress saving. These records stay strictly on this device and are not required to use IslamFull.';
 
   @override
   String get journeyReligiousProgressConsentDesc =>
@@ -2403,4 +2394,286 @@ class AppLocalizationsEn extends AppLocalizations {
   String quranSurahNumber(int number) {
     return 'Surah $number';
   }
+
+  @override
+  String get activityReminderEnabled => 'Daily Worship Reminder';
+
+  @override
+  String get activityReminderTime => 'Worship Reminder Time';
+
+  @override
+  String get activityReminderNotificationTitle => 'Daily Worship Log';
+
+  @override
+  String get activityReminderNotificationBody =>
+      'Take a quiet moment to update today\'s prayers and worship.';
+
+  @override
+  String get activityTabDaily => 'Daily';
+
+  @override
+  String get activityTabCalendar => 'Calendar';
+
+  @override
+  String get activityTabInsights => 'Insights';
+
+  @override
+  String get activityPreviousDay => 'Previous day';
+
+  @override
+  String get activityNextDay => 'Next day';
+
+  @override
+  String get activityBackToToday => 'Jump to Today';
+
+  @override
+  String get activityDailySummaryTitle => 'Day Overview';
+
+  @override
+  String activityDailyRecordedProgress(int recorded, int total) {
+    return '$recorded of $total worship items recorded';
+  }
+
+  @override
+  String get activityDailyUnrecordedHint =>
+      'No entries recorded for this day yet. Tap any item below to log it.';
+
+  @override
+  String get activityMarkAllPrayers => 'Mark all';
+
+  @override
+  String get activityClearDay => 'Clear day';
+
+  @override
+  String get activityClearDayConfirmTitle => 'Clear this day\'s entries?';
+
+  @override
+  String get activityClearDayConfirmDesc =>
+      'This removes all saved worship entries and notes for the selected date. You can undo right away.';
+
+  @override
+  String get activityDayClearedMessage => 'Day\'s entries cleared.';
+
+  @override
+  String get activityUndo => 'Undo';
+
+  @override
+  String get activityCancel => 'Cancel';
+
+  @override
+  String get activityCoreWorshipSection => 'Daily Worship';
+
+  @override
+  String get activityDhikr => 'Dua & Dhikr';
+
+  @override
+  String get activityFasting => 'Fasting';
+
+  @override
+  String get activityPersonalGoalsSection => 'Personal Worship Goals';
+
+  @override
+  String get activityManageGoals => 'Manage goals';
+
+  @override
+  String get activityAddGoal => 'Add personal goal';
+
+  @override
+  String get activityEditGoal => 'Edit goal';
+
+  @override
+  String get activityDeleteGoal => 'Delete goal';
+
+  @override
+  String get activityGoalNameLabel => 'Goal name';
+
+  @override
+  String get activityGoalNameHint => 'e.g. Duha prayer or daily charity';
+
+  @override
+  String get activityGoalIconLabel => 'Icon';
+
+  @override
+  String get activityGoalSuggestionsLabel => 'Suggestions';
+
+  @override
+  String get activityGoalDuplicateError =>
+      'A goal with this name already exists.';
+
+  @override
+  String get activityPersonalGoalsEmptyDesc =>
+      'Optionally add your own worship practices such as Duha, Tahajjud, Salawat, or charity to track at your own pace.';
+
+  @override
+  String get activityPresetDuha => 'Duha Prayer';
+
+  @override
+  String get activityPresetTahajjud => 'Tahajjud';
+
+  @override
+  String get activityPresetCharity => 'Charity (Sadaqah)';
+
+  @override
+  String get activityPresetSalawat => 'Salawat';
+
+  @override
+  String get activityPresetAdhkar => 'Morning & Evening Adhkar';
+
+  @override
+  String get activityIconSparkle => 'Remembrance';
+
+  @override
+  String get activityIconSun => 'Daytime';
+
+  @override
+  String get activityIconMoon => 'Night';
+
+  @override
+  String get activityIconHeart => 'Devotion';
+
+  @override
+  String get activityIconBook => 'Reading';
+
+  @override
+  String get activityIconCharity => 'Charity';
+
+  @override
+  String get activityNoteSection => 'Personal Note';
+
+  @override
+  String get activityAddNoteHint =>
+      'Add a private reflection or note for this day...';
+
+  @override
+  String get activityEditNote => 'Daily Reflection Note';
+
+  @override
+  String get activityNotePlaceholder =>
+      'Write a short personal reminder or gratitude note (stays only on this device).';
+
+  @override
+  String get activitySave => 'Save';
+
+  @override
+  String get activityRemoveNote => 'Remove note';
+
+  @override
+  String get activityPreviousMonth => 'Previous month';
+
+  @override
+  String get activityNextMonth => 'Next month';
+
+  @override
+  String get activityLegendRecorded => 'Recorded';
+
+  @override
+  String get activityLegendUnrecorded => 'Not recorded';
+
+  @override
+  String get activityCalendarHonestyNote =>
+      'Days without a dot simply have no saved log entry and are never treated as missed worship.';
+
+  @override
+  String get activityCalendarNoRecordForDay =>
+      'No worship log entry has been saved for this date.';
+
+  @override
+  String get activityLogThisDay => 'Log this day';
+
+  @override
+  String get activityEditThisDay => 'Edit this day';
+
+  @override
+  String activityRecordedItemsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count recorded items',
+      one: '1 recorded item',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get activityMonthEmptyDesc =>
+      'No entries have been recorded in this month yet. Select any past or current date above to add one.';
+
+  @override
+  String get activityPeriodWeek => '7 Days';
+
+  @override
+  String get activityPeriodMonth => '30 Days';
+
+  @override
+  String get activityInsightsEmptyTitle => 'No recorded days in this period';
+
+  @override
+  String get activityInsightsEmptyDesc =>
+      'Insights are calculated strictly from days you record. Add an entry in the Daily view to see your personal trends here.';
+
+  @override
+  String get activityInsightsGoToDaily => 'Go to Daily Log';
+
+  @override
+  String activityInsightsRecordedScope(int recorded, int total) {
+    return 'Recorded on $recorded of $total days';
+  }
+
+  @override
+  String get activityInsightsHonestNote =>
+      'All averages and breakdowns are calculated strictly from your recorded days. Unrecorded days are never counted as missed.';
+
+  @override
+  String get activityMetricRecordedDays => 'Recorded Days';
+
+  @override
+  String get activityMetricRecordedPrayers => 'Recorded Prayers';
+
+  @override
+  String activityAvgPrayersPerRecordedDay(String average) {
+    return 'Avg $average / 5 on recorded days';
+  }
+
+  @override
+  String activityDeltaMore(int count) {
+    return '+$count vs previous period';
+  }
+
+  @override
+  String activityDeltaLess(int count) {
+    return '-$count vs previous period';
+  }
+
+  @override
+  String get activityDeltaSame => 'Same as previous period';
+
+  @override
+  String get activityTrendTitle => 'Recording Trend';
+
+  @override
+  String activityTrendWeekLabel(int weekNumber) {
+    return 'W$weekNumber';
+  }
+
+  @override
+  String get activityPrayerDistributionTitle => 'Prayer Distribution';
+
+  @override
+  String get activityGoalsDistributionTitle => 'Personal Goals Distribution';
+
+  @override
+  String get activityErrorInvalidDate =>
+      'The selected date is not valid for recording.';
+
+  @override
+  String get activityErrorLoadFailed =>
+      'Your worship records could not be loaded right now. Please try again.';
+
+  @override
+  String get activityErrorSaveFailed =>
+      'Your changes could not be saved right now. Please try again.';
+
+  @override
+  String get activityErrorHistoryFailed =>
+      'Some past records could not be loaded right now.';
 }

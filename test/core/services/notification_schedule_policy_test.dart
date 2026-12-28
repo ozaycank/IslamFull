@@ -397,14 +397,61 @@ void main() {
             NotificationSchedulePolicy.prayerRollingWindowDaysForPlatform(
           TargetPlatform.android,
         );
+        final iosActivityDays = NotificationSchedulePolicy
+            .activityReminderRollingWindowDaysForPlatform(
+          TargetPlatform.iOS,
+        );
+        final androidActivityDays = NotificationSchedulePolicy
+            .activityReminderRollingWindowDaysForPlatform(
+          TargetPlatform.android,
+        );
 
         expect(iosDays, 5);
         expect(androidDays, 7);
+        expect(iosActivityDays, 5);
+        expect(androidActivityDays, 7);
 
-        // 5 prayers x 2 (before-prayer reminder + exact-time) + 7 daily verses
+        // 5 prayers x 2 (50) + 7 daily verses + 5 optional activity reminders = 62 <= 64
         final maxIosPending = (iosDays * 10) +
-            DailyVerseNotificationScheduler.rollingWindowDays;
+            DailyVerseNotificationScheduler.rollingWindowDays +
+            iosActivityDays;
         expect(maxIosPending, lessThanOrEqualTo(64));
+      },
+    );
+
+    test(
+      'creates unique, disjoint, 32-bit safe activity reminder IDs across dates',
+      () {
+        final ids = <int>{};
+        final startDate = DateTime(2026, 1, 1);
+
+        for (var offset = 0; offset < 365; offset++) {
+          final date = startDate.add(Duration(days: offset));
+          final activityId =
+              NotificationSchedulePolicy.activityReminderNotificationIdForDate(
+            date,
+          );
+          final dailyVerseId =
+              NotificationSchedulePolicy.dailyVerseNotificationIdForDate(date);
+
+          expect(ids.add(activityId), isTrue);
+          expect(activityId, greaterThan(0));
+          expect(activityId, lessThanOrEqualTo(2147483647));
+          expect(activityId, isNot(dailyVerseId));
+
+          for (final prayer in PrayerName.values) {
+            expect(
+              activityId,
+              isNot(NotificationSchedulePolicy.prayerNotificationId(prayer, date)),
+            );
+            expect(
+              activityId,
+              isNot(
+                NotificationSchedulePolicy.exactPrayerNotificationId(prayer, date),
+              ),
+            );
+          }
+        }
       },
     );
   });

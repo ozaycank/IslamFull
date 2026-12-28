@@ -395,9 +395,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get activityQuranReading => 'Kur\'an Okuma';
 
   @override
-  String get activityReadToday => 'Bugün Okundu';
-
-  @override
   String get activityNotRecorded => 'Kayıt Yok';
 
   @override
@@ -410,12 +407,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String statsDays(int count) {
     return '$count Gün';
   }
-
-  @override
-  String get statsAvgCompletion => '7 Günlük Ort.';
-
-  @override
-  String get statsQuranDays => 'Kur\'an (7G)';
 
   @override
   String get dailyVerseTitle => 'Günün Ayeti';
@@ -2117,7 +2108,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get activityReligiousProgressConsentDesc =>
-      'İbadet takibi; tamamlandı olarak işaretlediğiniz namazları ve Kur\'an okuma işaretinizi bu cihazda yerel olarak saklar. Bu ilerlemenin kaydedilmesi isteğe bağlıdır. IslamFull\'un diğer özelliklerini bunu etkinleştirmeden kullanabilirsiniz.';
+      'Bu bölümde günlük namaz, Kur\'an okuma, zikir, oruç, kişisel ibadet hedefleri ve notlarınızı kaydetmek için isteğe bağlı yerel ilerleme kaydına izin verin. Bu kayıtlar yalnızca bu cihazda saklanır ve IslamFull\'u kullanmak için zorunlu değildir.';
 
   @override
   String get journeyReligiousProgressConsentDesc =>
@@ -2372,4 +2363,281 @@ class AppLocalizationsTr extends AppLocalizations {
   String quranSurahNumber(int number) {
     return 'Sure $number';
   }
+
+  @override
+  String get activityReminderEnabled => 'Günlük İbadet Hatırlatıcısı';
+
+  @override
+  String get activityReminderTime => 'İbadet Hatırlatma Saati';
+
+  @override
+  String get activityReminderNotificationTitle => 'Günlük İbadet Kaydı';
+
+  @override
+  String get activityReminderNotificationBody =>
+      'Bugünkü namaz ve ibadet kayıtlarınızı güncellemek için kısa bir an ayırın.';
+
+  @override
+  String get activityTabDaily => 'Günlük';
+
+  @override
+  String get activityTabCalendar => 'Takvim';
+
+  @override
+  String get activityTabInsights => 'Değerlendirme';
+
+  @override
+  String get activityPreviousDay => 'Önceki gün';
+
+  @override
+  String get activityNextDay => 'Sonraki gün';
+
+  @override
+  String get activityBackToToday => 'Bugüne Dön';
+
+  @override
+  String get activityDailySummaryTitle => 'Gün Özeti';
+
+  @override
+  String activityDailyRecordedProgress(int recorded, int total) {
+    return '$total ibadet kaleminden $recorded tanesi kaydedildi';
+  }
+
+  @override
+  String get activityDailyUnrecordedHint =>
+      'Bu gün için henüz kayıt girilmedi. Kaydetmek istediğiniz ibadete dokunabilirsiniz.';
+
+  @override
+  String get activityMarkAllPrayers => 'Tümünü işaretle';
+
+  @override
+  String get activityClearDay => 'Günü temizle';
+
+  @override
+  String get activityClearDayConfirmTitle =>
+      'Bu günün kayıtları temizlensin mi?';
+
+  @override
+  String get activityClearDayConfirmDesc =>
+      'Seçili tarihe ait tüm ibadet kayıtları ve notlar kaldırılacak. İşlemi hemen geri alabilirsiniz.';
+
+  @override
+  String get activityDayClearedMessage => 'Günün kayıtları temizlendi.';
+
+  @override
+  String get activityUndo => 'Geri Al';
+
+  @override
+  String get activityCancel => 'Vazgeç';
+
+  @override
+  String get activityCoreWorshipSection => 'Günlük İbadetler';
+
+  @override
+  String get activityDhikr => 'Dua ve Zikir';
+
+  @override
+  String get activityFasting => 'Oruç';
+
+  @override
+  String get activityPersonalGoalsSection => 'Kişisel İbadet Hedefleri';
+
+  @override
+  String get activityManageGoals => 'Hedefleri yönet';
+
+  @override
+  String get activityAddGoal => 'Kişisel hedef ekle';
+
+  @override
+  String get activityEditGoal => 'Hedefi düzenle';
+
+  @override
+  String get activityDeleteGoal => 'Hedefi sil';
+
+  @override
+  String get activityGoalNameLabel => 'Hedef adı';
+
+  @override
+  String get activityGoalNameHint => 'Örn. Kuşluk namazı veya günlük sadaka';
+
+  @override
+  String get activityGoalIconLabel => 'Simge';
+
+  @override
+  String get activityGoalSuggestionsLabel => 'Öneriler';
+
+  @override
+  String get activityGoalDuplicateError =>
+      'Bu isimde bir hedef zaten bulunuyor.';
+
+  @override
+  String get activityPersonalGoalsEmptyDesc =>
+      'Kuşluk namazı, teheccüd, salavat veya sadaka gibi kendi ibadet hedeflerinizi isteğe bağlı olarak ekleyip kendi ritminizde takip edebilirsiniz.';
+
+  @override
+  String get activityPresetDuha => 'Kuşluk (Duha) Namazı';
+
+  @override
+  String get activityPresetTahajjud => 'Teheccüd Namazı';
+
+  @override
+  String get activityPresetCharity => 'Sadaka';
+
+  @override
+  String get activityPresetSalawat => 'Salavat';
+
+  @override
+  String get activityPresetAdhkar => 'Sabah-Akşam Zikirleri';
+
+  @override
+  String get activityIconSparkle => 'Zikir';
+
+  @override
+  String get activityIconSun => 'Gündüz';
+
+  @override
+  String get activityIconMoon => 'Gece';
+
+  @override
+  String get activityIconHeart => 'Kalp';
+
+  @override
+  String get activityIconBook => 'Okuma';
+
+  @override
+  String get activityIconCharity => 'Hayır';
+
+  @override
+  String get activityNoteSection => 'Kişisel Not';
+
+  @override
+  String get activityAddNoteHint =>
+      'Bu gün için kendinize özel bir not veya tefekkür ekleyin...';
+
+  @override
+  String get activityEditNote => 'Günlük Not';
+
+  @override
+  String get activityNotePlaceholder =>
+      'Kısa bir şükür veya tefekkür notu yazın (yalnızca bu cihazda saklanır).';
+
+  @override
+  String get activitySave => 'Kaydet';
+
+  @override
+  String get activityRemoveNote => 'Notu kaldır';
+
+  @override
+  String get activityPreviousMonth => 'Önceki ay';
+
+  @override
+  String get activityNextMonth => 'Sonraki ay';
+
+  @override
+  String get activityLegendRecorded => 'Kayıtlı gün';
+
+  @override
+  String get activityLegendUnrecorded => 'Kayıt yok';
+
+  @override
+  String get activityCalendarHonestyNote =>
+      'İşaretsiz günler yalnızca kayıt girilmemiş günlerdir; ibadet yapılmamış olarak değerlendirilmez.';
+
+  @override
+  String get activityCalendarNoRecordForDay =>
+      'Bu tarih için kaydedilmiş bir ibadet verisi bulunmuyor.';
+
+  @override
+  String get activityLogThisDay => 'Bu günü kaydet';
+
+  @override
+  String get activityEditThisDay => 'Bu günü düzenle';
+
+  @override
+  String activityRecordedItemsCount(int count) {
+    return '$count kayıtlı ibadet';
+  }
+
+  @override
+  String get activityMonthEmptyDesc =>
+      'Bu ay için henüz bir kayıt bulunmuyor. Yukarıdan bugünü veya geçmiş bir tarihi seçerek kayıt ekleyebilirsiniz.';
+
+  @override
+  String get activityPeriodWeek => 'Haftalık (7 Gün)';
+
+  @override
+  String get activityPeriodMonth => 'Aylık (30 Gün)';
+
+  @override
+  String get activityInsightsEmptyTitle => 'Bu dönemde kayıtlı gün bulunmuyor';
+
+  @override
+  String get activityInsightsEmptyDesc =>
+      'Değerlendirmeler yalnızca kaydettiğiniz günler üzerinden hesaplanır. Kişisel eğilimlerinizi görmek için Günlük sekmesinden kayıt oluşturabilirsiniz.';
+
+  @override
+  String get activityInsightsGoToDaily => 'Günlük Kayda Git';
+
+  @override
+  String activityInsightsRecordedScope(int recorded, int total) {
+    return '$total günün $recorded gününde kayıt var';
+  }
+
+  @override
+  String get activityInsightsHonestNote =>
+      'Tüm ortalamalar ve dağılımlar yalnızca kayıt girilen günler üzerinden hesaplanır; kayıt bulunmayan günler eksik sayılmaz.';
+
+  @override
+  String get activityMetricRecordedDays => 'Kayıtlı Gün';
+
+  @override
+  String get activityMetricRecordedPrayers => 'Kayıtlı Namaz';
+
+  @override
+  String activityAvgPrayersPerRecordedDay(String average) {
+    return 'Kayıtlı günlerde ort. $average / 5';
+  }
+
+  @override
+  String activityDeltaMore(int count) {
+    return 'Önceki döneme göre +$count';
+  }
+
+  @override
+  String activityDeltaLess(int count) {
+    return 'Önceki döneme göre -$count';
+  }
+
+  @override
+  String get activityDeltaSame => 'Önceki dönemle aynı';
+
+  @override
+  String get activityTrendTitle => 'Kayıt Eğilimi';
+
+  @override
+  String activityTrendWeekLabel(int weekNumber) {
+    return 'H$weekNumber';
+  }
+
+  @override
+  String get activityPrayerDistributionTitle => 'Namaz Dağılımı';
+
+  @override
+  String get activityGoalsDistributionTitle => 'Kişisel Hedefler Dağılımı';
+
+  @override
+  String get activityErrorInvalidDate =>
+      'Seçilen tarih kayıt için uygun değil.';
+
+  @override
+  String get activityErrorLoadFailed =>
+      'İbadet kayıtlarınız şu anda yüklenemedi. Lütfen tekrar deneyin.';
+
+  @override
+  String get activityErrorSaveFailed =>
+      'Değişiklikleriniz şu anda kaydedilemedi. Lütfen tekrar deneyin.';
+
+  @override
+  String get activityErrorHistoryFailed =>
+      'Bazı geçmiş kayıtlar şu anda yüklenemedi.';
 }

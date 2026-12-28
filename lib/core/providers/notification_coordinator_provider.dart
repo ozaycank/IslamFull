@@ -4,6 +4,7 @@ import 'dart:developer' as developer;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../features/activity/application/services/activity_reminder_scheduler.dart';
 import '../../features/prayer/prayer_times/application/providers/prayer_times_notifier.dart';
 import '../../features/quran/application/services/daily_verse_notification_content_service.dart';
 import '../../features/quran/application/services/daily_verse_notification_scheduler.dart';
@@ -18,8 +19,8 @@ import '../services/local_notification_service.dart';
 /// Coordinates notification behavior between otherwise independent features.
 ///
 /// Settings owns user preferences, Prayer owns calculated prayer data, Quran
-/// owns verse content, and this provider is the application-level composition
-/// point that connects them.
+/// owns verse content, Activity owns optional worship log reminders, and this
+/// provider is the application-level composition point that connects them.
 final notificationCoordinatorProvider = Provider<void>((ref) {
   final notificationService = getIt<LocalNotificationService>();
 
@@ -35,6 +36,14 @@ final notificationCoordinatorProvider = Provider<void>((ref) {
 
   final dailyVerseController = _DailyVerseSyncController(
     scheduler: dailyVerseScheduler,
+  );
+
+  final activityReminderScheduler = ActivityReminderScheduler(
+    notificationService: notificationService,
+  );
+
+  final activityReminderController = _ActivityReminderSyncController(
+    scheduler: activityReminderScheduler,
   );
 
   void enqueueDailyVerseSync() {
@@ -66,18 +75,58 @@ final notificationCoordinatorProvider = Provider<void>((ref) {
     );
   }
 
+  void enqueueActivityReminderSync() {
+    final settings = ref.read(
+      notificationSettingsProvider,
+    );
+
+    final prayerState = ref.read(
+      prayerTimesNotifierProvider,
+    );
+
+    final languageCode = ref
+        .read(
+          languageSettingsNotifierProvider,
+        )
+        .locale
+        .languageCode;
+
+    activityReminderController.enqueue(
+      _ActivityReminderSyncRequest(
+        settingsLoaded: settings.isLoaded,
+        platformSupported: settings.platformSupported,
+        masterEnabled: settings.masterEnabled,
+        activityReminderEnabled: settings.activityReminderEnabled,
+        activityReminderTime: settings.activityReminderTime,
+        languageCode: languageCode,
+        timezoneId: prayerState.location?.timezoneIdentifier,
+      ),
+    );
+  }
+
   ref.listen(
     notificationSettingsProvider,
     (previous, next) {
-      final relevantChange = previous == null ||
+      final dailyVerseChanged = previous == null ||
           previous.isLoaded != next.isLoaded ||
           previous.platformSupported != next.platformSupported ||
           previous.masterEnabled != next.masterEnabled ||
           previous.dailyVerseEnabled != next.dailyVerseEnabled ||
           previous.dailyVerseTime != next.dailyVerseTime;
 
-      if (relevantChange) {
+      if (dailyVerseChanged) {
         enqueueDailyVerseSync();
+      }
+
+      final activityReminderChanged = previous == null ||
+          previous.isLoaded != next.isLoaded ||
+          previous.platformSupported != next.platformSupported ||
+          previous.masterEnabled != next.masterEnabled ||
+          previous.activityReminderEnabled != next.activityReminderEnabled ||
+          previous.activityReminderTime != next.activityReminderTime;
+
+      if (activityReminderChanged) {
+        enqueueActivityReminderSync();
       }
     },
     fireImmediately: true,
@@ -91,6 +140,7 @@ final notificationCoordinatorProvider = Provider<void>((ref) {
       }
 
       enqueueDailyVerseSync();
+      enqueueActivityReminderSync();
     },
   );
 
@@ -118,6 +168,7 @@ final notificationCoordinatorProvider = Provider<void>((ref) {
 
       if (locationChanged || scheduleDateChanged) {
         enqueueDailyVerseSync();
+        enqueueActivityReminderSync();
       }
     },
   );
@@ -231,6 +282,99 @@ class _DailyVerseSyncController {
       languageCode: request.languageCode,
       timezoneId: timezoneId,
       title: localizations.dailyVerseTitle,
+    );
+  }
+}
+
+class _ActivityReminderSyncRequest {
+  final bool settingsLoaded;
+  final bool platformSupported;
+  final bool masterEnabled;
+  final bool activityReminderEnabled;
+  final String activityReminderTime;
+  final String languageCode;
+  final String? timezoneId;
+
+  const _ActivityReminderSyncRequest({
+    required this.settingsLoaded,
+    required this.platformSupported,
+    required this.masterEnabled,
+    required this.activityReminderEnabled,
+    required this.activityReminderTime,
+    required this.languageCode,
+    required this.timezoneId,
+  });
+}
+
+class _ActivityReminderSyncController {
+  final ActivityReminderScheduler _scheduler;
+
+  _ActivityReminderSyncRequest? _pendingRequest;
+  bool _isProcessing = false;
+
+  _ActivityReminderSyncController({
+    required ActivityReminderScheduler scheduler,
+  }) : _scheduler = scheduler;
+
+  void enqueue(_ActivityReminderSyncRequest request) {
+    _pendingRequest = request;
+
+    if (!_isProcessing) {
+      unawaited(_processQueue());
+    }
+  }
+
+  Future<void> _processQueue() async {
+    _isProcessing = true;
+
+    try {
+      while (_pendingRequest != null) {
+        final request = _pendingRequest!;
+        _pendingRequest = null;
+
+        try {
+          await _execute(request);
+        } catch (error, stackTrace) {
+          developer.log(
+            'Activity reminder notification synchronization failed.',
+            name: 'NotificationCoordinator',
+            error: error,
+            stackTrace: stackTrace,
+          );
+        }
+      }
+    } finally {
+      _isProcessing = false;
+    }
+  }
+
+  Future<void> _execute(_ActivityReminderSyncRequest request) async {
+    if (!request.settingsLoaded || !request.platformSupported) {
+      return;
+    }
+
+    if (!request.masterEnabled || !request.activityReminderEnabled) {
+      await _scheduler.cancel(
+        timezoneId: request.timezoneId,
+      );
+      return;
+    }
+
+    final timezoneId = request.timezoneId;
+
+    if (timezoneId == null || timezoneId.trim().isEmpty) {
+      return;
+    }
+
+    final localizations = await AppLocalizations.delegate.load(
+      Locale(request.languageCode),
+    );
+
+    await _scheduler.reschedule(
+      notificationTime: request.activityReminderTime,
+      timezoneId: timezoneId,
+      title: localizations.activityReminderNotificationTitle,
+      body: localizations.activityReminderNotificationBody,
     );
   }
 }

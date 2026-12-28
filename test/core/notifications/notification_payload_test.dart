@@ -144,6 +144,31 @@ void main() {
     },
   );
 
+  group(
+    'NotificationPayload - Activity Log',
+    () {
+      test(
+        'parses the optional activity-log reminder payload to /activity',
+        () {
+          final payload = NotificationPayload.tryParse('activity-log');
+
+          expect(payload, isA<ActivityLogNotificationPayload>());
+          expect(payload!.location, '/activity');
+        },
+      );
+
+      test(
+        'rejects malformed activity-log payloads with extra segments',
+        () {
+          expect(
+            NotificationPayload.tryParse('activity-log:extra'),
+            isNull,
+          );
+        },
+      );
+    },
+  );
+
   test(
     'ignores empty and unknown notification payloads',
     () {

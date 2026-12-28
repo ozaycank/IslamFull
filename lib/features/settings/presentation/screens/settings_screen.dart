@@ -236,6 +236,46 @@ class _NotificationSection extends ConsumerWidget {
                     },
                   ),
                 ],
+                const Divider(
+                  height: 1,
+                ),
+                SwitchListTile(
+                  title: Text(
+                    l10n.activityReminderEnabled,
+                  ),
+                  value: state.activityReminderEnabled,
+                  activeThumbColor: context.colorScheme.primary,
+                  onChanged: (enabled) {
+                    notifier.toggleActivityReminder(enabled);
+                  },
+                ),
+                if (state.activityReminderEnabled) ...[
+                  const Divider(
+                    height: 1,
+                  ),
+                  SettingsSelectionTile(
+                    title: l10n.activityReminderTime,
+                    value: _parseTime(
+                      state.activityReminderTime,
+                    ).format(context),
+                    onTap: () async {
+                      final selectedTime = await showTimePicker(
+                        context: context,
+                        initialTime: _parseTime(
+                          state.activityReminderTime,
+                        ),
+                      );
+
+                      if (selectedTime == null) {
+                        return;
+                      }
+
+                      await notifier.setActivityReminderTime(
+                        _serializeTime(selectedTime),
+                      );
+                    },
+                  ),
+                ],
               ],
             ],
           ),

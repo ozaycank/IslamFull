@@ -272,6 +272,62 @@ void main() {
       );
     },
   );
+
+  test(
+    'activity reminder is disabled by default and schedules/cancels cleanly when toggled',
+    () async {
+      await storage.setNotificationsEnabled(true);
+
+      final container = ProviderContainer(
+        overrides: [
+          languageSettingsNotifierProvider.overrideWith(
+            () => _StubLanguageNotifier(const Locale('tr')),
+          ),
+          prayerTimesNotifierProvider.overrideWith(
+            () => _StubPrayerTimesNotifier(
+              PrayerTimesState(
+                location: istanbul,
+                schedule: scheduleForDate(DateTime.utc(2026, 9, 18)),
+              ),
+            ),
+          ),
+        ],
+      );
+      addTearDown(container.dispose);
+
+      container.read(notificationCoordinatorProvider);
+      await flushAsync();
+
+      expect(
+        container.read(notificationSettingsProvider).activityReminderEnabled,
+        isFalse,
+      );
+      expect(notificationService.scheduledActivityReminderCalls, isEmpty);
+
+      notificationService.resetCounters();
+      await container
+          .read(notificationSettingsProvider.notifier)
+          .toggleActivityReminder(true);
+      await flushAsync();
+
+      expect(notificationService.scheduledActivityReminderCalls, isNotEmpty);
+      expect(
+        notificationService.scheduledActivityReminderCalls.first.title,
+        'Günlük İbadet Kaydı',
+      );
+
+      // Disabling cancels only activity reminders without touching prayers
+      notificationService.resetCounters();
+      await container
+          .read(notificationSettingsProvider.notifier)
+          .toggleActivityReminder(false);
+      await flushAsync();
+
+      expect(notificationService.cancelActivityReminderWindowCount, 1);
+      expect(notificationService.cancelAllCount, 0);
+      expect(notificationService.scheduledActivityReminderCalls, isEmpty);
+    },
+  );
 }
 
 class _InMemorySecureStorage extends SecureStorageService {
@@ -322,10 +378,12 @@ class _RecordingLocalNotificationService extends LocalNotificationService {
   int cancelAllCount = 0;
   int cancelPrayerWindowCount = 0;
   int cancelDailyVerseWindowCount = 0;
+  int cancelActivityReminderWindowCount = 0;
   final List<({String title, String body})> scheduledPrayerCalls = [];
   final List<({String title, String body})> scheduledExactPrayerCalls = [];
   final List<({String title, String body, String payload})>
       scheduledDailyVerseCalls = [];
+  final List<({String title, String body})> scheduledActivityReminderCalls = [];
 
   @override
   bool get isSupportedPlatform => true;
@@ -347,6 +405,14 @@ class _RecordingLocalNotificationService extends LocalNotificationService {
     required int days,
   }) async {
     cancelDailyVerseWindowCount++;
+  }
+
+  @override
+  Future<void> cancelActivityReminderWindow(
+    DateTime startDate, {
+    required int days,
+  }) async {
+    cancelActivityReminderWindowCount++;
   }
 
   @override
@@ -391,13 +457,27 @@ class _RecordingLocalNotificationService extends LocalNotificationService {
     return true;
   }
 
+  @override
+  Future<bool> scheduleActivityReminderForDate({
+    required DateTime date,
+    required String timeString,
+    required String title,
+    required String body,
+    required String timezoneId,
+  }) async {
+    scheduledActivityReminderCalls.add((title: title, body: body));
+    return true;
+  }
+
   void resetCounters() {
     cancelAllCount = 0;
     cancelPrayerWindowCount = 0;
     cancelDailyVerseWindowCount = 0;
+    cancelActivityReminderWindowCount = 0;
     scheduledPrayerCalls.clear();
     scheduledExactPrayerCalls.clear();
     scheduledDailyVerseCalls.clear();
+    scheduledActivityReminderCalls.clear();
   }
 }
 

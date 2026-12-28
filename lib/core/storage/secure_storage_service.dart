@@ -29,6 +29,11 @@ class SecureStorageService {
 
   static const String keyDailyVerseTime = 'sec_key_notif_verse_time';
 
+  static const String keyActivityReminderEnabled =
+      'sec_key_notif_activity_enabled';
+
+  static const String keyActivityReminderTime = 'sec_key_notif_activity_time';
+
   // Appearance preferences
   static const String keyThemeMode = 'sec_key_theme_mode';
 
@@ -158,6 +163,40 @@ class SecureStorageService {
   ) async {
     await write(
       key: keyDailyVerseTime,
+      value: value,
+    );
+  }
+
+  Future<bool> getActivityReminderEnabled() async {
+    final value = await read(
+      key: keyActivityReminderEnabled,
+    );
+
+    return value == 'true';
+  }
+
+  Future<void> setActivityReminderEnabled(
+    bool value,
+  ) async {
+    await write(
+      key: keyActivityReminderEnabled,
+      value: value.toString(),
+    );
+  }
+
+  Future<String> getActivityReminderTime() async {
+    final value = await read(
+      key: keyActivityReminderTime,
+    );
+
+    return value ?? '21:30';
+  }
+
+  Future<void> setActivityReminderTime(
+    String value,
+  ) async {
+    await write(
+      key: keyActivityReminderTime,
       value: value,
     );
   }

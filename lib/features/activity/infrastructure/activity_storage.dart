@@ -2,12 +2,15 @@ import 'package:injectable/injectable.dart';
 
 import '../../../core/base/result.dart';
 import '../domain/activity_models.dart';
+import '../utils/activity_date_utils.dart';
 import 'datasources/activity_local_data_source.dart';
 
 @LazySingleton(
   as: ActivityRepository,
 )
 class ActivityRepositoryImpl implements ActivityRepository {
+  static const String _customHabitsStorageKey = '_custom_habits';
+
   final ActivityLocalDataSource _dataSource;
 
   ActivityRepositoryImpl(
@@ -65,6 +68,13 @@ class ActivityRepositoryImpl implements ActivityRepository {
       final activities = <DailyActivity>[];
 
       for (final entry in allRecords.entries) {
+        // Reserved metadata entries (such as custom worship habits) share
+        // the same consent-guarded storage map so consent withdrawal purges
+        // everything atomically.
+        if (entry.key.startsWith('_')) {
+          continue;
+        }
+
         final value = entry.value;
 
         if (value is! Map<String, dynamic>) {
@@ -73,12 +83,16 @@ class ActivityRepositoryImpl implements ActivityRepository {
           );
         }
 
-        activities.add(
-          DailyActivity.fromJson(
-            value,
-            fallbackDate: entry.key,
-          ),
+        final parsed = DailyActivity.fromJson(
+          value,
+          fallbackDate: entry.key,
         );
+
+        // Only surface days that actually contain recorded worship data or a
+        // reflection note so unrecorded days are never confused with missed days.
+        if (parsed.hasAnyRecordedActivity) {
+          activities.add(parsed);
+        }
       }
 
       activities.sort(
@@ -104,10 +118,23 @@ class ActivityRepositoryImpl implements ActivityRepository {
   Future<Result<void, ActivityFailure>> saveDailyActivity(
     DailyActivity activity,
   ) async {
+    if (!ActivityDateUtils.isValidFormat(activity.date)) {
+      return const ResultFailure(
+        ActivityFailure(
+          'Invalid activity date.',
+          code: 'invalidActivityDate',
+        ),
+      );
+    }
+
     try {
       final allRecords = await _dataSource.loadAllRecords();
 
-      allRecords[activity.date] = activity.toJson();
+      if (activity.hasAnyRecordedActivity) {
+        allRecords[activity.date] = activity.toJson();
+      } else {
+        allRecords.remove(activity.date);
+      }
 
       await _dataSource.saveAllRecords(
         allRecords,
@@ -120,6 +147,111 @@ class ActivityRepositoryImpl implements ActivityRepository {
       return const ResultFailure(
         ActivityFailure(
           'Failed to save activity',
+          code: 'activityWriteFailed',
+        ),
+      );
+    }
+  }
+
+  @override
+  Future<Result<void, ActivityFailure>> deleteDailyActivity(
+    String date,
+  ) async {
+    if (!ActivityDateUtils.isValidFormat(date)) {
+      return const ResultFailure(
+        ActivityFailure(
+          'Invalid activity date.',
+          code: 'invalidActivityDate',
+        ),
+      );
+    }
+
+    try {
+      final allRecords = await _dataSource.loadAllRecords();
+
+      if (!allRecords.containsKey(date)) {
+        return const Success(null);
+      }
+
+      allRecords.remove(date);
+
+      await _dataSource.saveAllRecords(allRecords);
+
+      return const Success(null);
+    } catch (_) {
+      return const ResultFailure(
+        ActivityFailure(
+          'Failed to delete activity',
+          code: 'activityWriteFailed',
+        ),
+      );
+    }
+  }
+
+  @override
+  Future<Result<List<CustomWorshipHabit>, ActivityFailure>>
+      getCustomHabits() async {
+    try {
+      final allRecords = await _dataSource.loadAllRecords();
+      final rawHabits = allRecords[_customHabitsStorageKey];
+
+      if (rawHabits == null) {
+        return const Success(<CustomWorshipHabit>[]);
+      }
+
+      if (rawHabits is! List) {
+        return const Success(<CustomWorshipHabit>[]);
+      }
+
+      final habits = <CustomWorshipHabit>[];
+      final seenIds = <String>{};
+
+      for (final item in rawHabits) {
+        if (item is! Map<String, dynamic>) {
+          continue;
+        }
+        try {
+          final parsed = CustomWorshipHabit.fromJson(item);
+          if (seenIds.add(parsed.id)) {
+            habits.add(parsed);
+          }
+        } catch (_) {
+          // Skip malformed entries rather than failing the whole activity view.
+        }
+      }
+
+      return Success(List.unmodifiable(habits));
+    } catch (_) {
+      return const ResultFailure(
+        ActivityFailure(
+          'Failed to load custom habits',
+          code: 'activityReadFailed',
+        ),
+      );
+    }
+  }
+
+  @override
+  Future<Result<void, ActivityFailure>> saveCustomHabits(
+    List<CustomWorshipHabit> habits,
+  ) async {
+    try {
+      final allRecords = await _dataSource.loadAllRecords();
+
+      if (habits.isEmpty) {
+        allRecords.remove(_customHabitsStorageKey);
+      } else {
+        allRecords[_customHabitsStorageKey] =
+            habits.map((habit) => habit.toJson()).toList();
+      }
+
+      await _dataSource.saveAllRecords(allRecords);
+
+      return const Success(null);
+    } catch (_) {
+      return const ResultFailure(
+        ActivityFailure(
+          'Failed to save custom habits',
           code: 'activityWriteFailed',
         ),
       );

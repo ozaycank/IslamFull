@@ -88,4 +88,117 @@ void main() {
       expect(stats.last7DaysCompletion, 5 / 35);
     });
   });
+
+  group('ActivityInsightsCalculator Tests', () {
+    test('Returns empty honest insights when no records exist', () {
+      final insights = ActivityInsightsCalculator.calculate(
+        records: const [],
+        todayStr: '2026-08-30',
+        period: ActivityInsightsPeriod.week,
+      );
+
+      expect(insights.hasRecordedData, isFalse);
+      expect(insights.recordedDaysCount, 0);
+      expect(insights.unrecordedDaysCount, 7);
+      expect(insights.averagePrayersPerRecordedDay, 0.0);
+      expect(insights.trendPoints, hasLength(7));
+      expect(insights.trendPoints.every((p) => !p.hasRecord), isTrue);
+    });
+
+    test(
+        'Calculates averages strictly over recorded days without penalizing unrecorded days',
+        () {
+      const habits = [
+        CustomWorshipHabit(
+          id: 'h_duha',
+          title: 'Duha',
+          icon: ActivityHabitIcon.sun,
+        ),
+      ];
+
+      final records = [
+        const DailyActivity(
+          date: '2026-08-30',
+          completedPrayers: {
+            ActivityPrayerType.fajr: true,
+            ActivityPrayerType.dhuhr: true,
+            ActivityPrayerType.asr: true,
+            ActivityPrayerType.maghrib: true,
+            ActivityPrayerType.isha: true,
+          },
+          quranReadingOccurred: true,
+          dhikrOccurred: true,
+          completedCustomHabits: {'h_duha': true},
+        ),
+        const DailyActivity(
+          date: '2026-08-28',
+          completedPrayers: {
+            ActivityPrayerType.fajr: true,
+            ActivityPrayerType.dhuhr: true,
+            ActivityPrayerType.asr: true,
+          },
+          fastingOccurred: true,
+        ),
+        // Previous 7-day period (Aug 17 - Aug 23): 1 recorded day
+        const DailyActivity(
+          date: '2026-08-20',
+          completedPrayers: {ActivityPrayerType.fajr: true},
+        ),
+        // Empty record must be ignored as unrecorded
+        const DailyActivity(date: '2026-08-29'),
+      ];
+
+      final weekly = ActivityInsightsCalculator.calculate(
+        records: records,
+        todayStr: '2026-08-30',
+        period: ActivityInsightsPeriod.week,
+        activeHabits: habits,
+      );
+
+      expect(weekly.recordedDaysCount, 2);
+      expect(weekly.unrecordedDaysCount, 5);
+      expect(weekly.totalRecordedPrayers, 8);
+      // 8 prayers across 2 recorded days = 4.0 (NOT 8/7!)
+      expect(weekly.averagePrayersPerRecordedDay, 4.0);
+      expect(weekly.previousPeriodRecordedDaysCount, 1);
+      expect(weekly.recordedDaysDelta, 1);
+      expect(weekly.quranDaysCount, 1);
+      expect(weekly.dhikrDaysCount, 1);
+      expect(weekly.fastingDaysCount, 1);
+      expect(weekly.prayerBreakdown[ActivityPrayerType.fajr], 2);
+      expect(weekly.prayerBreakdown[ActivityPrayerType.isha], 1);
+      expect(weekly.customHabitDaysCount['h_duha'], 1);
+      expect(weekly.trendPoints, hasLength(7));
+      expect(weekly.trendPoints.last.hasRecord, isTrue);
+      expect(weekly.trendPoints.last.recordedItems, 8);
+    });
+
+    test('Groups 30-day monthly period into 4 chronological trend buckets', () {
+      final records = [
+        const DailyActivity(
+          date: '2026-08-30',
+          completedPrayers: {ActivityPrayerType.fajr: true},
+        ),
+        const DailyActivity(
+          date: '2026-08-05',
+          quranReadingOccurred: true,
+        ),
+      ];
+
+      final monthly = ActivityInsightsCalculator.calculate(
+        records: records,
+        todayStr: '2026-08-30',
+        period: ActivityInsightsPeriod.month,
+      );
+
+      expect(monthly.periodDays, 30);
+      expect(monthly.recordedDaysCount, 2);
+      expect(monthly.trendPoints, hasLength(4));
+      final bucketTotalDays = monthly.trendPoints
+          .fold<int>(0, (sum, point) => sum + point.bucketDays);
+      expect(bucketTotalDays, 30);
+      expect(monthly.trendPoints.first.recordedDays, 1);
+      expect(monthly.trendPoints.last.recordedDays, 1);
+    });
+  });
 }

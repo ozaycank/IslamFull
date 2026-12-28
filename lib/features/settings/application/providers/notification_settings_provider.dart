@@ -17,6 +17,8 @@ class NotificationSettingsState {
   final int prayerReminderMinutes;
   final bool dailyVerseEnabled;
   final String dailyVerseTime;
+  final bool activityReminderEnabled;
+  final String activityReminderTime;
   final bool isLoaded;
   final bool platformSupported;
   final bool notificationPromptDismissed;
@@ -26,6 +28,8 @@ class NotificationSettingsState {
     this.prayerReminderMinutes = 30,
     this.dailyVerseEnabled = false,
     this.dailyVerseTime = '20:00',
+    this.activityReminderEnabled = false,
+    this.activityReminderTime = '21:30',
     this.isLoaded = false,
     this.platformSupported = true,
     this.notificationPromptDismissed = false,
@@ -36,6 +40,8 @@ class NotificationSettingsState {
     int? prayerReminderMinutes,
     bool? dailyVerseEnabled,
     String? dailyVerseTime,
+    bool? activityReminderEnabled,
+    String? activityReminderTime,
     bool? isLoaded,
     bool? platformSupported,
     bool? notificationPromptDismissed,
@@ -46,6 +52,9 @@ class NotificationSettingsState {
           prayerReminderMinutes ?? this.prayerReminderMinutes,
       dailyVerseEnabled: dailyVerseEnabled ?? this.dailyVerseEnabled,
       dailyVerseTime: dailyVerseTime ?? this.dailyVerseTime,
+      activityReminderEnabled:
+          activityReminderEnabled ?? this.activityReminderEnabled,
+      activityReminderTime: activityReminderTime ?? this.activityReminderTime,
       isLoaded: isLoaded ?? this.isLoaded,
       platformSupported: platformSupported ?? this.platformSupported,
       notificationPromptDismissed:
@@ -107,6 +116,9 @@ class NotificationSettingsNotifier extends Notifier<NotificationSettingsState> {
     final reminderMinutes = await _storage.getPrayerReminderMinutes();
     final dailyVerseEnabled = await _storage.getDailyVerseEnabled();
     final dailyVerseTime = await _storage.getDailyVerseTime();
+    final activityReminderEnabled =
+        await _storage.getActivityReminderEnabled();
+    final activityReminderTime = await _storage.getActivityReminderTime();
     final notificationPromptDismissed =
         await _storage.getNotificationPromptDismissed();
 
@@ -115,6 +127,8 @@ class NotificationSettingsNotifier extends Notifier<NotificationSettingsState> {
       prayerReminderMinutes: reminderMinutes,
       dailyVerseEnabled: dailyVerseEnabled,
       dailyVerseTime: dailyVerseTime,
+      activityReminderEnabled: activityReminderEnabled,
+      activityReminderTime: activityReminderTime,
       notificationPromptDismissed: notificationPromptDismissed,
       isLoaded: true,
     );
@@ -228,6 +242,38 @@ class NotificationSettingsNotifier extends Notifier<NotificationSettingsState> {
     );
 
     // Daily Verse scheduling is owned by NotificationCoordinator.
+  }
+
+  Future<void> toggleActivityReminder(
+    bool enabled,
+  ) async {
+    await _storage.setActivityReminderEnabled(enabled);
+
+    state = state.copyWith(
+      activityReminderEnabled: enabled,
+    );
+
+    // Activity reminder scheduling is owned by NotificationCoordinator.
+  }
+
+  Future<void> setActivityReminderTime(
+    String time,
+  ) async {
+    if (!_isValidTime(time)) {
+      throw ArgumentError.value(
+        time,
+        'time',
+        'Time must use the HH:mm 24-hour format.',
+      );
+    }
+
+    await _storage.setActivityReminderTime(time);
+
+    state = state.copyWith(
+      activityReminderTime: time,
+    );
+
+    // Activity reminder scheduling is owned by NotificationCoordinator.
   }
 
   /// Public synchronization entry point used by NotificationCoordinator.

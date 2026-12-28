@@ -613,6 +613,122 @@ class LocalNotificationService {
     );
   }
 
+  /// Cancels a contiguous range of date-specific Activity Log reminders.
+  Future<void> cancelActivityReminderWindow(
+    DateTime startDate, {
+    required int days,
+  }) async {
+    if (days < 1) {
+      throw RangeError.value(
+        days,
+        'days',
+        'The cancellation window must contain at least one day.',
+      );
+    }
+
+    if (!isSupportedPlatform) {
+      return;
+    }
+
+    await _ensureInitialized();
+
+    for (var offset = 0; offset < days; offset++) {
+      final date = DateTime(
+        startDate.year,
+        startDate.month,
+        startDate.day + offset,
+      );
+
+      await _plugin.cancel(
+        NotificationSchedulePolicy.activityReminderNotificationIdForDate(
+          date,
+        ),
+      );
+    }
+  }
+
+  /// Schedules one optional Activity Log reminder for one specific calendar date.
+  Future<bool> scheduleActivityReminderForDate({
+    required DateTime date,
+    required String timeString,
+    required String title,
+    required String body,
+    required String timezoneId,
+  }) async {
+    if (!isSupportedPlatform) {
+      return false;
+    }
+
+    await _ensureInitialized();
+
+    final parsedTime = _parseTime(
+      timeString,
+    );
+
+    if (parsedTime == null) {
+      return false;
+    }
+
+    final location = _resolveLocation(
+      timezoneId,
+    );
+
+    if (location == null) {
+      return false;
+    }
+
+    final scheduledDate = tz.TZDateTime(
+      location,
+      date.year,
+      date.month,
+      date.day,
+      parsedTime.hour,
+      parsedTime.minute,
+    );
+
+    final now = tz.TZDateTime.now(
+      location,
+    );
+
+    if (!scheduledDate.isAfter(now)) {
+      return false;
+    }
+
+    final id = NotificationSchedulePolicy.activityReminderNotificationIdForDate(
+      date,
+    );
+
+    await _plugin.cancel(id);
+
+    await _scheduleWithAndroidFallback(
+      id: id,
+      title: title,
+      body: body,
+      scheduledDate: scheduledDate,
+      details: _activityReminderNotificationDetails(body),
+      payload: 'activity-log',
+    );
+
+    return true;
+  }
+
+  NotificationDetails _activityReminderNotificationDetails(
+    String body,
+  ) {
+    return NotificationDetails(
+      android: AndroidNotificationDetails(
+        'activity_reminders',
+        'Worship Log Reminders',
+        channelDescription:
+            'Optional daily reminders to update your worship log',
+        importance: Importance.defaultImportance,
+        priority: Priority.defaultPriority,
+        styleInformation: BigTextStyleInformation(body),
+      ),
+      iOS: const DarwinNotificationDetails(),
+    );
+  }
+
   void _handleNotificationResponse(
     NotificationResponse response,
   ) {

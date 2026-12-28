@@ -409,9 +409,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get activityQuranReading => 'قراءة القرآن';
 
   @override
-  String get activityReadToday => 'تمت القراءة اليوم';
-
-  @override
   String get activityNotRecorded => 'غير مسجل';
 
   @override
@@ -434,12 +431,6 @@ class AppLocalizationsAr extends AppLocalizations {
     );
     return '$_temp0';
   }
-
-  @override
-  String get statsAvgCompletion => 'متوسط 7 أيام';
-
-  @override
-  String get statsQuranDays => 'القرآن (7 أيام)';
 
   @override
   String get dailyVerseTitle => 'آية اليوم';
@@ -2148,7 +2139,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get activityReligiousProgressConsentDesc =>
-      'تُحفظ الصلوات التي تحددها مكتملة وعلامة قراءتك للقرآن محليًا على هذا الجهاز. حفظ هذا التقدم اختياري؛ ويمكنك استخدام بقية ميزات IslamFull دون تفعيله.';
+      'لتسجيل الصلوات اليومية وتلاوة القرآن والذكر والصيام وأهداف العبادة الشخصية وملاحظاتك في هذا القسم، اسمح بحفظ التقدم محليًا بشكل اختياري. تبقى هذه السجلات على هذا الجهاز فقط وليست مطلوبة لاستخدام IslamFull.';
 
   @override
   String get journeyReligiousProgressConsentDesc =>
@@ -2410,4 +2401,287 @@ class AppLocalizationsAr extends AppLocalizations {
   String quranSurahNumber(int number) {
     return 'سورة $number';
   }
+
+  @override
+  String get activityReminderEnabled => 'تذكير سجل العبادات اليومي';
+
+  @override
+  String get activityReminderTime => 'وقت تذكير العبادات';
+
+  @override
+  String get activityReminderNotificationTitle => 'سجل العبادات اليومي';
+
+  @override
+  String get activityReminderNotificationBody =>
+      'خصّص لحظة هادئة لتحديث صلواتك وعباداتك لهذا اليوم.';
+
+  @override
+  String get activityTabDaily => 'اليومي';
+
+  @override
+  String get activityTabCalendar => 'التقويم';
+
+  @override
+  String get activityTabInsights => 'التقييم';
+
+  @override
+  String get activityPreviousDay => 'اليوم السابق';
+
+  @override
+  String get activityNextDay => 'اليوم التالي';
+
+  @override
+  String get activityBackToToday => 'العودة إلى اليوم';
+
+  @override
+  String get activityDailySummaryTitle => 'ملخص اليوم';
+
+  @override
+  String activityDailyRecordedProgress(int recorded, int total) {
+    return 'تم تسجيل $recorded من أصل $total عبادات';
+  }
+
+  @override
+  String get activityDailyUnrecordedHint =>
+      'لم تُسجّل عبادات لهذا اليوم بعد. اضغط على أي بند أدناه لتسجيله.';
+
+  @override
+  String get activityMarkAllPrayers => 'تحديد الكل';
+
+  @override
+  String get activityClearDay => 'مسح اليوم';
+
+  @override
+  String get activityClearDayConfirmTitle => 'مسح سجلات هذا اليوم؟';
+
+  @override
+  String get activityClearDayConfirmDesc =>
+      'سيؤدي ذلك إلى إزالة جميع سجلات العبادات والملاحظات للتاريخ المحدد. يمكنك التراجع فورًا.';
+
+  @override
+  String get activityDayClearedMessage => 'تم مسح سجلات اليوم.';
+
+  @override
+  String get activityUndo => 'تراجع';
+
+  @override
+  String get activityCancel => 'إلغاء';
+
+  @override
+  String get activityCoreWorshipSection => 'عبادات يومية';
+
+  @override
+  String get activityDhikr => 'الدعاء والذكر';
+
+  @override
+  String get activityFasting => 'الصيام';
+
+  @override
+  String get activityPersonalGoalsSection => 'أهداف العبادة الشخصية';
+
+  @override
+  String get activityManageGoals => 'إدارة الأهداف';
+
+  @override
+  String get activityAddGoal => 'إضافة هدف شخصي';
+
+  @override
+  String get activityEditGoal => 'تعديل الهدف';
+
+  @override
+  String get activityDeleteGoal => 'حذف الهدف';
+
+  @override
+  String get activityGoalNameLabel => 'اسم الهدف';
+
+  @override
+  String get activityGoalNameHint => 'مثال: صلاة الضحى أو صدقة يومية';
+
+  @override
+  String get activityGoalIconLabel => 'الأيقونة';
+
+  @override
+  String get activityGoalSuggestionsLabel => 'اقتراحات';
+
+  @override
+  String get activityGoalDuplicateError => 'يوجد هدف بهذا الاسم بالفعل.';
+
+  @override
+  String get activityPersonalGoalsEmptyDesc =>
+      'يمكنك اختياريًا إضافة عباداتك الخاصة مثل صلاة الضحى أو التهجد أو الصلاة على النبي أو الصدقة لمتابعتها بوتيرتك الخاصة.';
+
+  @override
+  String get activityPresetDuha => 'صلاة الضحى';
+
+  @override
+  String get activityPresetTahajjud => 'صلاة التهجد';
+
+  @override
+  String get activityPresetCharity => 'الصدقة';
+
+  @override
+  String get activityPresetSalawat => 'الصلاة على النبي';
+
+  @override
+  String get activityPresetAdhkar => 'أذكار الصباح والمساء';
+
+  @override
+  String get activityIconSparkle => 'ذكر';
+
+  @override
+  String get activityIconSun => 'نهار';
+
+  @override
+  String get activityIconMoon => 'ليل';
+
+  @override
+  String get activityIconHeart => 'قلب';
+
+  @override
+  String get activityIconBook => 'قراءة';
+
+  @override
+  String get activityIconCharity => 'صدقة';
+
+  @override
+  String get activityNoteSection => 'ملاحظة شخصية';
+
+  @override
+  String get activityAddNoteHint => 'أضف ملاحظة خاصة أو تأملًا لهذا اليوم...';
+
+  @override
+  String get activityEditNote => 'ملاحظة اليوم';
+
+  @override
+  String get activityNotePlaceholder =>
+      'اكتب ملاحظة شخصية قصيرة أو خاطرة شكر (تبقى على هذا الجهاز فقط).';
+
+  @override
+  String get activitySave => 'حفظ';
+
+  @override
+  String get activityRemoveNote => 'حذف الملاحظة';
+
+  @override
+  String get activityPreviousMonth => 'الشهر السابق';
+
+  @override
+  String get activityNextMonth => 'الشهر التالي';
+
+  @override
+  String get activityLegendRecorded => 'يوم مسجّل';
+
+  @override
+  String get activityLegendUnrecorded => 'غير مسجّل';
+
+  @override
+  String get activityCalendarHonestyNote =>
+      'الأيام غير المحددة تعني فقط عدم وجود سجل محفوظ لها، ولا تُعدّ تقصيرًا في العبادة.';
+
+  @override
+  String get activityCalendarNoRecordForDay =>
+      'لا يوجد سجل عبادات محفوظ لهذا التاريخ.';
+
+  @override
+  String get activityLogThisDay => 'سجّل هذا اليوم';
+
+  @override
+  String get activityEditThisDay => 'تعديل هذا اليوم';
+
+  @override
+  String activityRecordedItemsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count عنصر مسجّل',
+      many: '$count عنصرًا مسجّلًا',
+      few: '$count عناصر مسجّلة',
+      two: 'عنصران مسجّلان',
+      one: 'عنصر واحد مسجّل',
+      zero: 'لا توجد عناصر مسجّلة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get activityMonthEmptyDesc =>
+      'لا توجد سجلات محفوظة في هذا الشهر بعد. اختر اليوم أو أي تاريخ سابق أعلاه لإضافة سجل.';
+
+  @override
+  String get activityPeriodWeek => 'أسبوعي (7 أيام)';
+
+  @override
+  String get activityPeriodMonth => 'شهري (30 يومًا)';
+
+  @override
+  String get activityInsightsEmptyTitle => 'لا توجد أيام مسجّلة في هذه الفترة';
+
+  @override
+  String get activityInsightsEmptyDesc =>
+      'تُحسب التقييمات فقط من الأيام التي تسجّلها. أضف سجلًا في تبويب اليومي لعرض اتجاهاتك الشخصية هنا.';
+
+  @override
+  String get activityInsightsGoToDaily => 'الانتقال إلى السجل اليومي';
+
+  @override
+  String activityInsightsRecordedScope(int recorded, int total) {
+    return 'تم التسجيل في $recorded من أصل $total يومًا';
+  }
+
+  @override
+  String get activityInsightsHonestNote =>
+      'تُحسب جميع المتوسطات والتوزيعات فقط من الأيام التي سجّلتها؛ ولا تُحتسب الأيام غير المسجّلة كتقصير.';
+
+  @override
+  String get activityMetricRecordedDays => 'الأيام المسجّلة';
+
+  @override
+  String get activityMetricRecordedPrayers => 'الصلوات المسجّلة';
+
+  @override
+  String activityAvgPrayersPerRecordedDay(String average) {
+    return 'المتوسط $average / 5 في الأيام المسجّلة';
+  }
+
+  @override
+  String activityDeltaMore(int count) {
+    return '+$count مقارنة بالفترة السابقة';
+  }
+
+  @override
+  String activityDeltaLess(int count) {
+    return '-$count مقارنة بالفترة السابقة';
+  }
+
+  @override
+  String get activityDeltaSame => 'مماثل للفترة السابقة';
+
+  @override
+  String get activityTrendTitle => 'اتجاه التسجيل';
+
+  @override
+  String activityTrendWeekLabel(int weekNumber) {
+    return 'أ$weekNumber';
+  }
+
+  @override
+  String get activityPrayerDistributionTitle => 'توزيع الصلوات';
+
+  @override
+  String get activityGoalsDistributionTitle => 'توزيع الأهداف الشخصية';
+
+  @override
+  String get activityErrorInvalidDate => 'التاريخ المحدد غير صالح للتسجيل.';
+
+  @override
+  String get activityErrorLoadFailed =>
+      'تعذّر تحميل سجلات العبادات حاليًا. يُرجى المحاولة مرة أخرى.';
+
+  @override
+  String get activityErrorSaveFailed =>
+      'تعذّر حفظ تغييراتك حاليًا. يُرجى المحاولة مرة أخرى.';
+
+  @override
+  String get activityErrorHistoryFailed =>
+      'تعذّر تحميل بعض السجلات السابقة حاليًا.';
 }

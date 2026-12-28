@@ -30,6 +30,12 @@ final class NotificationSchedulePolicy {
   /// date-specific daily verse IDs.
   static const int _exactPrayerNotificationIdBase = 1100000000;
 
+  /// First ID reserved for optional date-specific activity log reminders.
+  ///
+  /// Disjoint from prayer (~202M), daily verse (1,000M+), and exact prayer
+  /// (1,100M+202M = 1,302M+) ranges while staying within signed 32-bit ints.
+  static const int _activityReminderNotificationIdBase = 1200000000;
+
   /// Maximum prayer reminder offset currently supported by the application.
   static const int maxPrayerReminderMinutes = 180;
 
@@ -38,12 +44,24 @@ final class NotificationSchedulePolicy {
   static const int prayerRollingWindowDays = 7;
 
   /// Number of calendar days kept on iOS so 5 days x 10 prayer notifications
-  /// (50) plus 7 daily verse notifications (57 total) stay safely below the
-  /// iOS UNUserNotificationCenter limit of 64 pending local notifications.
+  /// (50), 7 daily verse notifications (57), and up to 5 optional activity
+  /// reminders (62 total) stay safely below the iOS UNUserNotificationCenter
+  /// limit of 64 pending local notifications.
   static const int iosPrayerRollingWindowDays = 5;
+
+  /// Number of calendar days kept for optional activity log reminders on
+  /// Android and other non-iOS platforms.
+  static const int activityReminderRollingWindowDays = 7;
+
+  /// Number of calendar days kept for optional activity log reminders on iOS.
+  static const int iosActivityReminderRollingWindowDays = 5;
 
   /// Includes yesterday and one extra future day to remove stale schedules.
   static const int prayerCleanupWindowDays = prayerRollingWindowDays + 2;
+
+  /// Includes yesterday and one extra future day to clear stale activity reminders.
+  static const int activityReminderCleanupWindowDays =
+      activityReminderRollingWindowDays + 2;
 
   /// Returns the platform-appropriate prayer notification rolling window.
   static int prayerRollingWindowDaysForPlatform(TargetPlatform platform) {
@@ -52,6 +70,17 @@ final class NotificationSchedulePolicy {
     }
 
     return prayerRollingWindowDays;
+  }
+
+  /// Returns the platform-appropriate activity reminder rolling window.
+  static int activityReminderRollingWindowDaysForPlatform(
+    TargetPlatform platform,
+  ) {
+    if (platform == TargetPlatform.iOS) {
+      return iosActivityReminderRollingWindowDays;
+    }
+
+    return activityReminderRollingWindowDays;
   }
 
   /// Creates a deterministic ID for a prayer reminder scheduled before prayer.
@@ -97,6 +126,14 @@ final class NotificationSchedulePolicy {
     DateTime date,
   ) {
     return _dailyVerseDateIdBase + _dateKey(date);
+  }
+
+  /// Creates a stable notification ID for the optional activity log reminder
+  /// scheduled on [date].
+  static int activityReminderNotificationIdForDate(
+    DateTime date,
+  ) {
+    return _activityReminderNotificationIdBase + _dateKey(date);
   }
 
   /// Calculates when a prayer reminder must be displayed.

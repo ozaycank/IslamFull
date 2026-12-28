@@ -37,6 +37,12 @@ sealed class NotificationPayload {
       case 'prayer-time':
         return _parsePrayer(parts);
 
+      case 'activity-log':
+        if (parts.length != 1) {
+          return null;
+        }
+        return const ActivityLogNotificationPayload();
+
       default:
         return null;
     }
@@ -115,4 +121,11 @@ final class PrayerNotificationPayload extends NotificationPayload {
 
   @override
   String get location => AppRoutes.prayer;
+}
+
+final class ActivityLogNotificationPayload extends NotificationPayload {
+  const ActivityLogNotificationPayload();
+
+  @override
+  String get location => AppRoutes.activity;
 }

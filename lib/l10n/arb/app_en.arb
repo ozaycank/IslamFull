@@ -513,10 +513,6 @@
   "@activityQuranReading": {
     "description": "Activity Quran reading section"
   },
-  "activityReadToday": "Read Today",
-  "@activityReadToday": {
-    "description": "Activity read today status"
-  },
   "activityNotRecorded": "Not Recorded",
   "@activityNotRecorded": {
     "description": "Activity not recorded status"
@@ -537,14 +533,6 @@
         "type": "int"
       }
     }
-  },
-  "statsAvgCompletion": "7-Day Avg",
-  "@statsAvgCompletion": {
-    "description": "7-day average completion"
-  },
-  "statsQuranDays": "Quran (7d)",
-  "@statsQuranDays": {
-    "description": "Quran days in last 7 days"
   },
   "dailyVerseTitle": "Verse of the Day",
   "@dailyVerseTitle": {
@@ -2518,7 +2506,7 @@
   "@privacyReligiousProgressActionFailed": {
     "description": "Error shown when optional religious progress privacy preference cannot be updated"
   },
-  "activityReligiousProgressConsentDesc": "To record completed prayers and Quran-reading activity in this section, allow optional local progress saving. These activity records stay on this device and are not required to use IslamFull.",
+  "activityReligiousProgressConsentDesc": "To record daily prayers, Quran reading, dhikr, fasting, personal worship goals, and notes in this section, allow optional local progress saving. These records stay strictly on this device and are not required to use IslamFull.",
   "@activityReligiousProgressConsentDesc": {
     "description": "Activity screen explanation shown when optional local religious progress saving is disabled"
   },
@@ -2876,5 +2864,374 @@
         "type": "int"
       }
     }
+  },
+  "activityReminderEnabled": "Daily Worship Reminder",
+  "@activityReminderEnabled": {
+    "description": "Switch label for optional daily worship log reminder in notification settings"
+  },
+  "activityReminderTime": "Worship Reminder Time",
+  "@activityReminderTime": {
+    "description": "Setting label for daily worship log reminder time"
+  },
+  "activityReminderNotificationTitle": "Daily Worship Log",
+  "@activityReminderNotificationTitle": {
+    "description": "Title of the optional daily worship log reminder notification"
+  },
+  "activityReminderNotificationBody": "Take a quiet moment to update today's prayers and worship.",
+  "@activityReminderNotificationBody": {
+    "description": "Body of the optional daily worship log reminder notification"
+  },
+  "activityTabDaily": "Daily",
+  "@activityTabDaily": {
+    "description": "Activity screen tab label for daily worship log"
+  },
+  "activityTabCalendar": "Calendar",
+  "@activityTabCalendar": {
+    "description": "Activity screen tab label for monthly calendar and history"
+  },
+  "activityTabInsights": "Insights",
+  "@activityTabInsights": {
+    "description": "Activity screen tab label for worship statistics and insights"
+  },
+  "activityPreviousDay": "Previous day",
+  "@activityPreviousDay": {
+    "description": "Tooltip and semantic label for navigating to the previous day"
+  },
+  "activityNextDay": "Next day",
+  "@activityNextDay": {
+    "description": "Tooltip and semantic label for navigating to the next day"
+  },
+  "activityBackToToday": "Jump to Today",
+  "@activityBackToToday": {
+    "description": "Button label to return from a past date to today"
+  },
+  "activityDailySummaryTitle": "Day Overview",
+  "@activityDailySummaryTitle": {
+    "description": "Overview card title when viewing a past date"
+  },
+  "activityDailyRecordedProgress": "{recorded} of {total} worship items recorded",
+  "@activityDailyRecordedProgress": {
+    "description": "Summary text showing how many tracked worship items were recorded on the selected day",
+    "placeholders": {
+      "recorded": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "activityDailyUnrecordedHint": "No entries recorded for this day yet. Tap any item below to log it.",
+  "@activityDailyUnrecordedHint": {
+    "description": "Calm helper text shown when no worship items are recorded on the selected day"
+  },
+  "activityMarkAllPrayers": "Mark all",
+  "@activityMarkAllPrayers": {
+    "description": "Action label to mark all five daily prayers recorded for the selected day"
+  },
+  "activityClearDay": "Clear day",
+  "@activityClearDay": {
+    "description": "Action label to remove all recorded entries for the selected day"
+  },
+  "activityClearDayConfirmTitle": "Clear this day's entries?",
+  "@activityClearDayConfirmTitle": {
+    "description": "Confirmation dialog title before clearing the selected day's records"
+  },
+  "activityClearDayConfirmDesc": "This removes all saved worship entries and notes for the selected date. You can undo right away.",
+  "@activityClearDayConfirmDesc": {
+    "description": "Confirmation dialog message before clearing the selected day's records"
+  },
+  "activityDayClearedMessage": "Day's entries cleared.",
+  "@activityDayClearedMessage": {
+    "description": "Snackbar confirmation shown after clearing a day's activity entries"
+  },
+  "activityUndo": "Undo",
+  "@activityUndo": {
+    "description": "Snackbar action label to restore a cleared day's activity entries"
+  },
+  "activityCancel": "Cancel",
+  "@activityCancel": {
+    "description": "Cancel button label in activity sheets and dialogs"
+  },
+  "activityCoreWorshipSection": "Daily Worship",
+  "@activityCoreWorshipSection": {
+    "description": "Section header for Quran reading, dhikr, and fasting controls"
+  },
+  "activityDhikr": "Dua & Dhikr",
+  "@activityDhikr": {
+    "description": "Worship log item label for daily dua and dhikr"
+  },
+  "activityFasting": "Fasting",
+  "@activityFasting": {
+    "description": "Worship log item label for fasting"
+  },
+  "activityPersonalGoalsSection": "Personal Worship Goals",
+  "@activityPersonalGoalsSection": {
+    "description": "Section header for user-defined custom worship habits"
+  },
+  "activityManageGoals": "Manage goals",
+  "@activityManageGoals": {
+    "description": "Action label and sheet title to manage personal worship goals"
+  },
+  "activityAddGoal": "Add personal goal",
+  "@activityAddGoal": {
+    "description": "Action label and sheet title to add a new personal worship goal"
+  },
+  "activityEditGoal": "Edit goal",
+  "@activityEditGoal": {
+    "description": "Action label and sheet title to edit a personal worship goal"
+  },
+  "activityDeleteGoal": "Delete goal",
+  "@activityDeleteGoal": {
+    "description": "Tooltip label for deleting a personal worship goal"
+  },
+  "activityGoalNameLabel": "Goal name",
+  "@activityGoalNameLabel": {
+    "description": "Input label for personal worship goal title"
+  },
+  "activityGoalNameHint": "e.g. Duha prayer or daily charity",
+  "@activityGoalNameHint": {
+    "description": "Input placeholder for personal worship goal title"
+  },
+  "activityGoalIconLabel": "Icon",
+  "@activityGoalIconLabel": {
+    "description": "Section label for selecting an icon for a personal worship goal"
+  },
+  "activityGoalSuggestionsLabel": "Suggestions",
+  "@activityGoalSuggestionsLabel": {
+    "description": "Section label for suggested personal worship goal presets"
+  },
+  "activityGoalDuplicateError": "A goal with this name already exists.",
+  "@activityGoalDuplicateError": {
+    "description": "Validation message shown when a duplicate personal worship goal name is entered"
+  },
+  "activityPersonalGoalsEmptyDesc": "Optionally add your own worship practices such as Duha, Tahajjud, Salawat, or charity to track at your own pace.",
+  "@activityPersonalGoalsEmptyDesc": {
+    "description": "Empty state explanation for personal worship goals"
+  },
+  "activityPresetDuha": "Duha Prayer",
+  "@activityPresetDuha": {
+    "description": "Suggested personal worship goal preset for Duha prayer"
+  },
+  "activityPresetTahajjud": "Tahajjud",
+  "@activityPresetTahajjud": {
+    "description": "Suggested personal worship goal preset for Tahajjud night prayer"
+  },
+  "activityPresetCharity": "Charity (Sadaqah)",
+  "@activityPresetCharity": {
+    "description": "Suggested personal worship goal preset for charity"
+  },
+  "activityPresetSalawat": "Salawat",
+  "@activityPresetSalawat": {
+    "description": "Suggested personal worship goal preset for sending blessings upon the Prophet"
+  },
+  "activityPresetAdhkar": "Morning & Evening Adhkar",
+  "@activityPresetAdhkar": {
+    "description": "Suggested personal worship goal preset for morning and evening remembrance"
+  },
+  "activityIconSparkle": "Remembrance",
+  "@activityIconSparkle": {
+    "description": "Accessible label for sparkle worship goal icon"
+  },
+  "activityIconSun": "Daytime",
+  "@activityIconSun": {
+    "description": "Accessible label for sun worship goal icon"
+  },
+  "activityIconMoon": "Night",
+  "@activityIconMoon": {
+    "description": "Accessible label for moon worship goal icon"
+  },
+  "activityIconHeart": "Devotion",
+  "@activityIconHeart": {
+    "description": "Accessible label for heart worship goal icon"
+  },
+  "activityIconBook": "Reading",
+  "@activityIconBook": {
+    "description": "Accessible label for book worship goal icon"
+  },
+  "activityIconCharity": "Charity",
+  "@activityIconCharity": {
+    "description": "Accessible label for charity worship goal icon"
+  },
+  "activityNoteSection": "Personal Note",
+  "@activityNoteSection": {
+    "description": "Section header for daily personal reflection note"
+  },
+  "activityAddNoteHint": "Add a private reflection or note for this day...",
+  "@activityAddNoteHint": {
+    "description": "Placeholder text shown on the daily note card when no note is saved"
+  },
+  "activityEditNote": "Daily Reflection Note",
+  "@activityEditNote": {
+    "description": "Bottom sheet title for editing the daily reflection note"
+  },
+  "activityNotePlaceholder": "Write a short personal reminder or gratitude note (stays only on this device).",
+  "@activityNotePlaceholder": {
+    "description": "Input hint inside the daily reflection note sheet"
+  },
+  "activitySave": "Save",
+  "@activitySave": {
+    "description": "Save button label in activity sheets"
+  },
+  "activityRemoveNote": "Remove note",
+  "@activityRemoveNote": {
+    "description": "Button label to remove an existing daily reflection note"
+  },
+  "activityPreviousMonth": "Previous month",
+  "@activityPreviousMonth": {
+    "description": "Tooltip label for navigating to the previous month in the calendar"
+  },
+  "activityNextMonth": "Next month",
+  "@activityNextMonth": {
+    "description": "Tooltip label for navigating to the next month in the calendar"
+  },
+  "activityLegendRecorded": "Recorded",
+  "@activityLegendRecorded": {
+    "description": "Calendar legend label for days with recorded worship entries"
+  },
+  "activityLegendUnrecorded": "Not recorded",
+  "@activityLegendUnrecorded": {
+    "description": "Calendar legend label for days without saved entries"
+  },
+  "activityCalendarHonestyNote": "Days without a dot simply have no saved log entry and are never treated as missed worship.",
+  "@activityCalendarHonestyNote": {
+    "description": "Calm note below the calendar explaining unrecorded days are not treated as missed worship"
+  },
+  "activityCalendarNoRecordForDay": "No worship log entry has been saved for this date.",
+  "@activityCalendarNoRecordForDay": {
+    "description": "Message shown in the calendar selected-day card when no record exists"
+  },
+  "activityLogThisDay": "Log this day",
+  "@activityLogThisDay": {
+    "description": "Button label to open an unrecorded date in the daily log view"
+  },
+  "activityEditThisDay": "Edit this day",
+  "@activityEditThisDay": {
+    "description": "Button label to edit a recorded date in the daily log view"
+  },
+  "activityRecordedItemsCount": "{count, plural, =1{1 recorded item} other{{count} recorded items}}",
+  "@activityRecordedItemsCount": {
+    "description": "Pluralized count of recorded worship items on a history list tile",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "activityMonthEmptyDesc": "No entries have been recorded in this month yet. Select any past or current date above to add one.",
+  "@activityMonthEmptyDesc": {
+    "description": "Empty state description when the currently displayed calendar month has no recorded days"
+  },
+  "activityPeriodWeek": "7 Days",
+  "@activityPeriodWeek": {
+    "description": "Insights period option for trailing 7 days"
+  },
+  "activityPeriodMonth": "30 Days",
+  "@activityPeriodMonth": {
+    "description": "Insights period option for trailing 30 days"
+  },
+  "activityInsightsEmptyTitle": "No recorded days in this period",
+  "@activityInsightsEmptyTitle": {
+    "description": "Empty state title on the Activity insights tab"
+  },
+  "activityInsightsEmptyDesc": "Insights are calculated strictly from days you record. Add an entry in the Daily view to see your personal trends here.",
+  "@activityInsightsEmptyDesc": {
+    "description": "Empty state explanation on the Activity insights tab"
+  },
+  "activityInsightsGoToDaily": "Go to Daily Log",
+  "@activityInsightsGoToDaily": {
+    "description": "Button label on insights empty state to switch to the Daily tab"
+  },
+  "activityInsightsRecordedScope": "Recorded on {recorded} of {total} days",
+  "@activityInsightsRecordedScope": {
+    "description": "Scope header indicating how many days in the selected window have saved entries",
+    "placeholders": {
+      "recorded": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "activityInsightsHonestNote": "All averages and breakdowns are calculated strictly from your recorded days. Unrecorded days are never counted as missed.",
+  "@activityInsightsHonestNote": {
+    "description": "Honesty note on the insights screen explaining that unrecorded days are excluded from averages"
+  },
+  "activityMetricRecordedDays": "Recorded Days",
+  "@activityMetricRecordedDays": {
+    "description": "Insights metric card title for count of recorded days"
+  },
+  "activityMetricRecordedPrayers": "Recorded Prayers",
+  "@activityMetricRecordedPrayers": {
+    "description": "Insights metric card title for total recorded prayers"
+  },
+  "activityAvgPrayersPerRecordedDay": "Avg {average} / 5 on recorded days",
+  "@activityAvgPrayersPerRecordedDay": {
+    "description": "Caption showing average recorded prayers per recorded day",
+    "placeholders": {
+      "average": {
+        "type": "String"
+      }
+    }
+  },
+  "activityDeltaMore": "+{count} vs previous period",
+  "@activityDeltaMore": {
+    "description": "Neutral period-over-period increase caption",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "activityDeltaLess": "-{count} vs previous period",
+  "@activityDeltaLess": {
+    "description": "Neutral period-over-period decrease caption",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "activityDeltaSame": "Same as previous period",
+  "@activityDeltaSame": {
+    "description": "Neutral period-over-period unchanged caption"
+  },
+  "activityTrendTitle": "Recording Trend",
+  "@activityTrendTitle": {
+    "description": "Section header for the worship recording trend bar chart"
+  },
+  "activityTrendWeekLabel": "W{weekNumber}",
+  "@activityTrendWeekLabel": {
+    "description": "Short week label used on the 30-day trend chart",
+    "placeholders": {
+      "weekNumber": {
+        "type": "int"
+      }
+    }
+  },
+  "activityPrayerDistributionTitle": "Prayer Distribution",
+  "@activityPrayerDistributionTitle": {
+    "description": "Section header for per-prayer breakdown in Insights"
+  },
+  "activityGoalsDistributionTitle": "Personal Goals Distribution",
+  "@activityGoalsDistributionTitle": {
+    "description": "Section header for personal worship goals breakdown in Insights"
+  },
+  "activityErrorInvalidDate": "The selected date is not valid for recording.",
+  "@activityErrorInvalidDate": {
+    "description": "Localized error message for invalid or future activity date"
+  },
+  "activityErrorLoadFailed": "Your worship records could not be loaded right now. Please try again.",
+  "@activityErrorLoadFailed": {
+    "description": "Localized error message when loading worship records fails"
+  },
+  "activityErrorSaveFailed": "Your changes could not be saved right now. Please try again.",
+  "@activityErrorSaveFailed": {
+    "description": "Localized error message when saving worship records fails"
+  },
+  "activityErrorHistoryFailed": "Some past records could not be loaded right now.",
+  "@activityErrorHistoryFailed": {
+    "description": "Localized error message when loading past worship history fails"
   }
 }
