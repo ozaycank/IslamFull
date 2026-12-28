@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -34,43 +33,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get navProfile => 'الملف الشخصي';
 
   @override
-  String get homeTitle => 'الرئيسية';
-
-  @override
-  String get homeDesc =>
-      'مرحبًا بك في IslamFull. سيظهر هنا ملخصك الروحي اليومي.';
-
-  @override
   String get prayerTitle => 'مواقيت الصلاة';
-
-  @override
-  String get prayerDesc => 'ستظهر هنا مواقيت الصلاة الدقيقة واتجاه القبلة.';
 
   @override
   String get quranTitle => 'القرآن الكريم';
 
   @override
-  String get quranDesc =>
-      'ستجد هنا قراءة القرآن والتلاوات الصوتية والعلامات المرجعية.';
-
-  @override
-  String get activityDesc => 'تابع صلاتك وأذكارك وصيامك اليومي من هنا.';
-
-  @override
-  String get profileTitle => 'الملف الشخصي';
-
-  @override
-  String get profileDesc =>
-      'أدِر حياتك الإسلامية وتفضيلاتك وإحصاءاتك الشخصية من مكان واحد.';
-
-  @override
   String get settingsTitle => 'الإعدادات';
-
-  @override
-  String get settingsDesc => 'اضبط الإشعارات وطرق الحساب وسمات التطبيق.';
-
-  @override
-  String get openSettingsButton => 'فتح الإعدادات';
 
   @override
   String get emptyStateDefaultTitle => 'لا يوجد محتوى';
@@ -109,26 +78,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get prayerRemainingTime => 'الوقت المتبقي';
 
   @override
-  String get prayerCalculationMethod => 'طريقة الحساب';
-
-  @override
-  String get prayerLocationHeader => 'الموقع';
-
-  @override
   String get prayerRefreshButton => 'تحديث المواقيت';
 
   @override
-  String get prayerSettingsTitle => 'إعدادات الصلاة';
-
-  @override
-  String get prayerSettingsDesc =>
-      'عدّل طريقة حساب المواقيت ومذهب حساب العصر وإعدادات خطوط العرض المرتفعة.';
-
-  @override
   String get locationTitle => 'إعدادات الموقع';
-
-  @override
-  String get currentLocation => 'الموقع الحالي';
 
   @override
   String get refreshLocation => 'تحديث الموقع';
@@ -137,22 +90,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get locationUnavailable => 'الموقع غير متاح';
 
   @override
-  String get locationPermissionDenied => 'يلزم إذن الوصول إلى الموقع.';
-
-  @override
-  String get locationServiceDisabled => 'خدمات الموقع متوقفة.';
-
-  @override
-  String get locationGeocodingFailed => 'تعذر تحديد العنوان.';
-
-  @override
   String get timezoneLabel => 'المنطقة الزمنية';
 
   @override
   String get coordinatesLabel => 'الإحداثيات';
-
-  @override
-  String get unknownCountry => 'غير معروف';
 
   @override
   String get prayerCalculationTitle => 'طرق الحساب';
@@ -165,9 +106,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get highLatitudeStrategyLabel => 'قاعدة خطوط العرض المرتفعة';
-
-  @override
-  String get calculationMethodSaved => 'حُفظت الإعدادات بنجاح.';
 
   @override
   String get settingsSaveFailed => 'حدث خطأ أثناء حفظ الإعدادات.';
@@ -189,9 +127,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get qiblaDirection => 'الاتجاه';
-
-  @override
-  String get qiblaBearing => 'الزاوية';
 
   @override
   String get qiblaLocation => 'الموقع';
@@ -262,9 +197,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get qiblaAligned => 'أنت متجه نحو القبلة';
 
   @override
-  String get compassUnavailable => 'البوصلة غير متاحة';
-
-  @override
   String get compassSensorUnavailable => 'لا يحتوي جهازك على مستشعر بوصلة.';
 
   @override
@@ -313,58 +245,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get methodKarachi => 'جامعة العلوم الإسلامية، كراتشي';
 
   @override
-  String get methodTehran => 'معهد الجيوفيزياء بجامعة طهران';
-
-  @override
-  String get methodShia => 'الشيعة الاثنا عشرية';
-
-  @override
-  String get methodGulf => 'منطقة الخليج';
-
-  @override
-  String get methodKuwait => 'الكويت';
-
-  @override
-  String get methodQatar => 'قطر';
-
-  @override
-  String get methodSingapore => 'المجلس الإسلامي السنغافوري';
-
-  @override
-  String get methodFrance => 'اتحاد المنظمات الإسلامية في فرنسا';
-
-  @override
   String get methodTurkey => 'طريقة رئاسة الشؤون الدينية التركية';
-
-  @override
-  String get methodRussia => 'الإدارة الدينية لمسلمي روسيا';
-
-  @override
-  String get methodMoonsighting => 'لجنة رصد الهلال العالمية';
-
-  @override
-  String get methodDubai => 'دبي';
-
-  @override
-  String get methodJakim => 'دائرة التنمية الإسلامية الماليزية';
-
-  @override
-  String get methodTunisia => 'وزارة الشؤون الدينية التونسية';
-
-  @override
-  String get methodAlgeria => 'وزارة الشؤون الدينية الجزائرية';
-
-  @override
-  String get methodKemenag => 'وزارة الشؤون الدينية الإندونيسية';
-
-  @override
-  String get methodMorocco => 'وزارة الأوقاف والشؤون الإسلامية المغربية';
-
-  @override
-  String get methodPortugal => 'مسجد باريس الكبير';
-
-  @override
-  String get methodJafari => 'الشيعة الاثنا عشرية (الجعفرية)';
 
   @override
   String get asrSingleShadowLabel => 'طول ظل واحد';
@@ -409,34 +290,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get hijriDhuAlHijjah => 'ذو الحجة';
 
   @override
-  String get asrConventionDesc =>
-      'قاعدة طول الظل التي تحدد بداية وقت العصر. يرتبط طول ظل واحد برأي جمهور الفقهاء، بينما يرتبط طول ظلين برأي الإمام أبي حنيفة.';
-
-  @override
-  String get homeGreeting => 'السلام عليكم';
-
-  @override
-  String get homeToday => 'مواقيت اليوم';
-
-  @override
-  String get nextPrayerHeader => 'الصلاة القادمة';
-
-  @override
-  String get viewQibla => 'اتجاه القبلة';
-
-  @override
-  String get openSettings => 'إعدادات التطبيق';
-
-  @override
-  String get homePrayerError => 'تعذر تحميل مواقيت الصلاة.';
-
-  @override
-  String get homePrayerRetry => 'تحديث الموقع';
-
-  @override
-  String get homeComingSoon => 'قريبًا';
-
-  @override
   String get quranSearchHint => 'ابحث عن سورة';
 
   @override
@@ -454,23 +307,10 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get quranDetailPlaceholderText =>
-      'ستُضاف أداة قراءة نص القرآن في مرحلة لاحقة.';
-
-  @override
   String get quranContinueReading => 'متابعة القراءة';
 
   @override
-  String get quranLastRead => 'آخر ما قُرئ';
-
-  @override
   String get quranAyah => 'آية';
-
-  @override
-  String get quranContinue => 'متابعة';
-
-  @override
-  String get quranNoHistory => 'لا يوجد سجل قراءة بعد.';
 
   @override
   String get quranBookmarks => 'العلامات المرجعية';
@@ -578,9 +418,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get activityCompleted => 'مكتمل';
 
   @override
-  String get activityNotCompleted => 'غير مكتمل';
-
-  @override
   String get activityQuranReading => 'قراءة القرآن';
 
   @override
@@ -590,19 +427,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get activityNotRecorded => 'غير مسجل';
 
   @override
-  String get activityMarkAsRead => 'وضع علامة «مقروء»';
-
-  @override
   String get activityHistory => 'السجل';
 
   @override
   String get activityStatistics => 'الإحصاءات';
-
-  @override
-  String get activityEmptyHistory => 'لا توجد سجلات سابقة.';
-
-  @override
-  String get statsStreak => 'الأيام المتتالية الحالية';
 
   @override
   String statsDays(int count) {
@@ -614,15 +442,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get statsQuranDays => 'القرآن (7 أيام)';
-
-  @override
-  String get profileGuest => 'مستخدم زائر';
-
-  @override
-  String get profileGuestDesc => 'سجّل الدخول لنسخ بياناتك احتياطيًا.';
-
-  @override
-  String get profileStatsSummary => 'تقدمك';
 
   @override
   String get dailyVerseTitle => 'آية اليوم';
@@ -652,12 +471,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get activityMotivation => 'اليوم فرصة طيبة لطمأنينة قلبك.';
 
   @override
-  String get activityTodayProgress => 'تقدم اليوم';
-
-  @override
-  String get activityTapToComplete => 'اضغط للتحديد كمكتمل';
-
-  @override
   String get activityHistoryEmptyDesc =>
       'ستتحول هذه الصفحة إلى خريطة لرحلتك الروحية كلما سجّلت عباداتك.';
 
@@ -676,28 +489,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get menuSettingsGroup => 'إعدادات التطبيق';
 
   @override
-  String get menuLanguage => 'اللغة';
-
-  @override
-  String get menuTheme => 'المظهر';
-
-  @override
-  String get menuNotifications => 'الإشعارات';
-
-  @override
-  String get menuPrayerCalc => 'إعدادات حساب الصلاة';
-
-  @override
-  String get menuLocation => 'الموقع';
-
-  @override
-  String get menuSounds => 'أصوات الإشعارات';
-
-  @override
   String get menuPersonalizationGroup => 'التخصيص';
-
-  @override
-  String get menuDailyGoals => 'الأهداف اليومية';
 
   @override
   String get menuPreferences => 'التفضيلات';
@@ -725,9 +517,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get menuPrivacy => 'الخصوصية والمعلومات القانونية';
-
-  @override
-  String get menuSources => 'المصادر';
 
   @override
   String get zakatTitle => 'حساب الزكاة';
@@ -824,9 +613,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get hajjOfficialLinkButton => 'افتح صفحة الحج والعمرة الرسمية';
 
   @override
-  String get comingSoonAlert => 'ستُضاف هذه الميزة في مرحلة قادمة.';
-
-  @override
   String get aboutAppDescription =>
       'IslamFull مساعد إسلامي للحياة اليومية يركز على الخصوصية والبيانات المحلية، صُمم لمتابعة عباداتك اليومية وقراءة القرآن وتحقيق أهدافك الروحية.';
 
@@ -835,10 +621,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get aboutCopyright => '© 2026 IslamFull. جميع الحقوق محفوظة.';
-
-  @override
-  String get privacyPolicyContent =>
-      'صُمم IslamFull للعمل دون الحاجة إلى حساب مستخدم. يمكن حفظ إعدادات الميزات وسجلات الاستخدام الشخصي محليًا على جهازك. لا يُستخدم موقع الجهاز لحساب مواقيت الصلاة والقبلة والمنطقة الزمنية إلا عند طلب المستخدم. وقد تُستخدم خدمات الترميز الجغرافي في الجهاز أو نظام التشغيل للحصول على اسم مكان مقروء. لا تُطلب أذونات الإشعارات المحلية إلا عند تفعيل التذكيرات. تُحفظ بعض التفضيلات والسجلات في تخزين آمن توفره المنصة. لا يبيع IslamFull البيانات الشخصية. تخضع خدمات نظام التشغيل والمواقع الخارجية لسياسات الخصوصية الخاصة بها.';
 
   @override
   String get privacyIntroTitle => 'نظرة عامة على الخصوصية';
@@ -953,9 +735,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get tasbihReset => 'تصفير';
-
-  @override
-  String get tasbihCount => 'عدد الأذكار';
 
   @override
   String tasbihGoal(int goal) {
@@ -1430,9 +1209,6 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get duasRecommendationNote =>
       'تُعرض هذه الأدعية والأذكار للتعلم والتطبيق التطوعي، وليست نظام نقاط أو مكافآت أو إنجازات.';
-
-  @override
-  String get duaWhenLabel => 'متى يُقال؟';
 
   @override
   String get duaArabicLabel => 'النص العربي';
@@ -2381,14 +2157,6 @@ class AppLocalizationsAr extends AppLocalizations {
       'يمكن لتطبيق IslamFull تذكر خطوات التعلم التي زرتها أو حددتها «تم الاطلاع» على هذا الجهاز فقط. حفظ تقدم رحلة المسلم الجديد اختياري، ويمكن استخدام الأدلة التعليمية دون هذا الإذن.';
 
   @override
-  String get privacyReligiousProgressEnabled =>
-      'تسجيل التقدم الديني المحلي مفعّل.';
-
-  @override
-  String get privacyReligiousProgressDisabled =>
-      'تسجيل التقدم الديني المحلي متوقف.';
-
-  @override
   String get quranLocalProgressConsentDesc =>
       'يمكنك السماح بحفظ تقدم القراءة المحلي اختياريًا لتذكر آخر آية قرأتها وعلاماتك المرجعية على جهازك. يمكنك قراءة القرآن دون السماح بذلك.';
 
@@ -2472,20 +2240,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String tasbihSegmentProgress(String dhikr, int current) {
     return 'الذكر $dhikr ($current/33)';
   }
-
-  @override
-  String get turkishTranslationDescription =>
-      'لم يتم التحقق بصورة مستقلة من مصدر مجموعة البيانات المرفقة أو المترجم/صاحب الحقوق. تتطابق مقاطع نموذجية مع النص المعروض على Quran.com باسم \'Turkish Translation (Diyanet)\'؛ لكن هذه المقارنة وحدها لا تثبت المصدر أو حق إعادة التوزيع.';
-
-  @override
-  String get turkishTranslationLicense =>
-      'الترخيص / إعادة التوزيع: غير متحقق منهما. يجب قبل الإصدار الحصول على ترخيص أو إذن مكتوب والتحقق من أنه يسمح بتوزيع نص الترجمة المرفق داخل هذا التطبيق.';
-
-  @override
-  String get turkishComparisonLinkLabel => 'فتح مرجع المقارنة على Quran.com';
-
-  @override
-  String get turkishTermsLinkLabel => 'عرض شروط استخدام Quran.com';
 
   @override
   String get homeUpcomingReligiousDaysTitle => 'الأيام الدينية القادمة';
@@ -2579,4 +2333,64 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get religiousDayRegaibKandili => 'ليلة الرغائب';
+
+  @override
+  String get quranSourcesTooltip => 'المصادر والإسناد';
+
+  @override
+  String get quranSourcesTitle => 'مصادر القرآن والإسناد';
+
+  @override
+  String get quranSourcesIntro =>
+      'فيما يلي معلومات المصدر والإسناد للنص القرآني والترجمات المرفقة بالتطبيق.';
+
+  @override
+  String get quranSourcesArabicTitle => 'النص العربي للقرآن';
+
+  @override
+  String get quranSourcesArabicDescription =>
+      'المصدر: مشروع تنزيل. يجب عرض النص العربي دون تعديل مع الحفاظ على الإسناد إلى المصدر.';
+
+  @override
+  String get quranSourcesArabicLicense =>
+      'الترخيص: Creative Commons Attribution 3.0 (CC BY 3.0).';
+
+  @override
+  String get quranSourcesTanzilLinkLabel => 'فتح موقع تنزيل';
+
+  @override
+  String get quranSourcesTanzilLicenseLinkLabel => 'عرض شروط ترخيص تنزيل';
+
+  @override
+  String get quranSourcesTurkishTitle => 'الترجمة التركية';
+
+  @override
+  String get quranSourcesTurkishDescription =>
+      'المترجم / الناشر: فريق مركز رواد للترجمة (بالتعاون مع جمعية الدعوة بالربوة وجمعية خدمة المحتوى الإسلامي باللغات وموقع IslamHouse.com). المصدر: QuranEnc.com (موسوعة القرآن الكريم) — الإصدار V1.0.4 (2025-09-28). يُعرض النص كما هو دون تعديل أو إضافة أو حذف.';
+
+  @override
+  String get quranSourcesTurkishLicense =>
+      'الترخيص وشروط إعادة النشر: تُعرض الترجمة دون اتصال وفق سياسة إعادة النشر لموقع QuranEnc.com وIslamHouse مع الحفاظ على النص والمصدر ورقم الإصدار (V1.0.4). يمكن إرسال الملاحظات إلى info@quranenc.com.';
+
+  @override
+  String get quranSourcesTurkishLinkLabel =>
+      'فتح الترجمة التركية على QuranEnc.com';
+
+  @override
+  String get quranSourcesEnglishTitle => 'الترجمة الإنجليزية';
+
+  @override
+  String get quranSourcesEnglishDescription =>
+      'المترجم / الناشر: فريق مركز رواد للترجمة (بالتعاون مع جمعية الدعوة بالربوة وجمعية خدمة المحتوى الإسلامي باللغات وموقع IslamHouse.com). المصدر: QuranEnc.com (موسوعة القرآن الكريم) — الإصدار V1.0.22 (2026-12-09). يُعرض النص كما هو دون تعديل أو إضافة أو حذف.';
+
+  @override
+  String get quranSourcesEnglishLicense =>
+      'الترخيص وشروط إعادة النشر: تُعرض الترجمة دون اتصال وفق سياسة إعادة النشر لموقع QuranEnc.com وIslamHouse مع الحفاظ على النص والمصدر ورقم الإصدار (V1.0.22). يمكن إرسال الملاحظات إلى info@quranenc.com.';
+
+  @override
+  String get quranSourcesEnglishLinkLabel =>
+      'فتح الترجمة الإنجليزية على QuranEnc.com';
+
+  @override
+  String get quranSourcesPolicyLinkLabel => 'عرض سياسة إعادة النشر';
 }

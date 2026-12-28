@@ -59,11 +59,7 @@ class QuranHomeScreen extends ConsumerWidget {
           ),
           IconButton(
             icon: const Icon(Icons.info_outline),
-            tooltip: Localizations.localeOf(context).languageCode == 'tr'
-                ? 'Kaynaklar ve atıflar'
-                : Localizations.localeOf(context).languageCode == 'ar'
-                    ? 'المصادر والإسناد'
-                    : 'Sources and attributions',
+            tooltip: l10n.quranSourcesTooltip,
             onPressed: () => context.push(
               '${AppRoutes.quran}/sources',
             ),

@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -34,46 +33,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get navProfile => 'Profile';
 
   @override
-  String get homeTitle => 'Home';
-
-  @override
-  String get homeDesc =>
-      'Welcome to IslamFull. Your daily spiritual overview will appear here.';
-
-  @override
   String get prayerTitle => 'Prayer Times';
-
-  @override
-  String get prayerDesc =>
-      'Accurate prayer times and qibla direction will be displayed here.';
 
   @override
   String get quranTitle => 'Al-Quran';
 
   @override
-  String get quranDesc =>
-      'Holy Quran reading, audio recitations, and bookmarks will be available here.';
-
-  @override
-  String get activityDesc =>
-      'Track your daily prayers, dhikr, and fasting progress here.';
-
-  @override
-  String get profileTitle => 'User Profile';
-
-  @override
-  String get profileDesc =>
-      'Manage your Islamic lifestyle, preferences, and personal statistics all in one place.';
-
-  @override
   String get settingsTitle => 'Settings';
-
-  @override
-  String get settingsDesc =>
-      'Configure notifications, calculation methods, and app themes.';
-
-  @override
-  String get openSettingsButton => 'Open Settings';
 
   @override
   String get emptyStateDefaultTitle => 'No Content Available';
@@ -113,26 +79,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get prayerRemainingTime => 'Remaining Time';
 
   @override
-  String get prayerCalculationMethod => 'Calculation Method';
-
-  @override
-  String get prayerLocationHeader => 'Prayer Location';
-
-  @override
   String get prayerRefreshButton => 'Refresh Times';
 
   @override
-  String get prayerSettingsTitle => 'Prayer Settings';
-
-  @override
-  String get prayerSettingsDesc =>
-      'Adjust the prayer-time calculation method, Asr calculation rule, and high-latitude settings.';
-
-  @override
   String get locationTitle => 'Location Settings';
-
-  @override
-  String get currentLocation => 'Current Location';
 
   @override
   String get refreshLocation => 'Refresh Location';
@@ -141,22 +91,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get locationUnavailable => 'Location Unavailable';
 
   @override
-  String get locationPermissionDenied => 'Location permission is required.';
-
-  @override
-  String get locationServiceDisabled => 'Location services are disabled.';
-
-  @override
-  String get locationGeocodingFailed => 'Failed to resolve address.';
-
-  @override
   String get timezoneLabel => 'Timezone';
 
   @override
   String get coordinatesLabel => 'Coordinates';
-
-  @override
-  String get unknownCountry => 'Unknown';
 
   @override
   String get prayerCalculationTitle => 'Prayer Calculation';
@@ -169,9 +107,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get highLatitudeStrategyLabel => 'High Latitude Strategy';
-
-  @override
-  String get calculationMethodSaved => 'Settings saved successfully.';
 
   @override
   String get settingsSaveFailed => 'Failed to save settings.';
@@ -193,9 +128,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get qiblaDirection => 'Direction';
-
-  @override
-  String get qiblaBearing => 'Bearing';
 
   @override
   String get qiblaLocation => 'Location';
@@ -266,9 +198,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get qiblaAligned => 'Aligned with Qibla';
 
   @override
-  String get compassUnavailable => 'Compass Unavailable';
-
-  @override
   String get compassSensorUnavailable =>
       'Your device does not have a compass sensor.';
 
@@ -319,58 +248,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get methodKarachi => 'University of Islamic Sciences, Karachi';
 
   @override
-  String get methodTehran => 'Institute of Geophysics, University of Tehran';
-
-  @override
-  String get methodShia => 'Shia Ithna-Ashari';
-
-  @override
-  String get methodGulf => 'Gulf Region';
-
-  @override
-  String get methodKuwait => 'Kuwait';
-
-  @override
-  String get methodQatar => 'Qatar';
-
-  @override
-  String get methodSingapore => 'Majlis Ugama Islam Singapura';
-
-  @override
-  String get methodFrance => 'Union des Organisations Islamiques de France';
-
-  @override
   String get methodTurkey => 'Diyanet Approximation Profile';
-
-  @override
-  String get methodRussia => 'Spiritual Administration of Muslims of Russia';
-
-  @override
-  String get methodMoonsighting => 'Moonsighting Committee Worldwide';
-
-  @override
-  String get methodDubai => 'Dubai';
-
-  @override
-  String get methodJakim => 'Jabatan Kemajuan Islam Malaysia';
-
-  @override
-  String get methodTunisia => 'Tunisian Ministry of Religious Affairs';
-
-  @override
-  String get methodAlgeria => 'Algerian Ministry of Religious Affairs';
-
-  @override
-  String get methodKemenag => 'Indonesian Ministry of Religious Affairs';
-
-  @override
-  String get methodMorocco => 'Moroccan Ministry of Habous and Islamic Affairs';
-
-  @override
-  String get methodPortugal => 'Great Mosque of Paris';
-
-  @override
-  String get methodJafari => 'Shia Ithna-Ashari';
 
   @override
   String get asrSingleShadowLabel => 'One-shadow length';
@@ -415,34 +293,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hijriDhuAlHijjah => 'Dhu al-Hijjah';
 
   @override
-  String get asrConventionDesc =>
-      'Shadow-length rule used to determine the beginning of Asr. One-shadow length corresponds to the majority view; two-shadow length corresponds to the view of Imam Abu Hanifa.';
-
-  @override
-  String get homeGreeting => 'Assalamu Alaikum';
-
-  @override
-  String get homeToday => 'Today\'s Schedule';
-
-  @override
-  String get nextPrayerHeader => 'Next Prayer';
-
-  @override
-  String get viewQibla => 'Qibla Direction';
-
-  @override
-  String get openSettings => 'App Settings';
-
-  @override
-  String get homePrayerError => 'Prayer times unavailable.';
-
-  @override
-  String get homePrayerRetry => 'Retry Location';
-
-  @override
-  String get homeComingSoon => 'Coming Soon';
-
-  @override
   String get quranSearchHint => 'Search Surah';
 
   @override
@@ -460,23 +310,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get quranDetailPlaceholderText =>
-      'Quran text reader will be implemented in a later phase.';
-
-  @override
   String get quranContinueReading => 'Continue Reading';
 
   @override
-  String get quranLastRead => 'Last Read';
-
-  @override
   String get quranAyah => 'Ayah';
-
-  @override
-  String get quranContinue => 'Continue';
-
-  @override
-  String get quranNoHistory => 'No reading history yet.';
 
   @override
   String get quranBookmarks => 'Bookmarks';
@@ -583,9 +420,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get activityCompleted => 'Completed';
 
   @override
-  String get activityNotCompleted => 'Not Completed';
-
-  @override
   String get activityQuranReading => 'Quran Reading';
 
   @override
@@ -595,19 +429,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get activityNotRecorded => 'Not Recorded';
 
   @override
-  String get activityMarkAsRead => 'Mark as Read';
-
-  @override
   String get activityHistory => 'History';
 
   @override
   String get activityStatistics => 'Statistics';
-
-  @override
-  String get activityEmptyHistory => 'No past records found.';
-
-  @override
-  String get statsStreak => 'Current Streak';
 
   @override
   String statsDays(int count) {
@@ -619,15 +444,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get statsQuranDays => 'Quran (7d)';
-
-  @override
-  String get profileGuest => 'Guest User';
-
-  @override
-  String get profileGuestDesc => 'Sign in to backup your data.';
-
-  @override
-  String get profileStatsSummary => 'Your Progress';
 
   @override
   String get dailyVerseTitle => 'Verse of the Day';
@@ -657,12 +473,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get activityMotivation => 'Today is a great day to purify your heart.';
 
   @override
-  String get activityTodayProgress => 'Daily Progress';
-
-  @override
-  String get activityTapToComplete => 'Tap to complete';
-
-  @override
   String get activityHistoryEmptyDesc =>
       'As you record your worship, this space will become the map of your spiritual journey.';
 
@@ -681,28 +491,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get menuSettingsGroup => 'App Settings';
 
   @override
-  String get menuLanguage => 'Language';
-
-  @override
-  String get menuTheme => 'Theme';
-
-  @override
-  String get menuNotifications => 'Notifications';
-
-  @override
-  String get menuPrayerCalc => 'Prayer Calculation';
-
-  @override
-  String get menuLocation => 'Location';
-
-  @override
-  String get menuSounds => 'Notification Sounds';
-
-  @override
   String get menuPersonalizationGroup => 'Personalization';
-
-  @override
-  String get menuDailyGoals => 'Daily Goals';
 
   @override
   String get menuPreferences => 'Preferences';
@@ -730,9 +519,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get menuPrivacy => 'Privacy & Legal';
-
-  @override
-  String get menuSources => 'Sources';
 
   @override
   String get zakatTitle => 'Zakat Calculator';
@@ -827,9 +613,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hajjOfficialLinkButton => 'Open Official Diyanet Hajj & Umrah';
 
   @override
-  String get comingSoonAlert => 'This feature will be added in the next phase.';
-
-  @override
   String get aboutAppDescription =>
       'IslamFull is a local, privacy-focused Islamic lifestyle assistant designed to help you track daily prayers, read the Quran, and reach your spiritual goals.';
 
@@ -838,10 +621,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aboutCopyright => '© 2026 IslamFull. All rights reserved.';
-
-  @override
-  String get privacyPolicyContent =>
-      'IslamFull works without requiring a user account. Feature settings and personal-use records may be stored locally on your device. Device location is accessed when requested for prayer times, Qibla and timezone calculations. The device or operating-system geocoding service may be used to obtain a readable place name. Local notification permissions are used only if you enable reminders. Some preferences and records are stored using platform-protected secure storage. IslamFull does not sell personal data. Operating-system services and external websites are subject to their own privacy practices.';
 
   @override
   String get privacyIntroTitle => 'Privacy at a glance';
@@ -957,9 +736,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tasbihReset => 'Reset';
-
-  @override
-  String get tasbihCount => 'Dhikr Count';
 
   @override
   String tasbihGoal(int goal) {
@@ -1438,9 +1214,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get duasRecommendationNote =>
       'These supplications and remembrances are presented for learning and voluntary practice. They are not a score, reward, or achievement system.';
-
-  @override
-  String get duaWhenLabel => 'When';
 
   @override
   String get duaArabicLabel => 'Arabic';
@@ -2395,14 +2168,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'You can use every learning guide without saving progress. If you choose to allow optional local progress saving, IslamFull can remember reviewed steps and where you last stopped on this device.';
 
   @override
-  String get privacyReligiousProgressEnabled =>
-      'Local religious progress saving is enabled. You can withdraw this choice at any time.';
-
-  @override
-  String get privacyReligiousProgressDisabled =>
-      'Local religious progress saving is disabled. You can allow it at any time.';
-
-  @override
   String get quranLocalProgressConsentDesc =>
       'Allow optional local progress saving to remember your last-read Quran verse and bookmarks on this device. You can still read the Quran without allowing it.';
 
@@ -2487,21 +2252,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String tasbihSegmentProgress(String dhikr, int current) {
     return '$dhikr ($current/33)';
   }
-
-  @override
-  String get turkishTranslationDescription =>
-      'The provenance and translator or rights holder of the bundled dataset have not been independently verified. Representative passages match the text labeled Turkish Translation (Diyanet) on Quran.com; this comparison alone does not establish the dataset source or redistribution rights.';
-
-  @override
-  String get turkishTranslationLicense =>
-      'License / redistribution: Not verified. Before release, obtain and verify a license or written permission that permits distributing the bundled translation text in this application.';
-
-  @override
-  String get turkishComparisonLinkLabel =>
-      'Open Quran.com comparison reference';
-
-  @override
-  String get turkishTermsLinkLabel => 'View Quran.com terms of use';
 
   @override
   String get homeUpcomingReligiousDaysTitle => 'Upcoming Special Days';
@@ -2596,4 +2346,64 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get religiousDayRegaibKandili => 'Raghaib Night';
+
+  @override
+  String get quranSourcesTooltip => 'Sources and attributions';
+
+  @override
+  String get quranSourcesTitle => 'Quran sources and attributions';
+
+  @override
+  String get quranSourcesIntro =>
+      'Source and attribution details for the Quran text and bundled translations are provided below.';
+
+  @override
+  String get quranSourcesArabicTitle => 'Arabic Quran text';
+
+  @override
+  String get quranSourcesArabicDescription =>
+      'Source: Tanzil Project. The Arabic text must remain unmodified, and its source attribution must be retained.';
+
+  @override
+  String get quranSourcesArabicLicense =>
+      'License: Creative Commons Attribution 3.0 (CC BY 3.0).';
+
+  @override
+  String get quranSourcesTanzilLinkLabel => 'Open Tanzil website';
+
+  @override
+  String get quranSourcesTanzilLicenseLinkLabel => 'View Tanzil license terms';
+
+  @override
+  String get quranSourcesTurkishTitle => 'Turkish translation';
+
+  @override
+  String get quranSourcesTurkishDescription =>
+      'Translator / publisher: Rowwad Translation Center team (in cooperation with Rabwah Dawah Association, Islamic Content Service Association in Languages, and IslamHouse.com). Source: QuranEnc.com (Encyclopedia of the Noble Quran) — Version V1.0.4 (2025-09-28). Presented unmodified, without additions or deletions.';
+
+  @override
+  String get quranSourcesTurkishLicense =>
+      'License / republishing: Distributed offline under the QuranEnc.com / IslamHouse republishing policy, preserving the original text, source attribution, and version number (V1.0.4). Notes on the translation may be sent to info@quranenc.com.';
+
+  @override
+  String get quranSourcesTurkishLinkLabel =>
+      'Open Turkish translation on QuranEnc.com';
+
+  @override
+  String get quranSourcesEnglishTitle => 'English translation';
+
+  @override
+  String get quranSourcesEnglishDescription =>
+      'Translator / publisher: Rowwad Translation Center team (in cooperation with Rabwah Dawah Association, Islamic Content Service Association in Languages, and IslamHouse.com). Source: QuranEnc.com (Encyclopedia of the Noble Quran) — Version V1.0.22 (2026-12-09). Presented unmodified, without additions or deletions.';
+
+  @override
+  String get quranSourcesEnglishLicense =>
+      'License / republishing: Distributed offline under the QuranEnc.com / IslamHouse republishing policy, preserving the original text, source attribution, and version number (V1.0.22). Notes on the translation may be sent to info@quranenc.com.';
+
+  @override
+  String get quranSourcesEnglishLinkLabel =>
+      'Open English translation on QuranEnc.com';
+
+  @override
+  String get quranSourcesPolicyLinkLabel => 'View republishing policy';
 }

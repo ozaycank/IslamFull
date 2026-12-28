@@ -1,51 +1,63 @@
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../../../core/extensions/context_extensions.dart';
+
 class QuranSourcesScreen extends StatelessWidget {
   const QuranSourcesScreen({super.key});
 
+  static const String _tanzilUrl = 'https://tanzil.net';
+  static const String _tanzilLicenseUrl = 'https://tanzil.net/docs/Text_License';
+  static const String _turkishQuranEncUrl =
+      'https://quranenc.com/tr/browse/turkish_rwwad';
+  static const String _englishQuranEncUrl =
+      'https://quranenc.com/en/browse/english_rwwad';
+  static const String _republishingPolicyUrl =
+      'https://github.com/IslamHouse-API/multilingual-quran-hadith-islamic-content-database-api-hub';
+
   @override
   Widget build(BuildContext context) {
-    final languageCode = Localizations.localeOf(context).languageCode;
-    final copy = _QuranSourceCopy.forLanguage(languageCode);
+    final l10n = context.l10n;
 
     return Scaffold(
-      appBar: AppBar(title: Text(copy.title)),
+      appBar: AppBar(title: Text(l10n.quranSourcesTitle)),
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.all(16),
           children: [
             Text(
-              copy.introduction,
+              l10n.quranSourcesIntro,
               style: Theme.of(context).textTheme.bodyLarge,
             ),
             const SizedBox(height: 16),
             _SourceCard(
-              title: copy.arabicTextTitle,
-              description: copy.arabicTextDescription,
-              license: copy.arabicTextLicense,
-              linkLabel: copy.tanzilLinkLabel,
-              url: 'https://tanzil.net',
-              secondaryLinkLabel: copy.licenseLinkLabel,
-              secondaryUrl: 'https://tanzil.net/docs/Text_License',
+              title: l10n.quranSourcesArabicTitle,
+              description: l10n.quranSourcesArabicDescription,
+              license: l10n.quranSourcesArabicLicense,
+              linkLabel: l10n.quranSourcesTanzilLinkLabel,
+              url: _tanzilUrl,
+              secondaryLinkLabel: l10n.quranSourcesTanzilLicenseLinkLabel,
+              secondaryUrl: _tanzilLicenseUrl,
             ),
             const SizedBox(height: 12),
             _SourceCard(
-              title: copy.turkishTranslationTitle,
-              description: copy.turkishTranslationDescription,
-              license: copy.turkishTranslationLicense,
-              linkLabel: copy.turkishSourceLinkLabel,
-              url: 'https://quranenc.com/tr/browse/turkish_rwwad',
-              secondaryLinkLabel: copy.turkishTermsLinkLabel,
-              secondaryUrl: 'https://github.com/IslamHouse-API/multilingual-quran-hadith-islamic-content-database-api-hub',
+              title: l10n.quranSourcesTurkishTitle,
+              description: l10n.quranSourcesTurkishDescription,
+              license: l10n.quranSourcesTurkishLicense,
+              linkLabel: l10n.quranSourcesTurkishLinkLabel,
+              url: _turkishQuranEncUrl,
+              secondaryLinkLabel: l10n.quranSourcesPolicyLinkLabel,
+              secondaryUrl: _republishingPolicyUrl,
             ),
             const SizedBox(height: 12),
             _SourceCard(
-              title: copy.englishTranslationTitle,
-              description: copy.englishTranslationDescription,
-              license: copy.englishTranslationLicense,
-              linkLabel: copy.pickthallLinkLabel,
-              url: 'https://en.wikisource.org/wiki/The_Meaning_of_the_Glorious_Koran_(1930)',
+              title: l10n.quranSourcesEnglishTitle,
+              description: l10n.quranSourcesEnglishDescription,
+              license: l10n.quranSourcesEnglishLicense,
+              linkLabel: l10n.quranSourcesEnglishLinkLabel,
+              url: _englishQuranEncUrl,
+              secondaryLinkLabel: l10n.quranSourcesPolicyLinkLabel,
+              secondaryUrl: _republishingPolicyUrl,
             ),
           ],
         ),
@@ -116,109 +128,5 @@ class _SourceCard extends StatelessWidget {
 
   Future<void> _openUrl(String value) async {
     await launchUrl(Uri.parse(value), mode: LaunchMode.externalApplication);
-  }
-}
-
-class _QuranSourceCopy {
-  const _QuranSourceCopy({
-    required this.title,
-    required this.introduction,
-    required this.arabicTextTitle,
-    required this.arabicTextDescription,
-    required this.arabicTextLicense,
-    required this.tanzilLinkLabel,
-    required this.licenseLinkLabel,
-    required this.turkishTranslationTitle,
-    required this.turkishTranslationDescription,
-    required this.turkishTranslationLicense,
-    required this.turkishSourceLinkLabel,
-    required this.turkishTermsLinkLabel,
-    required this.englishTranslationTitle,
-    required this.englishTranslationDescription,
-    required this.englishTranslationLicense,
-    required this.pickthallLinkLabel,
-  });
-
-  final String title;
-  final String introduction;
-  final String arabicTextTitle;
-  final String arabicTextDescription;
-  final String arabicTextLicense;
-  final String tanzilLinkLabel;
-  final String licenseLinkLabel;
-  final String turkishTranslationTitle;
-  final String turkishTranslationDescription;
-  final String turkishTranslationLicense;
-  final String turkishSourceLinkLabel;
-  final String turkishTermsLinkLabel;
-  final String englishTranslationTitle;
-  final String englishTranslationDescription;
-  final String englishTranslationLicense;
-  final String pickthallLinkLabel;
-
-  static _QuranSourceCopy forLanguage(String languageCode) {
-    if (languageCode == 'tr') {
-      return const _QuranSourceCopy(
-        title: 'Kur’an kaynakları ve atıflar',
-        introduction: 'Kur’an metni ve çeviriler için kaynak ve atıf bilgileri aşağıdadır.',
-        arabicTextTitle: 'Arapça Kur’an metni',
-        arabicTextDescription: 'Kaynak: Tanzil Projesi. Arapça metin değiştirilmeden sunulmalı ve kaynak atfı korunmalıdır.',
-        arabicTextLicense:
-            'Lisans: Creative Commons Attribution 3.0 (CC BY 3.0).',
-        tanzilLinkLabel: 'Tanzil web sitesini aç',
-        licenseLinkLabel: 'Tanzil lisans koşullarını aç',
-        turkishTranslationTitle: 'Türkçe meal',
-        turkishTranslationDescription: 'Çeviri / yayıncı: Rowad Tercüme Merkezi Ekibi (Rabwa Davet Derneği, İslami İçerik Hizmet Derneği ve IslamHouse.com işbirliğiyle). Kaynak: QuranEnc.com (Kur’an-ı Kerim Ansiklopedisi) — Sürüm V1.0.4 (28.09.2025). Meal metni değiştirilmeden, ekleme veya çıkarma yapılmadan sunulur.',
-        turkishTranslationLicense: 'Lisans / yeniden yayımlama: QuranEnc.com / IslamHouse yeniden yayımlama politikası kapsamında kaynak ve sürüm bilgisi (V1.0.4) korunarak çevrimdışı sunulur. Çeviriye dair notlar info@quranenc.com adresine iletilebilir.',
-        turkishSourceLinkLabel: 'QuranEnc.com meal sayfasını aç',
-        turkishTermsLinkLabel: 'Yeniden yayımlama koşullarını aç',
-        englishTranslationTitle: 'İngilizce meal',
-        englishTranslationDescription: 'Depodaki kaynak kaydı metni Marmaduke Pickthall’ın The Meaning of the Glorious Koran (1930) eserine atfediyor.',
-        englishTranslationLicense: 'Depodaki kaynak kaydı Public Domain olarak belirtmektedir. Paketlenen veri kümesinin hak ve dağıtım durumu yayın öncesinde ayrıca doğrulanmalıdır.',
-        pickthallLinkLabel: 'Kaynak eseri görüntüle',
-      );
-    }
-
-    if (languageCode == 'ar') {
-      return const _QuranSourceCopy(
-        title: 'مصادر القرآن والإسناد',
-        introduction: 'فيما يلي معلومات المصدر والإسناد للنص القرآني والترجمات المرفقة بالتطبيق.',
-        arabicTextTitle: 'النص العربي للقرآن',
-        arabicTextDescription: 'المصدر: مشروع تنزيل. يجب عرض النص العربي دون تعديل مع الحفاظ على الإسناد إلى المصدر.',
-        arabicTextLicense:
-            'الترخيص: Creative Commons Attribution 3.0 (CC BY 3.0).',
-        tanzilLinkLabel: 'فتح موقع تنزيل',
-        licenseLinkLabel: 'عرض شروط ترخيص تنزيل',
-        turkishTranslationTitle: 'الترجمة التركية',
-        turkishTranslationDescription: 'المترجم / الناشر: فريق مركز رواد للترجمة (بالتعاون مع جمعية الدعوة بالربوة وجمعية خدمة المحتوى الإسلامي باللغات وموقع IslamHouse.com). المصدر: QuranEnc.com (موسوعة القرآن الكريم) — الإصدار V1.0.4 (2025-09-28). يُعرض النص كما هو دون تعديل أو إضافة أو حذف.',
-        turkishTranslationLicense: 'الترخيص وشروط إعادة النشر: تُعرض الترجمة دون اتصال وفق سياسة إعادة النشر لموقع QuranEnc.com وIslamHouse مع الحفاظ على النص والمصدر ورقم الإصدار (V1.0.4). يمكن إرسال الملاحظات إلى info@quranenc.com.',
-        turkishSourceLinkLabel: 'فتح صفحة الترجمة على QuranEnc.com',
-        turkishTermsLinkLabel: 'عرض سياسة إعادة النشر',
-        englishTranslationTitle: 'الترجمة الإنجليزية',
-        englishTranslationDescription: 'تنسب ملاحظة المصدر في المستودع النص إلى عمل The Meaning of the Glorious Koran لمارمادوك بيكثال (1930).',
-        englishTranslationLicense: 'تسجل ملاحظة المستودع الحالة على أنها Public Domain. ينبغي التحقق بصورة مستقلة من حقوق مجموعة البيانات المرفقة وشروط توزيعها.',
-        pickthallLinkLabel: 'عرض العمل المرجعي',
-      );
-    }
-
-    return const _QuranSourceCopy(
-      title: 'Quran sources and attributions',
-      introduction: 'Source and attribution details for the Quran text and bundled translations are provided below.',
-      arabicTextTitle: 'Arabic Quran text',
-      arabicTextDescription: 'Source: Tanzil Project. The Arabic text must remain unmodified, and its source attribution must be retained.',
-      arabicTextLicense:
-          'License: Creative Commons Attribution 3.0 (CC BY 3.0).',
-      tanzilLinkLabel: 'Open Tanzil website',
-      licenseLinkLabel: 'View Tanzil license terms',
-      turkishTranslationTitle: 'Turkish translation',
-      turkishTranslationDescription: 'Translator / publisher: Rowwad Translation Center team (in cooperation with Rabwah Dawah Association, Islamic Content Service Association in Languages, and IslamHouse.com). Source: QuranEnc.com (Encyclopedia of the Noble Quran) — Version V1.0.4 (2025-09-28). Presented unmodified, without additions or deletions.',
-      turkishTranslationLicense: 'License / republishing: Distributed offline under the QuranEnc.com / IslamHouse republishing policy, preserving the original text, source attribution, and version number (V1.0.4). Notes on the translation may be sent to info@quranenc.com.',
-      turkishSourceLinkLabel: 'Open translation page on QuranEnc.com',
-      turkishTermsLinkLabel: 'View republishing policy',
-      englishTranslationTitle: 'English translation',
-      englishTranslationDescription: 'The repository source record attributes this text to Marmaduke Pickthall’s The Meaning of the Glorious Koran (1930).',
-      englishTranslationLicense: 'The repository metadata lists this work as Public Domain. Verify the rights and status of the complete bundled dataset before distribution.',
-      pickthallLinkLabel: 'View reference work',
-    );
   }
 }

@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -35,46 +34,13 @@ class AppLocalizationsTr extends AppLocalizations {
   String get navProfile => 'Profil';
 
   @override
-  String get homeTitle => 'Ana Sayfa';
-
-  @override
-  String get homeDesc =>
-      'IslamFull\'a hoş geldiniz. Günlük manevi özetiniz burada görüntülenecektir.';
-
-  @override
   String get prayerTitle => 'Namaz Vakitleri';
-
-  @override
-  String get prayerDesc =>
-      'Doğru namaz vakitleri ve kıble yönü burada gösterilecektir.';
 
   @override
   String get quranTitle => 'Kur\'an-ı Kerim';
 
   @override
-  String get quranDesc =>
-      'Kur\'an okuma, sesli tilavetler ve yer işaretleri burada yer alacaktır.';
-
-  @override
-  String get activityDesc =>
-      'Günlük namaz, zikir ve oruç ibadetlerinizi buradan takip edin.';
-
-  @override
-  String get profileTitle => 'Kullanıcı Profili';
-
-  @override
-  String get profileDesc =>
-      'İslami yaşamınızı, tercihlerinizi ve kişisel istatistiklerinizi tek bir yerden yönetin.';
-
-  @override
   String get settingsTitle => 'Ayarlar';
-
-  @override
-  String get settingsDesc =>
-      'Bildirimleri, hesaplama yöntemlerini ve uygulama temalarını yapılandırın.';
-
-  @override
-  String get openSettingsButton => 'Ayarları Aç';
 
   @override
   String get emptyStateDefaultTitle => 'İçerik Bulunmuyor';
@@ -114,26 +80,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get prayerRemainingTime => 'Kalan Süre';
 
   @override
-  String get prayerCalculationMethod => 'Hesaplama Yöntemi';
-
-  @override
-  String get prayerLocationHeader => 'Konum';
-
-  @override
   String get prayerRefreshButton => 'Vakitleri Yenile';
 
   @override
-  String get prayerSettingsTitle => 'Namaz Ayarları';
-
-  @override
-  String get prayerSettingsDesc =>
-      'Namaz vakti hesaplama yöntemini, ikindi hesaplama kuralını ve yüksek enlem ayarlarını düzenleyin.';
-
-  @override
   String get locationTitle => 'Konum Ayarları';
-
-  @override
-  String get currentLocation => 'Mevcut Konum';
 
   @override
   String get refreshLocation => 'Konumu Güncelle';
@@ -142,22 +92,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get locationUnavailable => 'Konum Bulunamadı';
 
   @override
-  String get locationPermissionDenied => 'Konum izni gerekiyor.';
-
-  @override
-  String get locationServiceDisabled => 'Konum servisleri kapalı.';
-
-  @override
-  String get locationGeocodingFailed => 'Adres çözümlenemedi.';
-
-  @override
   String get timezoneLabel => 'Zaman Dilimi';
 
   @override
   String get coordinatesLabel => 'Koordinatlar';
-
-  @override
-  String get unknownCountry => 'Bilinmiyor';
 
   @override
   String get prayerCalculationTitle => 'Hesaplama Yöntemleri';
@@ -170,9 +108,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get highLatitudeStrategyLabel => 'Yüksek Enlem Kuralı';
-
-  @override
-  String get calculationMethodSaved => 'Ayarlar başarıyla kaydedildi.';
 
   @override
   String get settingsSaveFailed => 'Ayarlar kaydedilirken hata oluştu.';
@@ -194,9 +129,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get qiblaDirection => 'Yön';
-
-  @override
-  String get qiblaBearing => 'Açı';
 
   @override
   String get qiblaLocation => 'Konum';
@@ -267,9 +199,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get qiblaAligned => 'Kıble yönündesiniz';
 
   @override
-  String get compassUnavailable => 'Pusula Kullanılamıyor';
-
-  @override
   String get compassSensorUnavailable =>
       'Cihazınızda pusula sensörü bulunmuyor.';
 
@@ -320,58 +249,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get methodKarachi => 'İslam Bilimleri Üniversitesi, Karaçi';
 
   @override
-  String get methodTehran => 'Tahran Üniversitesi Jeofizik Enstitüsü';
-
-  @override
-  String get methodShia => 'Şia İsna Aşeri';
-
-  @override
-  String get methodGulf => 'Körfez Bölgesi';
-
-  @override
-  String get methodKuwait => 'Kuveyt';
-
-  @override
-  String get methodQatar => 'Katar';
-
-  @override
-  String get methodSingapore => 'Singapur İslam Diyanet Meclisi';
-
-  @override
-  String get methodFrance => 'Fransa İslami Kuruluşlar Birliği';
-
-  @override
   String get methodTurkey => 'Diyanet Yaklaşım Profili';
-
-  @override
-  String get methodRussia => 'Rusya Müslümanları Dini İdaresi';
-
-  @override
-  String get methodMoonsighting => 'Küresel Hilal Gözlem Komitesi';
-
-  @override
-  String get methodDubai => 'Dubai';
-
-  @override
-  String get methodJakim => 'Malezya İslam Gelişim Departmanı';
-
-  @override
-  String get methodTunisia => 'Tunus Din İşleri Bakanlığı';
-
-  @override
-  String get methodAlgeria => 'Cezayir Din İşleri Bakanlığı';
-
-  @override
-  String get methodKemenag => 'Endonezya Din İşleri Bakanlığı';
-
-  @override
-  String get methodMorocco => 'Fas Vakıflar ve İslam İşleri Bakanlığı';
-
-  @override
-  String get methodPortugal => 'Paris Büyük Camii';
-
-  @override
-  String get methodJafari => 'Şia İsna Aşeri (Caferi)';
 
   @override
   String get asrSingleShadowLabel => '1 Gölge Boyu';
@@ -416,34 +294,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get hijriDhuAlHijjah => 'Zilhicce';
 
   @override
-  String get asrConventionDesc =>
-      'İkindi vaktinin başlangıcını belirlemek için kullanılan gölge uzunluğu kuralı. 1 gölge boyu çoğunluk görüşüyle, 2 gölge boyu İmam Ebû Hanîfe\'nin görüşüyle ilişkilidir.';
-
-  @override
-  String get homeGreeting => 'Selamun Aleyküm';
-
-  @override
-  String get homeToday => 'Bugünün Vakitleri';
-
-  @override
-  String get nextPrayerHeader => 'Sıradaki Vakit';
-
-  @override
-  String get viewQibla => 'Kıble Yönü';
-
-  @override
-  String get openSettings => 'Uygulama Ayarları';
-
-  @override
-  String get homePrayerError => 'Namaz vakitleri yüklenemedi.';
-
-  @override
-  String get homePrayerRetry => 'Konumu Yenile';
-
-  @override
-  String get homeComingSoon => 'Yakında';
-
-  @override
   String get quranSearchHint => 'Sure Ara';
 
   @override
@@ -461,23 +311,10 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get quranDetailPlaceholderText =>
-      'Kur\'an metni okuyucusu sonraki fazda eklenecektir.';
-
-  @override
   String get quranContinueReading => 'Okumaya Devam Et';
 
   @override
-  String get quranLastRead => 'Son Okunan';
-
-  @override
   String get quranAyah => 'Ayet';
-
-  @override
-  String get quranContinue => 'Devam Et';
-
-  @override
-  String get quranNoHistory => 'Henüz okuma geçmişi yok.';
 
   @override
   String get quranBookmarks => 'Yer İmleri';
@@ -586,9 +423,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get activityCompleted => 'Tamamlandı';
 
   @override
-  String get activityNotCompleted => 'Tamamlanmadı';
-
-  @override
   String get activityQuranReading => 'Kur\'an Okuma';
 
   @override
@@ -598,19 +432,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get activityNotRecorded => 'Kayıt Yok';
 
   @override
-  String get activityMarkAsRead => 'Okundu Olarak İşaretle';
-
-  @override
   String get activityHistory => 'Geçmiş';
 
   @override
   String get activityStatistics => 'İstatistikler';
-
-  @override
-  String get activityEmptyHistory => 'Geçmiş kayıt bulunmuyor.';
-
-  @override
-  String get statsStreak => 'Mevcut Seri';
 
   @override
   String statsDays(int count) {
@@ -622,15 +447,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get statsQuranDays => 'Kur\'an (7G)';
-
-  @override
-  String get profileGuest => 'Misafir Kullanıcı';
-
-  @override
-  String get profileGuestDesc => 'Verilerinizi yedeklemek için giriş yapın.';
-
-  @override
-  String get profileStatsSummary => 'İlerlemeniz';
 
   @override
   String get dailyVerseTitle => 'Günün Ayeti';
@@ -661,12 +477,6 @@ class AppLocalizationsTr extends AppLocalizations {
       'Bugün kalbini ferahlatmak için harika bir gün.';
 
   @override
-  String get activityTodayProgress => 'Günlük İlerleme';
-
-  @override
-  String get activityTapToComplete => 'Tamamlamak için dokun';
-
-  @override
   String get activityHistoryEmptyDesc =>
       'İbadetlerinizi kaydetmeye başladıkça burası manevi yolculuğunuzun haritası olacak.';
 
@@ -685,28 +495,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get menuSettingsGroup => 'Uygulama Ayarları';
 
   @override
-  String get menuLanguage => 'Dil';
-
-  @override
-  String get menuTheme => 'Tema';
-
-  @override
-  String get menuNotifications => 'Bildirimler';
-
-  @override
-  String get menuPrayerCalc => 'Namaz Hesaplama Ayarları';
-
-  @override
-  String get menuLocation => 'Konum';
-
-  @override
-  String get menuSounds => 'Bildirim Sesleri';
-
-  @override
   String get menuPersonalizationGroup => 'Kişiselleştirme';
-
-  @override
-  String get menuDailyGoals => 'Günlük Hedefler';
 
   @override
   String get menuPreferences => 'Tercihler';
@@ -734,9 +523,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get menuPrivacy => 'Gizlilik ve Yasal Bilgiler';
-
-  @override
-  String get menuSources => 'Kaynaklar';
 
   @override
   String get zakatTitle => 'Zekât Hesaplama';
@@ -833,9 +619,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get hajjOfficialLinkButton => 'Diyanet Hac ve Umre Sayfasını Aç';
 
   @override
-  String get comingSoonAlert => 'Bu özellik bir sonraki fazda eklenecektir.';
-
-  @override
   String get aboutAppDescription =>
       'IslamFull, günlük ibadetlerinizi takip etmeniz, Kur\'an okumanız ve manevi hedeflerinize ulaşmanız için geliştirilmiş yerel ve gizlilik odaklı bir İslami yaşam asistanıdır.';
 
@@ -844,10 +627,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get aboutCopyright => '© 2026 IslamFull. Tüm hakları saklıdır.';
-
-  @override
-  String get privacyPolicyContent =>
-      'IslamFull kullanıcı hesabı gerektirmeden çalışacak şekilde tasarlanmıştır. Özellik ayarları ve kişisel kullanım kayıtları cihazınızda yerel olarak saklanabilir. Namaz vakitleri, kıble ve zaman dilimi hesaplamaları için kullanıcı istediğinde cihaz konumuna erişilir. Okunabilir yer adı elde etmek amacıyla cihazın veya işletim sisteminin coğrafi kodlama hizmeti kullanılabilir. Yerel bildirim izinleri yalnızca hatırlatıcıları etkinleştirmeniz halinde kullanılır. Bazı tercihler ve kayıtlar platform tarafından korunan güvenli depolamada tutulur. IslamFull kişisel verileri satmaz. İşletim sistemi hizmetleri ve harici web siteleri kendi gizlilik uygulamalarına tabidir.';
 
   @override
   String get privacyIntroTitle => 'Gizliliğe genel bakış';
@@ -962,9 +741,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get tasbihReset => 'Sıfırla';
-
-  @override
-  String get tasbihCount => 'Zikir Sayısı';
 
   @override
   String tasbihGoal(int goal) {
@@ -1443,9 +1219,6 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get duasRecommendationNote =>
       'Bu dua ve zikirler öğrenme ve gönüllü uygulama amacıyla sunulur. Puan, ödül veya başarı sistemi değildir.';
-
-  @override
-  String get duaWhenLabel => 'Ne Zaman';
 
   @override
   String get duaArabicLabel => 'Arapça';
@@ -2400,14 +2173,6 @@ class AppLocalizationsTr extends AppLocalizations {
       'IslamFull, hangi öğrenme adımlarını ziyaret ettiğinizi veya incelendi olarak işaretlediğinizi yalnızca bu cihazda hatırlayabilir. Yeni Müslüman Yolculuğu ilerlemesinin kaydedilmesi isteğe bağlıdır; öğrenme rehberleri bu izin verilmeden de kullanılabilir.';
 
   @override
-  String get privacyReligiousProgressEnabled =>
-      'Yerel dinî ilerleme kaydı etkin.';
-
-  @override
-  String get privacyReligiousProgressDisabled =>
-      'Yerel dinî ilerleme kaydı kapalı.';
-
-  @override
   String get quranLocalProgressConsentDesc =>
       'Son okuduğunuz ayeti ve yer imlerinizi cihazınızda hatırlamak için isteğe bağlı yerel ilerleme kaydına izin verebilirsiniz. İzin vermeden de Kur\'an okuyabilirsiniz.';
 
@@ -2492,21 +2257,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String tasbihSegmentProgress(String dhikr, int current) {
     return '$dhikr ($current/33)';
   }
-
-  @override
-  String get turkishTranslationDescription =>
-      'Paketlenen veri kümesinin kaynağı ve çevirmeni bağımsız olarak doğrulanmadı. Örnek bölümler Quran.com üzerinde \'Turkish Translation (Diyanet)\' adıyla gösterilen metinle eşleşiyor; bu karşılaştırma tek başına kaynağı veya yeniden dağıtım hakkını kanıtlamaz.';
-
-  @override
-  String get turkishTranslationLicense =>
-      'Lisans / yeniden dağıtım: Doğrulanmadı. Paketlenen meal metninin bu uygulama içinde dağıtımına izin veren lisans veya yazılı izin yayın öncesinde doğrulanmalıdır.';
-
-  @override
-  String get turkishComparisonLinkLabel =>
-      'Quran.com karşılaştırma referansını aç';
-
-  @override
-  String get turkishTermsLinkLabel => 'Quran.com kullanım koşullarını aç';
 
   @override
   String get homeUpcomingReligiousDaysTitle => 'Yaklaşan Özel Günler';
@@ -2600,4 +2350,65 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get religiousDayRegaibKandili => 'Regaib Kandili';
+
+  @override
+  String get quranSourcesTooltip => 'Kaynaklar ve atıflar';
+
+  @override
+  String get quranSourcesTitle => 'Kur’an kaynakları ve atıflar';
+
+  @override
+  String get quranSourcesIntro =>
+      'Kur’an metni ve çeviriler için kaynak ve atıf bilgileri aşağıdadır.';
+
+  @override
+  String get quranSourcesArabicTitle => 'Arapça Kur’an metni';
+
+  @override
+  String get quranSourcesArabicDescription =>
+      'Kaynak: Tanzil Projesi. Arapça metin değiştirilmeden sunulmalı ve kaynak atfı korunmalıdır.';
+
+  @override
+  String get quranSourcesArabicLicense =>
+      'Lisans: Creative Commons Attribution 3.0 (CC BY 3.0).';
+
+  @override
+  String get quranSourcesTanzilLinkLabel => 'Tanzil web sitesini aç';
+
+  @override
+  String get quranSourcesTanzilLicenseLinkLabel =>
+      'Tanzil lisans koşullarını aç';
+
+  @override
+  String get quranSourcesTurkishTitle => 'Türkçe meal';
+
+  @override
+  String get quranSourcesTurkishDescription =>
+      'Çeviri / yayıncı: Rowad Tercüme Merkezi Ekibi (Rabwa Davet Derneği, İslami İçerik Hizmet Derneği ve IslamHouse.com işbirliğiyle). Kaynak: QuranEnc.com (Kur’an-ı Kerim Ansiklopedisi) — Sürüm V1.0.4 (28.09.2025). Meal metni değiştirilmeden, ekleme veya çıkarma yapılmadan sunulur.';
+
+  @override
+  String get quranSourcesTurkishLicense =>
+      'Lisans / yeniden yayımlama: QuranEnc.com / IslamHouse yeniden yayımlama politikası kapsamında kaynak ve sürüm bilgisi (V1.0.4) korunarak çevrimdışı sunulur. Çeviriye dair notlar info@quranenc.com adresine iletilebilir.';
+
+  @override
+  String get quranSourcesTurkishLinkLabel =>
+      'QuranEnc.com Türkçe meal sayfasını aç';
+
+  @override
+  String get quranSourcesEnglishTitle => 'İngilizce meal';
+
+  @override
+  String get quranSourcesEnglishDescription =>
+      'Çeviri / yayıncı: Rowad Tercüme Merkezi Ekibi (Rabwa Davet Derneği, İslami İçerik Hizmet Derneği ve IslamHouse.com işbirliğiyle). Kaynak: QuranEnc.com (Kur’an-ı Kerim Ansiklopedisi) — Sürüm V1.0.22 (09.12.2026). Meal metni değiştirilmeden, ekleme veya çıkarma yapılmadan sunulur.';
+
+  @override
+  String get quranSourcesEnglishLicense =>
+      'Lisans / yeniden yayımlama: QuranEnc.com / IslamHouse yeniden yayımlama politikası kapsamında kaynak ve sürüm bilgisi (V1.0.22) korunarak çevrimdışı sunulur. Çeviriye dair notlar info@quranenc.com adresine iletilebilir.';
+
+  @override
+  String get quranSourcesEnglishLinkLabel =>
+      'QuranEnc.com İngilizce meal sayfasını aç';
+
+  @override
+  String get quranSourcesPolicyLinkLabel => 'Yeniden yayımlama koşullarını aç';
 }

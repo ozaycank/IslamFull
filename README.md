@@ -156,9 +156,12 @@ IslamHouse republishing policy. Preserve the unmodified text, source and
 version attribution, and review the republishing policy conditions before
 distribution.
 
-The English translation source record attributes the text to Marmaduke
-Pickthall's *The Meaning of the Glorious Koran* (1930). Verify the provenance
-and distribution status of the actual bundled dataset before publication.
+The English translation source record identifies the Rowwad Translation Center
+team's English translation (`english_rwwad`, version `V1.0.22`, updated
+`2026-12-09`), obtained from QuranEnc.com under the official QuranEnc /
+IslamHouse republishing policy. Preserve the unmodified text, source and
+version attribution, and review the republishing policy conditions before
+distribution.
 
 Third-party content can have terms that differ from the application source
 code's license. Do not infer the redistribution rights of a translation solely

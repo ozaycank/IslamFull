@@ -64,7 +64,7 @@ import 'app_localizations_tr.dart';
 /// property.
 abstract class AppLocalizations {
   AppLocalizations(String locale)
-    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+      : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -87,17 +87,17 @@ abstract class AppLocalizations {
   /// of delegates is preferred or required.
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
-        delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-      ];
+    delegate,
+    GlobalMaterialLocalizations.delegate,
+    GlobalCupertinoLocalizations.delegate,
+    GlobalWidgetsLocalizations.delegate,
+  ];
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
     Locale('ar'),
     Locale('en'),
-    Locale('tr'),
+    Locale('tr')
   ];
 
   /// Application title
@@ -148,29 +148,11 @@ abstract class AppLocalizations {
   /// **'Profile'**
   String get navProfile;
 
-  /// Home placeholder page title
-  ///
-  /// In en, this message translates to:
-  /// **'Home'**
-  String get homeTitle;
-
-  /// Home placeholder page description
-  ///
-  /// In en, this message translates to:
-  /// **'Welcome to IslamFull. Your daily spiritual overview will appear here.'**
-  String get homeDesc;
-
   /// Prayer placeholder page title
   ///
   /// In en, this message translates to:
   /// **'Prayer Times'**
   String get prayerTitle;
-
-  /// Prayer placeholder page description
-  ///
-  /// In en, this message translates to:
-  /// **'Accurate prayer times and qibla direction will be displayed here.'**
-  String get prayerDesc;
 
   /// Quran placeholder page title
   ///
@@ -178,47 +160,11 @@ abstract class AppLocalizations {
   /// **'Al-Quran'**
   String get quranTitle;
 
-  /// Quran placeholder page description
-  ///
-  /// In en, this message translates to:
-  /// **'Holy Quran reading, audio recitations, and bookmarks will be available here.'**
-  String get quranDesc;
-
-  /// Activity placeholder page description
-  ///
-  /// In en, this message translates to:
-  /// **'Track your daily prayers, dhikr, and fasting progress here.'**
-  String get activityDesc;
-
-  /// Profile placeholder page title
-  ///
-  /// In en, this message translates to:
-  /// **'User Profile'**
-  String get profileTitle;
-
-  /// Profile placeholder page description
-  ///
-  /// In en, this message translates to:
-  /// **'Manage your Islamic lifestyle, preferences, and personal statistics all in one place.'**
-  String get profileDesc;
-
   /// Settings placeholder page title
   ///
   /// In en, this message translates to:
   /// **'Settings'**
   String get settingsTitle;
-
-  /// Settings placeholder page description
-  ///
-  /// In en, this message translates to:
-  /// **'Configure notifications, calculation methods, and app themes.'**
-  String get settingsDesc;
-
-  /// Open settings button label
-  ///
-  /// In en, this message translates to:
-  /// **'Open Settings'**
-  String get openSettingsButton;
 
   /// Default empty state title
   ///
@@ -292,47 +238,17 @@ abstract class AppLocalizations {
   /// **'Remaining Time'**
   String get prayerRemainingTime;
 
-  /// Calculation method setting label
-  ///
-  /// In en, this message translates to:
-  /// **'Calculation Method'**
-  String get prayerCalculationMethod;
-
-  /// Prayer location header
-  ///
-  /// In en, this message translates to:
-  /// **'Prayer Location'**
-  String get prayerLocationHeader;
-
   /// Refresh times button
   ///
   /// In en, this message translates to:
   /// **'Refresh Times'**
   String get prayerRefreshButton;
 
-  /// Prayer settings screen title
-  ///
-  /// In en, this message translates to:
-  /// **'Prayer Settings'**
-  String get prayerSettingsTitle;
-
-  /// Prayer settings screen description
-  ///
-  /// In en, this message translates to:
-  /// **'Adjust the prayer-time calculation method, Asr calculation rule, and high-latitude settings.'**
-  String get prayerSettingsDesc;
-
   /// Location settings section title
   ///
   /// In en, this message translates to:
   /// **'Location Settings'**
   String get locationTitle;
-
-  /// Fallback city name
-  ///
-  /// In en, this message translates to:
-  /// **'Current Location'**
-  String get currentLocation;
 
   /// Refresh location button text
   ///
@@ -346,24 +262,6 @@ abstract class AppLocalizations {
   /// **'Location Unavailable'**
   String get locationUnavailable;
 
-  /// Location permission denied error
-  ///
-  /// In en, this message translates to:
-  /// **'Location permission is required.'**
-  String get locationPermissionDenied;
-
-  /// Location service disabled error
-  ///
-  /// In en, this message translates to:
-  /// **'Location services are disabled.'**
-  String get locationServiceDisabled;
-
-  /// Geocoding failure message
-  ///
-  /// In en, this message translates to:
-  /// **'Failed to resolve address.'**
-  String get locationGeocodingFailed;
-
   /// Timezone display label
   ///
   /// In en, this message translates to:
@@ -375,12 +273,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Coordinates'**
   String get coordinatesLabel;
-
-  /// Unknown country fallback
-  ///
-  /// In en, this message translates to:
-  /// **'Unknown'**
-  String get unknownCountry;
 
   /// Prayer calculation title
   ///
@@ -405,12 +297,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'High Latitude Strategy'**
   String get highLatitudeStrategyLabel;
-
-  /// Calculation method saved message
-  ///
-  /// In en, this message translates to:
-  /// **'Settings saved successfully.'**
-  String get calculationMethodSaved;
 
   /// Settings save failed message
   ///
@@ -453,12 +339,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Direction'**
   String get qiblaDirection;
-
-  /// Qibla bearing label
-  ///
-  /// In en, this message translates to:
-  /// **'Bearing'**
-  String get qiblaBearing;
 
   /// Qibla location label
   ///
@@ -580,12 +460,6 @@ abstract class AppLocalizations {
   /// **'Aligned with Qibla'**
   String get qiblaAligned;
 
-  /// Compass unavailable title
-  ///
-  /// In en, this message translates to:
-  /// **'Compass Unavailable'**
-  String get compassUnavailable;
-
   /// Compass sensor unavailable message
   ///
   /// In en, this message translates to:
@@ -682,113 +556,11 @@ abstract class AppLocalizations {
   /// **'University of Islamic Sciences, Karachi'**
   String get methodKarachi;
 
-  /// Tehran calculation method
-  ///
-  /// In en, this message translates to:
-  /// **'Institute of Geophysics, University of Tehran'**
-  String get methodTehran;
-
-  /// Shia calculation method
-  ///
-  /// In en, this message translates to:
-  /// **'Shia Ithna-Ashari'**
-  String get methodShia;
-
-  /// Gulf calculation method
-  ///
-  /// In en, this message translates to:
-  /// **'Gulf Region'**
-  String get methodGulf;
-
-  /// Kuwait calculation method
-  ///
-  /// In en, this message translates to:
-  /// **'Kuwait'**
-  String get methodKuwait;
-
-  /// Qatar calculation method
-  ///
-  /// In en, this message translates to:
-  /// **'Qatar'**
-  String get methodQatar;
-
-  /// Singapore calculation method
-  ///
-  /// In en, this message translates to:
-  /// **'Majlis Ugama Islam Singapura'**
-  String get methodSingapore;
-
-  /// France calculation method
-  ///
-  /// In en, this message translates to:
-  /// **'Union des Organisations Islamiques de France'**
-  String get methodFrance;
-
   /// Turkey calculation method
   ///
   /// In en, this message translates to:
   /// **'Diyanet Approximation Profile'**
   String get methodTurkey;
-
-  /// Russia calculation method
-  ///
-  /// In en, this message translates to:
-  /// **'Spiritual Administration of Muslims of Russia'**
-  String get methodRussia;
-
-  /// Moonsighting calculation method
-  ///
-  /// In en, this message translates to:
-  /// **'Moonsighting Committee Worldwide'**
-  String get methodMoonsighting;
-
-  /// Dubai calculation method
-  ///
-  /// In en, this message translates to:
-  /// **'Dubai'**
-  String get methodDubai;
-
-  /// Jakim calculation method
-  ///
-  /// In en, this message translates to:
-  /// **'Jabatan Kemajuan Islam Malaysia'**
-  String get methodJakim;
-
-  /// Tunisia calculation method
-  ///
-  /// In en, this message translates to:
-  /// **'Tunisian Ministry of Religious Affairs'**
-  String get methodTunisia;
-
-  /// Algeria calculation method
-  ///
-  /// In en, this message translates to:
-  /// **'Algerian Ministry of Religious Affairs'**
-  String get methodAlgeria;
-
-  /// Kemenag calculation method
-  ///
-  /// In en, this message translates to:
-  /// **'Indonesian Ministry of Religious Affairs'**
-  String get methodKemenag;
-
-  /// Morocco calculation method
-  ///
-  /// In en, this message translates to:
-  /// **'Moroccan Ministry of Habous and Islamic Affairs'**
-  String get methodMorocco;
-
-  /// Portugal calculation method
-  ///
-  /// In en, this message translates to:
-  /// **'Great Mosque of Paris'**
-  String get methodPortugal;
-
-  /// Jafari calculation method
-  ///
-  /// In en, this message translates to:
-  /// **'Shia Ithna-Ashari'**
-  String get methodJafari;
 
   /// Asr calculation option using one shadow length
   ///
@@ -874,60 +646,6 @@ abstract class AppLocalizations {
   /// **'Dhu al-Hijjah'**
   String get hijriDhuAlHijjah;
 
-  /// Asr calculation convention description
-  ///
-  /// In en, this message translates to:
-  /// **'Shadow-length rule used to determine the beginning of Asr. One-shadow length corresponds to the majority view; two-shadow length corresponds to the view of Imam Abu Hanifa.'**
-  String get asrConventionDesc;
-
-  /// Home greeting
-  ///
-  /// In en, this message translates to:
-  /// **'Assalamu Alaikum'**
-  String get homeGreeting;
-
-  /// Home today's schedule section title
-  ///
-  /// In en, this message translates to:
-  /// **'Today\'s Schedule'**
-  String get homeToday;
-
-  /// Home next prayer header
-  ///
-  /// In en, this message translates to:
-  /// **'Next Prayer'**
-  String get nextPrayerHeader;
-
-  /// Home view qibla action
-  ///
-  /// In en, this message translates to:
-  /// **'Qibla Direction'**
-  String get viewQibla;
-
-  /// Home open settings action
-  ///
-  /// In en, this message translates to:
-  /// **'App Settings'**
-  String get openSettings;
-
-  /// Home prayer error state
-  ///
-  /// In en, this message translates to:
-  /// **'Prayer times unavailable.'**
-  String get homePrayerError;
-
-  /// Home prayer retry button
-  ///
-  /// In en, this message translates to:
-  /// **'Retry Location'**
-  String get homePrayerRetry;
-
-  /// Home coming soon label
-  ///
-  /// In en, this message translates to:
-  /// **'Coming Soon'**
-  String get homeComingSoon;
-
   /// Quran search input hint
   ///
   /// In en, this message translates to:
@@ -958,41 +676,17 @@ abstract class AppLocalizations {
   /// **'{count} Ayahs'**
   String quranAyahCount(int count);
 
-  /// Quran detail placeholder text
-  ///
-  /// In en, this message translates to:
-  /// **'Quran text reader will be implemented in a later phase.'**
-  String get quranDetailPlaceholderText;
-
   /// Quran continue reading button
   ///
   /// In en, this message translates to:
   /// **'Continue Reading'**
   String get quranContinueReading;
 
-  /// Quran last read label
-  ///
-  /// In en, this message translates to:
-  /// **'Last Read'**
-  String get quranLastRead;
-
   /// Quran ayah label
   ///
   /// In en, this message translates to:
   /// **'Ayah'**
   String get quranAyah;
-
-  /// Quran continue button
-  ///
-  /// In en, this message translates to:
-  /// **'Continue'**
-  String get quranContinue;
-
-  /// Quran no reading history message
-  ///
-  /// In en, this message translates to:
-  /// **'No reading history yet.'**
-  String get quranNoHistory;
 
   /// Bookmarks screen title
   ///
@@ -1198,12 +892,6 @@ abstract class AppLocalizations {
   /// **'Completed'**
   String get activityCompleted;
 
-  /// Activity not completed status
-  ///
-  /// In en, this message translates to:
-  /// **'Not Completed'**
-  String get activityNotCompleted;
-
   /// Activity Quran reading section
   ///
   /// In en, this message translates to:
@@ -1222,12 +910,6 @@ abstract class AppLocalizations {
   /// **'Not Recorded'**
   String get activityNotRecorded;
 
-  /// Activity manual mark as read button
-  ///
-  /// In en, this message translates to:
-  /// **'Mark as Read'**
-  String get activityMarkAsRead;
-
   /// Activity history section
   ///
   /// In en, this message translates to:
@@ -1239,18 +921,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Statistics'**
   String get activityStatistics;
-
-  /// Activity empty history
-  ///
-  /// In en, this message translates to:
-  /// **'No past records found.'**
-  String get activityEmptyHistory;
-
-  /// Current streak stat label
-  ///
-  /// In en, this message translates to:
-  /// **'Current Streak'**
-  String get statsStreak;
 
   /// Days count
   ///
@@ -1269,24 +939,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Quran (7d)'**
   String get statsQuranDays;
-
-  /// Profile guest user label
-  ///
-  /// In en, this message translates to:
-  /// **'Guest User'**
-  String get profileGuest;
-
-  /// Profile guest user description
-  ///
-  /// In en, this message translates to:
-  /// **'Sign in to backup your data.'**
-  String get profileGuestDesc;
-
-  /// Profile stats summary label
-  ///
-  /// In en, this message translates to:
-  /// **'Your Progress'**
-  String get profileStatsSummary;
 
   /// Title for daily verse card
   ///
@@ -1336,18 +988,6 @@ abstract class AppLocalizations {
   /// **'Today is a great day to purify your heart.'**
   String get activityMotivation;
 
-  /// Title for daily progress section
-  ///
-  /// In en, this message translates to:
-  /// **'Daily Progress'**
-  String get activityTodayProgress;
-
-  /// Hint text for worship cards
-  ///
-  /// In en, this message translates to:
-  /// **'Tap to complete'**
-  String get activityTapToComplete;
-
   /// Empty state description for history
   ///
   /// In en, this message translates to:
@@ -1381,50 +1021,8 @@ abstract class AppLocalizations {
   /// Menu item
   ///
   /// In en, this message translates to:
-  /// **'Language'**
-  String get menuLanguage;
-
-  /// Menu item
-  ///
-  /// In en, this message translates to:
-  /// **'Theme'**
-  String get menuTheme;
-
-  /// Menu item
-  ///
-  /// In en, this message translates to:
-  /// **'Notifications'**
-  String get menuNotifications;
-
-  /// Menu item
-  ///
-  /// In en, this message translates to:
-  /// **'Prayer Calculation'**
-  String get menuPrayerCalc;
-
-  /// Menu item
-  ///
-  /// In en, this message translates to:
-  /// **'Location'**
-  String get menuLocation;
-
-  /// Menu item
-  ///
-  /// In en, this message translates to:
-  /// **'Notification Sounds'**
-  String get menuSounds;
-
-  /// Menu item
-  ///
-  /// In en, this message translates to:
   /// **'Personalization'**
   String get menuPersonalizationGroup;
-
-  /// Menu item
-  ///
-  /// In en, this message translates to:
-  /// **'Daily Goals'**
-  String get menuDailyGoals;
 
   /// Menu item
   ///
@@ -1479,12 +1077,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Privacy & Legal'**
   String get menuPrivacy;
-
-  /// Menu item
-  ///
-  /// In en, this message translates to:
-  /// **'Sources'**
-  String get menuSources;
 
   /// Zakat screen title
   ///
@@ -1654,12 +1246,6 @@ abstract class AppLocalizations {
   /// **'Open Official Diyanet Hajj & Umrah'**
   String get hajjOfficialLinkButton;
 
-  /// Alert
-  ///
-  /// In en, this message translates to:
-  /// **'This feature will be added in the next phase.'**
-  String get comingSoonAlert;
-
   /// About app description
   ///
   /// In en, this message translates to:
@@ -1677,12 +1263,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'© 2026 IslamFull. All rights reserved.'**
   String get aboutCopyright;
-
-  /// Privacy policy content
-  ///
-  /// In en, this message translates to:
-  /// **'IslamFull works without requiring a user account. Feature settings and personal-use records may be stored locally on your device. Device location is accessed when requested for prayer times, Qibla and timezone calculations. The device or operating-system geocoding service may be used to obtain a readable place name. Local notification permissions are used only if you enable reminders. Some preferences and records are stored using platform-protected secure storage. IslamFull does not sell personal data. Operating-system services and external websites are subject to their own privacy practices.'**
-  String get privacyPolicyContent;
 
   /// Privacy at a glance title
   ///
@@ -1887,12 +1467,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Reset'**
   String get tasbihReset;
-
-  /// Label
-  ///
-  /// In en, this message translates to:
-  /// **'Dhikr Count'**
-  String get tasbihCount;
 
   /// Label
   ///
@@ -2709,12 +2283,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'These supplications and remembrances are presented for learning and voluntary practice. They are not a score, reward, or achievement system.'**
   String get duasRecommendationNote;
-
-  /// Label describing when a dua may be read
-  ///
-  /// In en, this message translates to:
-  /// **'When'**
-  String get duaWhenLabel;
 
   /// Arabic text label on a dua card
   ///
@@ -4330,18 +3898,6 @@ abstract class AppLocalizations {
   /// **'You can use every learning guide without saving progress. If you choose to allow optional local progress saving, IslamFull can remember reviewed steps and where you last stopped on this device.'**
   String get journeyReligiousProgressConsentDesc;
 
-  /// Local religious progress saving is enabled message
-  ///
-  /// In en, this message translates to:
-  /// **'Local religious progress saving is enabled. You can withdraw this choice at any time.'**
-  String get privacyReligiousProgressEnabled;
-
-  /// Local religious progress saving is disabled message
-  ///
-  /// In en, this message translates to:
-  /// **'Local religious progress saving is disabled. You can allow it at any time.'**
-  String get privacyReligiousProgressDisabled;
-
   /// Optional local Quran reading/bookmark saving explanation
   ///
   /// In en, this message translates to:
@@ -4491,30 +4047,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{dhikr} ({current}/33)'**
   String tasbihSegmentProgress(String dhikr, int current);
-
-  /// Disclaimer about the provenance of the Turkish translation dataset
-  ///
-  /// In en, this message translates to:
-  /// **'The provenance and translator or rights holder of the bundled dataset have not been independently verified. Representative passages match the text labeled Turkish Translation (Diyanet) on Quran.com; this comparison alone does not establish the dataset source or redistribution rights.'**
-  String get turkishTranslationDescription;
-
-  /// Disclaimer about the license or redistribution rights of the Turkish translation dataset
-  ///
-  /// In en, this message translates to:
-  /// **'License / redistribution: Not verified. Before release, obtain and verify a license or written permission that permits distributing the bundled translation text in this application.'**
-  String get turkishTranslationLicense;
-
-  /// Label for the link to the Quran.com Turkish translation comparison reference
-  ///
-  /// In en, this message translates to:
-  /// **'Open Quran.com comparison reference'**
-  String get turkishComparisonLinkLabel;
-
-  /// Label for the link to the Quran.com terms of use
-  ///
-  /// In en, this message translates to:
-  /// **'View Quran.com terms of use'**
-  String get turkishTermsLinkLabel;
 
   /// Section title for upcoming religious days on the Home screen
   ///
@@ -4677,6 +4209,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Raghaib Night'**
   String get religiousDayRegaibKandili;
+
+  /// Tooltip for the Quran sources info button on the Quran home screen
+  ///
+  /// In en, this message translates to:
+  /// **'Sources and attributions'**
+  String get quranSourcesTooltip;
+
+  /// App bar title for the Quran sources and attributions screen
+  ///
+  /// In en, this message translates to:
+  /// **'Quran sources and attributions'**
+  String get quranSourcesTitle;
+
+  /// Introduction text on the Quran sources and attributions screen
+  ///
+  /// In en, this message translates to:
+  /// **'Source and attribution details for the Quran text and bundled translations are provided below.'**
+  String get quranSourcesIntro;
+
+  /// Card title for the Arabic Quran text source
+  ///
+  /// In en, this message translates to:
+  /// **'Arabic Quran text'**
+  String get quranSourcesArabicTitle;
+
+  /// Description for the Arabic Quran text source
+  ///
+  /// In en, this message translates to:
+  /// **'Source: Tanzil Project. The Arabic text must remain unmodified, and its source attribution must be retained.'**
+  String get quranSourcesArabicDescription;
+
+  /// License text for the Arabic Quran text source
+  ///
+  /// In en, this message translates to:
+  /// **'License: Creative Commons Attribution 3.0 (CC BY 3.0).'**
+  String get quranSourcesArabicLicense;
+
+  /// Link label to open the Tanzil website
+  ///
+  /// In en, this message translates to:
+  /// **'Open Tanzil website'**
+  String get quranSourcesTanzilLinkLabel;
+
+  /// Link label to open the Tanzil license terms
+  ///
+  /// In en, this message translates to:
+  /// **'View Tanzil license terms'**
+  String get quranSourcesTanzilLicenseLinkLabel;
+
+  /// Card title for the Turkish Quran translation source
+  ///
+  /// In en, this message translates to:
+  /// **'Turkish translation'**
+  String get quranSourcesTurkishTitle;
+
+  /// Description for the Turkish Quran translation source
+  ///
+  /// In en, this message translates to:
+  /// **'Translator / publisher: Rowwad Translation Center team (in cooperation with Rabwah Dawah Association, Islamic Content Service Association in Languages, and IslamHouse.com). Source: QuranEnc.com (Encyclopedia of the Noble Quran) — Version V1.0.4 (2025-09-28). Presented unmodified, without additions or deletions.'**
+  String get quranSourcesTurkishDescription;
+
+  /// License and republishing terms for the Turkish Quran translation source
+  ///
+  /// In en, this message translates to:
+  /// **'License / republishing: Distributed offline under the QuranEnc.com / IslamHouse republishing policy, preserving the original text, source attribution, and version number (V1.0.4). Notes on the translation may be sent to info@quranenc.com.'**
+  String get quranSourcesTurkishLicense;
+
+  /// Link label to open the Turkish translation page on QuranEnc.com
+  ///
+  /// In en, this message translates to:
+  /// **'Open Turkish translation on QuranEnc.com'**
+  String get quranSourcesTurkishLinkLabel;
+
+  /// Card title for the English Quran translation source
+  ///
+  /// In en, this message translates to:
+  /// **'English translation'**
+  String get quranSourcesEnglishTitle;
+
+  /// Description for the English Quran translation source
+  ///
+  /// In en, this message translates to:
+  /// **'Translator / publisher: Rowwad Translation Center team (in cooperation with Rabwah Dawah Association, Islamic Content Service Association in Languages, and IslamHouse.com). Source: QuranEnc.com (Encyclopedia of the Noble Quran) — Version V1.0.22 (2026-12-09). Presented unmodified, without additions or deletions.'**
+  String get quranSourcesEnglishDescription;
+
+  /// License and republishing terms for the English Quran translation source
+  ///
+  /// In en, this message translates to:
+  /// **'License / republishing: Distributed offline under the QuranEnc.com / IslamHouse republishing policy, preserving the original text, source attribution, and version number (V1.0.22). Notes on the translation may be sent to info@quranenc.com.'**
+  String get quranSourcesEnglishLicense;
+
+  /// Link label to open the English translation page on QuranEnc.com
+  ///
+  /// In en, this message translates to:
+  /// **'Open English translation on QuranEnc.com'**
+  String get quranSourcesEnglishLinkLabel;
+
+  /// Link label to open the QuranEnc / IslamHouse republishing policy
+  ///
+  /// In en, this message translates to:
+  /// **'View republishing policy'**
+  String get quranSourcesPolicyLinkLabel;
 }
 
 class _AppLocalizationsDelegate
@@ -4708,9 +4342,8 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
   }
 
   throw FlutterError(
-    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
-    'an issue with the localizations generation tool. Please file an issue '
-    'on GitHub with a reproducible sample app and the gen-l10n configuration '
-    'that was used.',
-  );
+      'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+      'an issue with the localizations generation tool. Please file an issue '
+      'on GitHub with a reproducible sample app and the gen-l10n configuration '
+      'that was used.');
 }
