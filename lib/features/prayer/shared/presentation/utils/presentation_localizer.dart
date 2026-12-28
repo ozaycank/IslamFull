@@ -101,12 +101,12 @@ class PresentationLocalizer {
           monthIdx = 6;
         } else if (rawMonthStr.contains('rajab')) {
           monthIdx = 7;
+        } else if (rawMonthStr.contains('shawwal')) {
+          monthIdx = 10;
         } else if (rawMonthStr.contains('sha')) {
           monthIdx = 8;
         } else if (rawMonthStr.contains('ramadan')) {
           monthIdx = 9;
-        } else if (rawMonthStr.contains('shawwal')) {
-          monthIdx = 10;
         } else if (rawMonthStr.contains('dhu') && rawMonthStr.contains('qi')) {
           monthIdx = 11;
         } else if (rawMonthStr.contains('dhu') &&
@@ -139,6 +139,7 @@ class PresentationLocalizer {
     final cityIsKnown = city.isNotEmpty &&
         city.toLowerCase() != 'current location' &&
         city.toLowerCase() != 'mevcut konum' &&
+        city != 'الموقع الحالي' &&
         city.toLowerCase() != 'unknown';
 
     if (cityIsKnown) {
@@ -148,6 +149,7 @@ class PresentationLocalizer {
     final provinceIsKnown = province.isNotEmpty &&
         province.toLowerCase() != 'current location' &&
         province.toLowerCase() != 'mevcut konum' &&
+        province != 'الموقع الحالي' &&
         province.toLowerCase() != 'unknown';
     if (provinceIsKnown &&
         (!cityIsKnown || province.toLowerCase() != city.toLowerCase())) {

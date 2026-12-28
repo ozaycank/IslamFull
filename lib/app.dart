@@ -234,7 +234,8 @@ class _IslamFullAppState extends ConsumerState<IslamFullApp>
     }
 
     return MaterialApp.router(
-      title: 'IslamFull',
+      onGenerateTitle: (context) =>
+          AppLocalizations.of(context)?.appTitle ?? 'IslamFull',
       debugShowCheckedModeBanner: false,
       scaffoldMessengerKey: NotificationService.messengerKey,
       theme: LightTheme.theme,

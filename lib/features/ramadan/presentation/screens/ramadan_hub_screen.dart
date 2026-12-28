@@ -1,4 +1,3 @@
-import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -154,7 +153,7 @@ class RamadanHubScreen extends ConsumerWidget {
                   height: AppSpacing.xl,
                 ),
                 SectionHeader(
-                  title: l10n.ramadanGuideSectionTitle,
+                  title: l10n.ramadanGuideTitle,
                 ),
                 const SizedBox(
                   height: AppSpacing.sm,
@@ -174,10 +173,8 @@ class RamadanHubScreen extends ConsumerWidget {
                     subtitle: Text(
                       l10n.ramadanGuideMenuDesc,
                     ),
-                    trailing: Icon(
-                      Directionality.of(context) == ui.TextDirection.rtl
-                          ? Icons.chevron_left
-                          : Icons.chevron_right,
+                    trailing: const Icon(
+                      Icons.chevron_right,
                     ),
                     onTap: () => context.push(
                       AppRoutes.ramadanGuide,

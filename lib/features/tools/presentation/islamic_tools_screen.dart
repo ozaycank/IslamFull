@@ -38,7 +38,7 @@ class IslamicToolsScreen extends StatelessWidget {
                     Icons.calculate_outlined,
                     color: context.colorScheme.primary,
                   ),
-                  title: Text(l10n.menuZakatCalc),
+                  title: Text(l10n.zakatTitle),
                   trailing: const Icon(Icons.chevron_right),
                   onTap: () => context.push(AppRoutes.zakat),
                 ),

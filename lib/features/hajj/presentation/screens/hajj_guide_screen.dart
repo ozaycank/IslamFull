@@ -241,10 +241,8 @@ class _GuideNavigationTile extends StatelessWidget {
       subtitle: Text(
         subtitle,
       ),
-      trailing: Icon(
-        Directionality.of(context) == TextDirection.rtl
-            ? Icons.chevron_left
-            : Icons.chevron_right,
+      trailing: const Icon(
+        Icons.chevron_right,
       ),
       onTap: onTap,
     );

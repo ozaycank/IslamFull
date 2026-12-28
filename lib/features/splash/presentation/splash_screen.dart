@@ -84,7 +84,7 @@ class _SplashScreenState extends State<SplashScreen> {
               height: AppSpacing.lg,
             ),
             Text(
-              'IslamFull',
+              context.l10n.appTitle,
               style: Theme.of(context).textTheme.headlineSmall?.copyWith(
                     fontWeight: FontWeight.bold,
                   ),
@@ -92,7 +92,7 @@ class _SplashScreenState extends State<SplashScreen> {
             const SizedBox(height: 4),
             if (_appVersion != null)
               Text(
-                'Version: $_appVersion',
+                context.l10n.appVersionLabel(_appVersion!),
                 style: Theme.of(context).textTheme.bodySmall?.copyWith(
                       color: Theme.of(context).colorScheme.onSurfaceVariant,
                     ),

@@ -45,7 +45,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get emptyStateDefaultTitle => 'لا يوجد محتوى';
 
   @override
-  String get emptyStateDefaultDesc => 'هذه الوحدة قيد التطوير للمراحل القادمة.';
+  String get emptyStateDefaultDesc => 'هذا القسم قيد التطوير حاليًا.';
 
   @override
   String get errorStateDefaultTitle => 'حدث خطأ';
@@ -303,7 +303,16 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String quranAyahCount(int count) {
-    return '$count آية';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count آية',
+      many: '$count آية',
+      few: '$count آيات',
+      two: 'آيتان',
+      one: 'آية واحدة',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -343,51 +352,30 @@ class AppLocalizationsAr extends AppLocalizations {
   String get homeDailyOverview => 'ملخص اليوم';
 
   @override
-  String get homeNextPrayer => 'الصلاة القادمة';
-
-  @override
-  String get homeRemaining => 'متبقٍ';
-
-  @override
-  String get homePrayerTimes => 'مواقيت الصلاة';
-
-  @override
-  String get homeContinueReading => 'متابعة القراءة';
-
-  @override
-  String get homeBookmarks => 'العلامات المرجعية';
+  String homeRemaining(String duration) {
+    return 'تبقّى $duration';
+  }
 
   @override
   String homeSavedAyahs(int count) {
-    return '$count آية محفوظة';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count آية محفوظة',
+      many: '$count آية محفوظة',
+      few: '$count آيات محفوظة',
+      two: 'آيتان محفوظتان',
+      one: 'آية واحدة محفوظة',
+      zero: 'لا توجد آيات محفوظة',
+    );
+    return '$_temp0';
   }
 
   @override
   String get homeQibla => 'القبلة';
 
   @override
-  String get homeSettings => 'الإعدادات';
-
-  @override
   String get homeLocationUnavailable => 'الموقع غير متاح';
-
-  @override
-  String get homePrayerFajr => 'الفجر';
-
-  @override
-  String get homePrayerSunrise => 'الشروق';
-
-  @override
-  String get homePrayerDhuhr => 'الظهر';
-
-  @override
-  String get homePrayerAsr => 'العصر';
-
-  @override
-  String get homePrayerMaghrib => 'المغرب';
-
-  @override
-  String get homePrayerIsha => 'العشاء';
 
   @override
   String get descDiyarTurk =>
@@ -434,7 +422,17 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String statsDays(int count) {
-    return '$count يوم';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count يوم',
+      many: '$count يومًا',
+      few: '$count أيام',
+      two: 'يومان',
+      one: 'يوم واحد',
+      zero: '0 يوم',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -457,7 +455,16 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String prayerNotificationApproaching(String prayerName, int minutes) {
-    return 'تبقّى $minutes دقيقة على صلاة $prayerName.';
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: 'تبقّت $minutes دقيقة على صلاة $prayerName.',
+      many: 'تبقّت $minutes دقيقة على صلاة $prayerName.',
+      few: 'تبقّت $minutes دقائق على صلاة $prayerName.',
+      two: 'تبقّت دقيقتان على صلاة $prayerName.',
+      one: 'تبقّت دقيقة واحدة على صلاة $prayerName.',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -492,22 +499,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get menuPersonalizationGroup => 'التخصيص';
 
   @override
-  String get menuPreferences => 'التفضيلات';
-
-  @override
   String get menuToolsGroup => 'الأدوات والمعلومات';
-
-  @override
-  String get menuIslamicTools => 'أدوات إسلامية';
-
-  @override
-  String get menuInfoCenter => 'مركز المعلومات';
-
-  @override
-  String get menuHajjGuide => 'الحج والعمرة';
-
-  @override
-  String get menuZakatCalc => 'حساب الزكاة';
 
   @override
   String get menuAppGroup => 'التطبيق';
@@ -811,7 +803,16 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String notificationMinutesBefore(int minutes) {
-    return 'قبل $minutes دقيقة';
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: 'قبل $minutes دقيقة',
+      many: 'قبل $minutes دقيقة',
+      few: 'قبل $minutes دقائق',
+      two: 'قبل دقيقتين',
+      one: 'قبل دقيقة واحدة',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -1049,7 +1050,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get prayerGuideStep2Desc =>
-      'تُقرأ الآيات أثناء القيام. وفي الشرح الشائع لصلاة الركعتين لدى رئاسة الشؤون الدينية التركية، تُقرأ دعاء الاستفتاح ثم الاستعاذة والبسملة والفاتحة وما تيسر من القرآن.';
+      'تُقرأ الآيات أثناء القيام. وفي الشرح الشائع لصلاة الركعتين لدى رئاسة الشؤون الدينية التركية، يُقرأ دعاء الاستفتاح ثم الاستعاذة والبسملة والفاتحة وما تيسر من القرآن.';
 
   @override
   String get prayerGuideStep3Title => '3. الركوع';
@@ -1084,7 +1085,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get prayerGuideStep7Desc =>
-      'قم للركعة الثانية بقول «الله أكبر». وبعد قراءة الفاتحة وما تيسر من القرآن، كرر الركوع والسجدتين.';
+      'بعد الركعة الثانية، اجلس للجلوس الأخير. وفي التعليم الشائع لدى رئاسة الشؤون الدينية التركية، يُقرأ هنا التشهد والصلاة الإبراهيمية.';
 
   @override
   String get prayerGuideStep8Title => '8. إتمام الصلاة بالتسليم';
@@ -1098,7 +1099,7 @@ class AppLocalizationsAr extends AppLocalizations {
       'الأركان الأساسية للصلاة مشتركة، لكن موضع وضع اليدين وبعض تفاصيل القراءة والتسبيح وهيئة الجلوس قد تختلف بين المذاهب. يستند هذا الدليل إلى التعليم الشائع لدى رئاسة الشؤون الدينية التركية ولا يعرض التفاصيل الخاصة بمذهب واحد على أنها أحكام عامة للجميع.';
 
   @override
-  String get ghuslGuideTitle => 'كيف أغتسل غسل الجنابة؟';
+  String get ghuslGuideTitle => 'كيف أغتسل؟';
 
   @override
   String get ghuslGuideMenuDesc =>
@@ -1339,7 +1340,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get duaTravelMeaning =>
-      'سبحان الذي سخّر لنا هذا وما كنا له مطيقين، وإنا إلى ربنا راجعون. اللهم إنا نسألك في سفرنا هذا البر والتقوى والعمل الذي ترضاه. يسّر علينا سفرنا وقرّب مسافته. أنت صاحبنا في السفر والخليفة في أهلنا. نعوذ بك من مشقة السفر والمنظر المحزن وسوء الرجوع في المال والأهل.';
+      'سبحان الذي سخّر لنا هذا وما كنا له مطيقين، وإنا إلى ربنا راجعون. اللهم إنا نسألك في سفرنا هذا البر والتقوى والعمل الذي ترضاه. يسّر علينا سفرنا وقرّب مسافته. أنت صاحبنا في السفر والخليفة في أهلنا. أعوذ بك من مشقة السفر والمنظر المحزن وسوء الرجوع في المال والأهل.';
 
   @override
   String get duaTravelSource => 'مسلم، الحج، 425';
@@ -1426,9 +1427,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get homeDailyVerseLoadFailed => 'تعذر تحميل آية اليوم.';
-
-  @override
-  String get ramadanGuideSectionTitle => 'دليل رمضان';
 
   @override
   String get ramadanGuideTitle => 'دليل رمضان';
@@ -1791,7 +1789,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get hajjFundamentalsSchoolNote =>
-      'تعرّف هذه الشاشة بالمفاهيم الأساسية المشتركة للحج. قد يختلف الترتيب المحدد والأحكام التفصيلية بحسب نوع الحج والمذهب والظروف الشخصية. وستتناول أدلة منفصلة أنواع الحج وخطواته اليومية.';
+      'تعرّف هذه الشاشة بالمفاهيم الأساسية المشتركة للحج. قد يختلف الترتيب المحدد والأحكام التفصيلية بحسب نوع الحج والمذهب والظروف الشخصية. وتتناول أدلة منفصلة أنواع الحج وخطواته اليومية.';
 
   @override
   String get hajjUmrahSourceNote =>
@@ -1922,7 +1920,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get hajjDays11And12Desc =>
-      'تستمر في هذه الأيام مناسك منى والجمرات، ويُرمى الجمرات الثلاث ضمن أعمال الحج. وقد تختلف تفاصيل الأوقات المعتبرة والرخص عند الازدحام أو المرض أو العجز.';
+      'تستمر في هذه الأيام مناسك منى والجمرات، وتُرمى الجمرات الثلاث ضمن أعمال الحج. وقد تختلف تفاصيل الأوقات المعتبرة والرخص عند الازدحام أو المرض أو العجز.';
 
   @override
   String get hajjDay13Title => '13 ذو الحجة · آخر أيام التشريق';
@@ -2146,7 +2144,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get privacyReligiousProgressActionFailed =>
-      'تعذر تحديث إعداد الخصوصية.';
+      'تعذر تحديث إعداد الخصوصية. يُرجى المحاولة مرة أخرى.';
 
   @override
   String get activityReligiousProgressConsentDesc =>
@@ -2238,7 +2236,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String tasbihSegmentProgress(String dhikr, int current) {
-    return 'الذكر $dhikr ($current/33)';
+    return '$dhikr ($current/33)';
   }
 
   @override
@@ -2269,7 +2267,16 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String religiousDaysCountdownInDays(int days) {
-    return 'بقي $days يومًا';
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'بقي $days يوم',
+      many: 'بقي $days يومًا',
+      few: 'بقي $days أيام',
+      two: 'بقي يومان',
+      one: 'بقي يوم واحد',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -2393,4 +2400,14 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get quranSourcesPolicyLinkLabel => 'عرض سياسة إعادة النشر';
+
+  @override
+  String appVersionLabel(String version) {
+    return 'الإصدار: $version';
+  }
+
+  @override
+  String quranSurahNumber(int number) {
+    return 'سورة $number';
+  }
 }

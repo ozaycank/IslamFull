@@ -190,6 +190,11 @@ class ReligiousDaysLocalizer {
         normalized.contains('rajab')) {
       return 7;
     }
+    if (normalized.contains('şevval') ||
+        normalized.contains('sevval') ||
+        normalized.contains('shawwal')) {
+      return 10;
+    }
     if (normalized.contains('şaban') ||
         normalized.contains('saban') ||
         normalized.contains('sha')) {
@@ -197,11 +202,6 @@ class ReligiousDaysLocalizer {
     }
     if (normalized.contains('ramazan') || normalized.contains('ramadan')) {
       return 9;
-    }
-    if (normalized.contains('şevval') ||
-        normalized.contains('sevval') ||
-        normalized.contains('shawwal')) {
-      return 10;
     }
     if (normalized.contains('zilkade') ||
         (normalized.contains('dhu') && normalized.contains('qi'))) {

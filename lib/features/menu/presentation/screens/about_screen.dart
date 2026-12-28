@@ -61,7 +61,7 @@ class _AboutScreenState extends State<AboutScreen> {
                 Semantics(
                   header: true,
                   child: Text(
-                    'IslamFull',
+                    l10n.appTitle,
                     textAlign: TextAlign.center,
                     style: textTheme.displaySmall?.copyWith(
                       fontWeight: FontWeight.bold,

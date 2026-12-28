@@ -259,7 +259,7 @@ class _NextPrayerHero extends ConsumerWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              l10n.homeNextPrayer,
+              l10n.prayerNextPrayer,
               style: textTheme.titleMedium?.copyWith(
                 color: colorScheme.onPrimary.withValues(
                   alpha: 0.8,
@@ -360,8 +360,9 @@ class _NextPrayerHero extends ConsumerWidget {
                     size: 18,
                   ),
                   Text(
-                    '${_formatDuration(remaining)} '
-                    '${l10n.homeRemaining}',
+                    l10n.homeRemaining(
+                      _formatDuration(remaining),
+                    ),
                     style: textTheme.labelLarge?.copyWith(
                       color: colorScheme.onPrimary,
                       fontWeight: FontWeight.bold,
@@ -558,7 +559,7 @@ class _PrayerSummary extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          l10n.homePrayerTimes,
+          l10n.prayerTitle,
           style: textTheme.titleLarge?.copyWith(
             fontWeight: FontWeight.bold,
           ),
@@ -727,7 +728,7 @@ class _QuranContinueReading extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          l10n.homeContinueReading,
+          l10n.quranContinueReading,
           style: textTheme.titleLarge?.copyWith(
             fontWeight: FontWeight.bold,
           ),
@@ -1083,7 +1084,7 @@ class _QuranBookmarkShortcut extends ConsumerWidget {
         color: colorScheme.primary,
       ),
       title: Text(
-        l10n.homeBookmarks,
+        l10n.quranBookmarks,
         style: const TextStyle(
           fontWeight: FontWeight.bold,
         ),
@@ -1257,7 +1258,7 @@ class _QuickActions extends StatelessWidget {
         Expanded(
           child: _QuickActionCard(
             icon: Icons.calculate_outlined,
-            label: l10n.menuZakatCalc,
+            label: l10n.zakatTitle,
             onTap: () => context.push(
               AppRoutes.zakat,
             ),
@@ -1269,7 +1270,7 @@ class _QuickActions extends StatelessWidget {
         Expanded(
           child: _QuickActionCard(
             icon: Icons.settings,
-            label: l10n.homeSettings,
+            label: l10n.settingsTitle,
             onTap: () => context.push(
               AppRoutes.settings,
             ),
@@ -1349,16 +1350,16 @@ String _getLocalizedPrayerName(
 
   switch (name) {
     case PrayerName.fajr:
-      return l10n.homePrayerFajr;
+      return l10n.prayerFajr;
     case PrayerName.sunrise:
-      return l10n.homePrayerSunrise;
+      return l10n.prayerSunrise;
     case PrayerName.dhuhr:
-      return l10n.homePrayerDhuhr;
+      return l10n.prayerDhuhr;
     case PrayerName.asr:
-      return l10n.homePrayerAsr;
+      return l10n.prayerAsr;
     case PrayerName.maghrib:
-      return l10n.homePrayerMaghrib;
+      return l10n.prayerMaghrib;
     case PrayerName.isha:
-      return l10n.homePrayerIsha;
+      return l10n.prayerIsha;
   }
 }

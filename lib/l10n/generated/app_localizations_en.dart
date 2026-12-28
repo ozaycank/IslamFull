@@ -46,7 +46,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get emptyStateDefaultDesc =>
-      'This module is currently under development for a future phase.';
+      'This section is currently under development.';
 
   @override
   String get errorStateDefaultTitle => 'Something Went Wrong';
@@ -306,7 +306,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String quranAyahCount(int count) {
-    return '$count Ayahs';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Ayahs',
+      one: '1 Ayah',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -346,51 +352,26 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeDailyOverview => 'Daily Overview';
 
   @override
-  String get homeNextPrayer => 'Next Prayer';
-
-  @override
-  String get homeRemaining => 'remaining';
-
-  @override
-  String get homePrayerTimes => 'Prayer Times';
-
-  @override
-  String get homeContinueReading => 'Continue Reading';
-
-  @override
-  String get homeBookmarks => 'Bookmarks';
+  String homeRemaining(String duration) {
+    return '$duration remaining';
+  }
 
   @override
   String homeSavedAyahs(int count) {
-    return '$count saved ayahs';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count saved ayahs',
+      one: '1 saved ayah',
+    );
+    return '$_temp0';
   }
 
   @override
   String get homeQibla => 'Qibla';
 
   @override
-  String get homeSettings => 'Settings';
-
-  @override
   String get homeLocationUnavailable => 'Location unavailable';
-
-  @override
-  String get homePrayerFajr => 'Fajr';
-
-  @override
-  String get homePrayerSunrise => 'Sunrise';
-
-  @override
-  String get homePrayerDhuhr => 'Dhuhr';
-
-  @override
-  String get homePrayerAsr => 'Asr';
-
-  @override
-  String get homePrayerMaghrib => 'Maghrib';
-
-  @override
-  String get homePrayerIsha => 'Isha';
 
   @override
   String get descDiyarTurk => 'Diyanet Approximation using 18°/17° angles.';
@@ -402,10 +383,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get descIsna => 'Standard method for North America.';
 
   @override
-  String get descEgypt => 'Standard method in Africa and Middle East.';
+  String get descEgypt => 'Standard method in Africa and the Middle East.';
 
   @override
-  String get descMakkah => 'Standard method in Arabian Peninsula.';
+  String get descMakkah => 'Standard method in the Arabian Peninsula.';
 
   @override
   String get activityTitle => 'Activity';
@@ -436,7 +417,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String statsDays(int count) {
-    return '$count Days';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Days',
+      one: '1 Day',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -459,7 +446,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String prayerNotificationApproaching(String prayerName, int minutes) {
-    return '$minutes minutes until $prayerName prayer.';
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: '$minutes minutes until $prayerName prayer.',
+      one: '1 minute until $prayerName prayer.',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -494,22 +487,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get menuPersonalizationGroup => 'Personalization';
 
   @override
-  String get menuPreferences => 'Preferences';
-
-  @override
   String get menuToolsGroup => 'Tools & Information';
-
-  @override
-  String get menuIslamicTools => 'Islamic Tools';
-
-  @override
-  String get menuInfoCenter => 'Information Center';
-
-  @override
-  String get menuHajjGuide => 'Hajj & Umrah';
-
-  @override
-  String get menuZakatCalc => 'Zakat Calculator';
 
   @override
   String get menuAppGroup => 'Application';
@@ -557,7 +535,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get zakatTotalWealth => 'Total Net Wealth:';
 
   @override
-  String get zakatNisabAmount => 'Nisab Threshold (80.18 gr):';
+  String get zakatNisabAmount => 'Nisab Threshold (80.18 g):';
 
   @override
   String get zakatRequiredAmount => 'Estimated Zakat Amount:';
@@ -607,7 +585,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get hajjDiyanetInfo =>
-      'For official Hajj and Umrah registration, organisation announcements and current administrative information in Türkiye, use the Presidency of Religious Affairs Hajj and Umrah website.';
+      'For official Hajj and Umrah registration, organization announcements and current administrative information in Türkiye, use the Presidency of Religious Affairs Hajj and Umrah website.';
 
   @override
   String get hajjOfficialLinkButton => 'Open Official Diyanet Hajj & Umrah';
@@ -769,7 +747,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Take water into the mouth with the right hand and rinse it three times.';
 
   @override
-  String get wuduStep4Title => '4. Sniff Water into Nose';
+  String get wuduStep4Title => '4. Rinse Nose';
 
   @override
   String get wuduStep4Desc =>
@@ -812,7 +790,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String notificationMinutesBefore(int minutes) {
-    return '$minutes minutes before';
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: '$minutes minutes before',
+      one: '1 minute before',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -1029,7 +1013,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get prayerGuidePreparationDesc =>
-      'Before prayer, ensure ritual purity, cleanliness of the body, clothing and place, appropriate covering, the correct prayer time, facing the Qiblah, and intention for the prayer.';
+      'Before prayer, ensure ritual purity, cleanliness of the body, clothing and place, appropriate covering, the correct prayer time, facing the Qibla, and intention for the prayer.';
 
   @override
   String get prayerGuideFarzRakahsTitle => 'Obligatory Rak\'ahs';
@@ -1434,9 +1418,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeDailyVerseLoadFailed => 'The daily verse could not be loaded.';
 
   @override
-  String get ramadanGuideSectionTitle => 'Ramadan Guide';
-
-  @override
   String get ramadanGuideTitle => 'Ramadan Guide';
 
   @override
@@ -1485,7 +1466,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ramadanGuideTarawihDesc =>
-      'Tarawih is a voluntary prayer associated with the nights of Ramadan. It is performed after the obligatory Isha prayer and may be prayed until the beginning of Fajr time. In the commonly taught Diyanet framework it is regarded as a strongly emphasised Sunnah for both women and men. It may be prayed individually or in congregation.';
+      'Tarawih is a voluntary prayer associated with the nights of Ramadan. It is performed after the obligatory Isha prayer and may be prayed until the beginning of Fajr time. In the commonly taught Diyanet framework it is regarded as a strongly emphasized Sunnah for both women and men. It may be prayed individually or in congregation.';
 
   @override
   String get ramadanGuideTarawihSource =>
@@ -1601,14 +1582,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get qurbanGuideProxyDesc =>
-      'A person may appoint another person or an organisation to purchase, sacrifice and distribute the animal on their behalf when the required proxy is given. Donating money without an eligible animal actually being sacrificed does not itself fulfil the udhiyah.';
+      'A person may appoint another person or an organization to purchase, sacrifice and distribute the animal on their behalf when the required proxy is given. Donating money without an eligible animal actually being sacrificed does not itself fulfill the udhiyah.';
 
   @override
   String get qurbanGuideMeatTitle => 'Meat and Distribution';
 
   @override
   String get qurbanGuideMeatDesc =>
-      'Sharing the meat between one\'s household, relatives or neighbours and people in need is recommended. Detailed distribution rules differ between schools of law. Meat, skin or other parts of the animal should not be used as payment for the slaughtering service.';
+      'Sharing the meat between one\'s household, relatives or neighbors and people in need is recommended. Detailed distribution rules differ between schools of law. Meat, skin or other parts of the animal should not be used as payment for the slaughtering service.';
 
   @override
   String get qurbanGuideMisconceptionsTitle => 'Common Misconceptions';
@@ -1732,11 +1713,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get hajjFundamentalsMenuDesc =>
-      'Learn the essential concepts of ihram, tawaf, sa\'y, Arafat, Muzdalifah and Mina.';
+      'Learn the essential concepts of ihram, miqat, tawaf, sa\'y, Arafat, Muzdalifah and Mina.';
 
   @override
   String get hajjFundamentalsIntro =>
-      'This guide introduces the main places and acts encountered during Hajj. It is an orientation guide rather than a personalised ruling or a complete day-by-day Hajj programme.';
+      'This guide introduces the main places and acts encountered during Hajj. It is an orientation guide rather than a personalized ruling or a complete day-by-day Hajj program.';
 
   @override
   String get hajjFundamentalsTopicsTitle => 'Essential Concepts';
@@ -1814,7 +1795,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get umrahGuideIntro =>
-      'Umrah is performed through a concise sequence centred on ihram, tawaf, sa\'y and leaving ihram. This guide explains that shared basic flow without treating school-specific details as universal.';
+      'Umrah is performed through a concise sequence centered on ihram, tawaf, sa\'y and leaving ihram. This guide explains that shared basic flow without treating school-specific details as universal.';
 
   @override
   String get umrahGuideStepsTitle => 'Basic Umrah Sequence';
@@ -1899,7 +1880,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get hajjDaysIntro =>
-      'This screen gives a learning overview of the main Hajj days. It is not a live itinerary: exact movement times, concessions and the order of some rites can differ by school of law, Hajj type, health, crowd conditions and official organisation instructions.';
+      'This screen gives a learning overview of the main Hajj days. It is not a live itinerary: exact movement times, concessions and the order of some rites can differ by school of law, Hajj type, health, crowd conditions and official organization instructions.';
 
   @override
   String get hajjDaysFlowTitle => 'Main Hajj Flow';
@@ -2052,7 +2033,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get hajjSpecialCrowdingDesc =>
-      'Hajj rulings include concessions for genuine difficulty. For example, current Presidency of Religious Affairs guidance allows the visitation tawaf to be delayed because of severe crowding, old age or illness without automatically requiring a penalty. Follow official organisation instructions and qualified religious guidance for the actual situation.';
+      'Hajj rulings include concessions for genuine difficulty. For example, current Presidency of Religious Affairs guidance allows the visitation tawaf to be delayed because of severe crowding, old age or illness without automatically requiring a penalty. Follow official organization instructions and qualified religious guidance for the actual situation.';
 
   @override
   String get hajjSpecialEarlyHaircutTitle => 'Hair Was Cut Too Early';
@@ -2063,7 +2044,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get hajjSpecialCasesNote =>
-      'This guide intentionally avoids assigning penalties. When a rite was missed, performed in the wrong order or affected by illness, menstruation, crowding or an Ihram violation, use current official guidance and a qualified religious adviser who can evaluate the complete situation.';
+      'This guide intentionally avoids assigning penalties. When a rite was missed, performed in the wrong order or affected by illness, menstruation, crowding or an Ihram violation, use current official guidance and a qualified religious advisor who can evaluate the complete situation.';
 
   @override
   String get manualLocationTitle => 'Set location manually';
@@ -2281,7 +2262,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String religiousDaysCountdownInDays(int days) {
-    return '$days days left';
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days left',
+      one: '1 day left',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -2406,4 +2393,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get quranSourcesPolicyLinkLabel => 'View republishing policy';
+
+  @override
+  String appVersionLabel(String version) {
+    return 'Version: $version';
+  }
+
+  @override
+  String quranSurahNumber(int number) {
+    return 'Surah $number';
+  }
 }

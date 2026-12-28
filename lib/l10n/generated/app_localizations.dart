@@ -175,7 +175,7 @@ abstract class AppLocalizations {
   /// Default empty state description
   ///
   /// In en, this message translates to:
-  /// **'This module is currently under development for a future phase.'**
+  /// **'This section is currently under development.'**
   String get emptyStateDefaultDesc;
 
   /// Default error state title
@@ -673,7 +673,7 @@ abstract class AppLocalizations {
   /// Quran ayah count formatting
   ///
   /// In en, this message translates to:
-  /// **'{count} Ayahs'**
+  /// **'{count, plural, =1{1 Ayah} other{{count} Ayahs}}'**
   String quranAyahCount(int count);
 
   /// Quran continue reading button
@@ -748,40 +748,16 @@ abstract class AppLocalizations {
   /// **'Daily Overview'**
   String get homeDailyOverview;
 
-  /// Home next prayer label
+  /// Remaining time until the next prayer on the home screen
   ///
   /// In en, this message translates to:
-  /// **'Next Prayer'**
-  String get homeNextPrayer;
-
-  /// Home remaining time label
-  ///
-  /// In en, this message translates to:
-  /// **'remaining'**
-  String get homeRemaining;
-
-  /// Home prayer times section
-  ///
-  /// In en, this message translates to:
-  /// **'Prayer Times'**
-  String get homePrayerTimes;
-
-  /// Home continue reading section
-  ///
-  /// In en, this message translates to:
-  /// **'Continue Reading'**
-  String get homeContinueReading;
-
-  /// Home bookmarks shortcut label
-  ///
-  /// In en, this message translates to:
-  /// **'Bookmarks'**
-  String get homeBookmarks;
+  /// **'{duration} remaining'**
+  String homeRemaining(String duration);
 
   /// Number of saved ayahs
   ///
   /// In en, this message translates to:
-  /// **'{count} saved ayahs'**
+  /// **'{count, plural, =1{1 saved ayah} other{{count} saved ayahs}}'**
   String homeSavedAyahs(int count);
 
   /// Home qibla shortcut label
@@ -790,53 +766,11 @@ abstract class AppLocalizations {
   /// **'Qibla'**
   String get homeQibla;
 
-  /// Home settings shortcut label
-  ///
-  /// In en, this message translates to:
-  /// **'Settings'**
-  String get homeSettings;
-
   /// Home location unavailable fallback
   ///
   /// In en, this message translates to:
   /// **'Location unavailable'**
   String get homeLocationUnavailable;
-
-  /// Home fajr label
-  ///
-  /// In en, this message translates to:
-  /// **'Fajr'**
-  String get homePrayerFajr;
-
-  /// Home sunrise label
-  ///
-  /// In en, this message translates to:
-  /// **'Sunrise'**
-  String get homePrayerSunrise;
-
-  /// Home dhuhr label
-  ///
-  /// In en, this message translates to:
-  /// **'Dhuhr'**
-  String get homePrayerDhuhr;
-
-  /// Home asr label
-  ///
-  /// In en, this message translates to:
-  /// **'Asr'**
-  String get homePrayerAsr;
-
-  /// Home maghrib label
-  ///
-  /// In en, this message translates to:
-  /// **'Maghrib'**
-  String get homePrayerMaghrib;
-
-  /// Home isha label
-  ///
-  /// In en, this message translates to:
-  /// **'Isha'**
-  String get homePrayerIsha;
 
   /// Diyanet method description
   ///
@@ -859,13 +793,13 @@ abstract class AppLocalizations {
   /// Egypt method description
   ///
   /// In en, this message translates to:
-  /// **'Standard method in Africa and Middle East.'**
+  /// **'Standard method in Africa and the Middle East.'**
   String get descEgypt;
 
   /// Makkah method description
   ///
   /// In en, this message translates to:
-  /// **'Standard method in Arabian Peninsula.'**
+  /// **'Standard method in the Arabian Peninsula.'**
   String get descMakkah;
 
   /// Activity tab title
@@ -925,7 +859,7 @@ abstract class AppLocalizations {
   /// Days count
   ///
   /// In en, this message translates to:
-  /// **'{count} Days'**
+  /// **'{count, plural, =1{1 Day} other{{count} Days}}'**
   String statsDays(int count);
 
   /// 7-day average completion
@@ -967,7 +901,7 @@ abstract class AppLocalizations {
   /// Prayer reminder body
   ///
   /// In en, this message translates to:
-  /// **'{minutes} minutes until {prayerName} prayer.'**
+  /// **'{minutes, plural, =1{1 minute until {prayerName} prayer.} other{{minutes} minutes until {prayerName} prayer.}}'**
   String prayerNotificationApproaching(String prayerName, int minutes);
 
   /// Toggle for daily verse
@@ -1027,38 +961,8 @@ abstract class AppLocalizations {
   /// Menu item
   ///
   /// In en, this message translates to:
-  /// **'Preferences'**
-  String get menuPreferences;
-
-  /// Menu item
-  ///
-  /// In en, this message translates to:
   /// **'Tools & Information'**
   String get menuToolsGroup;
-
-  /// Menu item
-  ///
-  /// In en, this message translates to:
-  /// **'Islamic Tools'**
-  String get menuIslamicTools;
-
-  /// Menu item
-  ///
-  /// In en, this message translates to:
-  /// **'Information Center'**
-  String get menuInfoCenter;
-
-  /// Menu item opening the Hajj and Umrah hub
-  ///
-  /// In en, this message translates to:
-  /// **'Hajj & Umrah'**
-  String get menuHajjGuide;
-
-  /// Menu item
-  ///
-  /// In en, this message translates to:
-  /// **'Zakat Calculator'**
-  String get menuZakatCalc;
 
   /// Menu item
   ///
@@ -1153,7 +1057,7 @@ abstract class AppLocalizations {
   /// Result row
   ///
   /// In en, this message translates to:
-  /// **'Nisab Threshold (80.18 gr):'**
+  /// **'Nisab Threshold (80.18 g):'**
   String get zakatNisabAmount;
 
   /// Estimated zakat calculation result
@@ -1237,7 +1141,7 @@ abstract class AppLocalizations {
   /// Official Diyanet Hajj and Umrah information
   ///
   /// In en, this message translates to:
-  /// **'For official Hajj and Umrah registration, organisation announcements and current administrative information in Türkiye, use the Presidency of Religious Affairs Hajj and Umrah website.'**
+  /// **'For official Hajj and Umrah registration, organization announcements and current administrative information in Türkiye, use the Presidency of Religious Affairs Hajj and Umrah website.'**
   String get hajjDiyanetInfo;
 
   /// Button opening the official Diyanet Hajj and Umrah website
@@ -1525,7 +1429,7 @@ abstract class AppLocalizations {
   /// Step
   ///
   /// In en, this message translates to:
-  /// **'4. Sniff Water into Nose'**
+  /// **'4. Rinse Nose'**
   String get wuduStep4Title;
 
   /// Step
@@ -1597,7 +1501,7 @@ abstract class AppLocalizations {
   /// Prayer reminder offset in minutes
   ///
   /// In en, this message translates to:
-  /// **'{minutes} minutes before'**
+  /// **'{minutes, plural, =1{1 minute before} other{{minutes} minutes before}}'**
   String notificationMinutesBefore(int minutes);
 
   /// Time of day for the daily Quran verse notification
@@ -1963,7 +1867,7 @@ abstract class AppLocalizations {
   /// Prayer preparation requirements summary
   ///
   /// In en, this message translates to:
-  /// **'Before prayer, ensure ritual purity, cleanliness of the body, clothing and place, appropriate covering, the correct prayer time, facing the Qiblah, and intention for the prayer.'**
+  /// **'Before prayer, ensure ritual purity, cleanliness of the body, clothing and place, appropriate covering, the correct prayer time, facing the Qibla, and intention for the prayer.'**
   String get prayerGuidePreparationDesc;
 
   /// Title for obligatory rakah count summary
@@ -2674,12 +2578,6 @@ abstract class AppLocalizations {
   /// **'The daily verse could not be loaded.'**
   String get homeDailyVerseLoadFailed;
 
-  /// Section title linking to educational Ramadan guidance
-  ///
-  /// In en, this message translates to:
-  /// **'Ramadan Guide'**
-  String get ramadanGuideSectionTitle;
-
   /// Title of the educational Ramadan guide screen
   ///
   /// In en, this message translates to:
@@ -2761,7 +2659,7 @@ abstract class AppLocalizations {
   /// Educational explanation of Tarawih prayer
   ///
   /// In en, this message translates to:
-  /// **'Tarawih is a voluntary prayer associated with the nights of Ramadan. It is performed after the obligatory Isha prayer and may be prayed until the beginning of Fajr time. In the commonly taught Diyanet framework it is regarded as a strongly emphasised Sunnah for both women and men. It may be prayed individually or in congregation.'**
+  /// **'Tarawih is a voluntary prayer associated with the nights of Ramadan. It is performed after the obligatory Isha prayer and may be prayed until the beginning of Fajr time. In the commonly taught Diyanet framework it is regarded as a strongly emphasized Sunnah for both women and men. It may be prayed individually or in congregation.'**
   String get ramadanGuideTarawihDesc;
 
   /// Source label for Tarawih information
@@ -2953,7 +2851,7 @@ abstract class AppLocalizations {
   /// Explanation of proxy sacrifice and the distinction from ordinary donations
   ///
   /// In en, this message translates to:
-  /// **'A person may appoint another person or an organisation to purchase, sacrifice and distribute the animal on their behalf when the required proxy is given. Donating money without an eligible animal actually being sacrificed does not itself fulfil the udhiyah.'**
+  /// **'A person may appoint another person or an organization to purchase, sacrifice and distribute the animal on their behalf when the required proxy is given. Donating money without an eligible animal actually being sacrificed does not itself fulfill the udhiyah.'**
   String get qurbanGuideProxyDesc;
 
   /// Title of the Qurban meat distribution topic
@@ -2965,7 +2863,7 @@ abstract class AppLocalizations {
   /// General guidance for distributing Qurban meat
   ///
   /// In en, this message translates to:
-  /// **'Sharing the meat between one\'s household, relatives or neighbours and people in need is recommended. Detailed distribution rules differ between schools of law. Meat, skin or other parts of the animal should not be used as payment for the slaughtering service.'**
+  /// **'Sharing the meat between one\'s household, relatives or neighbors and people in need is recommended. Detailed distribution rules differ between schools of law. Meat, skin or other parts of the animal should not be used as payment for the slaughtering service.'**
   String get qurbanGuideMeatDesc;
 
   /// Title of the common Qurban misconceptions topic
@@ -3169,13 +3067,13 @@ abstract class AppLocalizations {
   /// Navigation description for the Hajj fundamentals guide
   ///
   /// In en, this message translates to:
-  /// **'Learn the essential concepts of ihram, tawaf, sa\'y, Arafat, Muzdalifah and Mina.'**
+  /// **'Learn the essential concepts of ihram, miqat, tawaf, sa\'y, Arafat, Muzdalifah and Mina.'**
   String get hajjFundamentalsMenuDesc;
 
   /// Introduction to the Hajj fundamentals guide
   ///
   /// In en, this message translates to:
-  /// **'This guide introduces the main places and acts encountered during Hajj. It is an orientation guide rather than a personalised ruling or a complete day-by-day Hajj programme.'**
+  /// **'This guide introduces the main places and acts encountered during Hajj. It is an orientation guide rather than a personalized ruling or a complete day-by-day Hajj program.'**
   String get hajjFundamentalsIntro;
 
   /// Heading above Hajj fundamentals topics
@@ -3307,7 +3205,7 @@ abstract class AppLocalizations {
   /// Introduction to the Umrah guide
   ///
   /// In en, this message translates to:
-  /// **'Umrah is performed through a concise sequence centred on ihram, tawaf, sa\'y and leaving ihram. This guide explains that shared basic flow without treating school-specific details as universal.'**
+  /// **'Umrah is performed through a concise sequence centered on ihram, tawaf, sa\'y and leaving ihram. This guide explains that shared basic flow without treating school-specific details as universal.'**
   String get umrahGuideIntro;
 
   /// Heading above the Umrah steps
@@ -3451,7 +3349,7 @@ abstract class AppLocalizations {
   /// Introduction to the day-by-day Hajj guide
   ///
   /// In en, this message translates to:
-  /// **'This screen gives a learning overview of the main Hajj days. It is not a live itinerary: exact movement times, concessions and the order of some rites can differ by school of law, Hajj type, health, crowd conditions and official organisation instructions.'**
+  /// **'This screen gives a learning overview of the main Hajj days. It is not a live itinerary: exact movement times, concessions and the order of some rites can differ by school of law, Hajj type, health, crowd conditions and official organization instructions.'**
   String get hajjDaysIntro;
 
   /// Heading above the day-by-day Hajj sequence
@@ -3709,7 +3607,7 @@ abstract class AppLocalizations {
   /// Guidance for crowding age and physical difficulty during Hajj
   ///
   /// In en, this message translates to:
-  /// **'Hajj rulings include concessions for genuine difficulty. For example, current Presidency of Religious Affairs guidance allows the visitation tawaf to be delayed because of severe crowding, old age or illness without automatically requiring a penalty. Follow official organisation instructions and qualified religious guidance for the actual situation.'**
+  /// **'Hajj rulings include concessions for genuine difficulty. For example, current Presidency of Religious Affairs guidance allows the visitation tawaf to be delayed because of severe crowding, old age or illness without automatically requiring a penalty. Follow official organization instructions and qualified religious guidance for the actual situation.'**
   String get hajjSpecialCrowdingDesc;
 
   /// Title for cutting hair before the appropriate stage
@@ -3727,7 +3625,7 @@ abstract class AppLocalizations {
   /// Disclaimer for special Hajj and Umrah situations
   ///
   /// In en, this message translates to:
-  /// **'This guide intentionally avoids assigning penalties. When a rite was missed, performed in the wrong order or affected by illness, menstruation, crowding or an Ihram violation, use current official guidance and a qualified religious adviser who can evaluate the complete situation.'**
+  /// **'This guide intentionally avoids assigning penalties. When a rite was missed, performed in the wrong order or affected by illness, menstruation, crowding or an Ihram violation, use current official guidance and a qualified religious advisor who can evaluate the complete situation.'**
   String get hajjSpecialCasesNote;
 
   /// Manual prayer location sheet title
@@ -4099,7 +3997,7 @@ abstract class AppLocalizations {
   /// Countdown label when a religious event is multiple days away
   ///
   /// In en, this message translates to:
-  /// **'{days} days left'**
+  /// **'{days, plural, =1{1 day left} other{{days} days left}}'**
   String religiousDaysCountdownInDays(int days);
 
   /// Status label while a multi-day Eid holiday is ongoing
@@ -4311,6 +4209,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'View republishing policy'**
   String get quranSourcesPolicyLinkLabel;
+
+  /// Application version label shown on the splash screen
+  ///
+  /// In en, this message translates to:
+  /// **'Version: {version}'**
+  String appVersionLabel(String version);
+
+  /// Fallback Surah title with its number while details are loading
+  ///
+  /// In en, this message translates to:
+  /// **'Surah {number}'**
+  String quranSurahNumber(int number);
 }
 
 class _AppLocalizationsDelegate

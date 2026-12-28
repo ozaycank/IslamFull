@@ -195,7 +195,7 @@ class _SurahDetailScreenState extends ConsumerState<SurahDetailScreen> {
       return Scaffold(
         appBar: AppBar(
           title: Text(
-            '${l10n.quranTitle} ${widget.surahNumber}',
+            l10n.quranSurahNumber(widget.surahNumber),
           ),
         ),
         body: const Center(

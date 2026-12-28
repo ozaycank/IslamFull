@@ -76,7 +76,7 @@ class MenuScreen extends StatelessWidget {
                       ),
                       _MenuTile(
                         icon: Icons.tune,
-                        title: l10n.menuPreferences,
+                        title: l10n.preferencesTitle,
                         onTap: () => context.push(
                           AppRoutes.preferences,
                         ),
@@ -116,7 +116,7 @@ class MenuScreen extends StatelessWidget {
                       ),
                       _MenuTile(
                         icon: Icons.mosque_outlined,
-                        title: l10n.menuHajjGuide,
+                        title: l10n.hajjTitle,
                         onTap: () => context.push(
                           AppRoutes.hajj,
                         ),
@@ -126,7 +126,7 @@ class MenuScreen extends StatelessWidget {
                       ),
                       _MenuTile(
                         icon: Icons.auto_awesome_mosaic_outlined,
-                        title: l10n.menuIslamicTools,
+                        title: l10n.toolsTitle,
                         onTap: () => context.push(
                           AppRoutes.tools,
                         ),
@@ -136,7 +136,7 @@ class MenuScreen extends StatelessWidget {
                       ),
                       _MenuTile(
                         icon: Icons.menu_book_outlined,
-                        title: l10n.menuInfoCenter,
+                        title: l10n.infoCenterTitle,
                         onTap: () => context.push(
                           AppRoutes.infoCenter,
                         ),
@@ -199,8 +199,6 @@ class _MenuTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isRtl = Directionality.of(context) == TextDirection.rtl;
-
     return ListTile(
       leading: ExcludeSemantics(
         child: Icon(
@@ -214,9 +212,9 @@ class _MenuTile extends StatelessWidget {
           fontWeight: FontWeight.w500,
         ),
       ),
-      trailing: ExcludeSemantics(
+      trailing: const ExcludeSemantics(
         child: Icon(
-          isRtl ? Icons.chevron_left : Icons.chevron_right,
+          Icons.chevron_right,
           size: 20,
         ),
       ),

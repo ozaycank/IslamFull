@@ -48,7 +48,7 @@
   "@emptyStateDefaultTitle": {
     "description": "Default empty state title"
   },
-  "emptyStateDefaultDesc": "This module is currently under development for a future phase.",
+  "emptyStateDefaultDesc": "This section is currently under development.",
   "@emptyStateDefaultDesc": {
     "description": "Default empty state description"
   },
@@ -205,12 +205,12 @@
     "description": "North west direction"
   },
   "qiblaDisclaimer": "This bearing is calculated from your location using geographic north. On supported phones, use the compass below to face the Qibla.",
+  "@qiblaDisclaimer": {
+    "description": "Qibla disclaimer text"
+  },
   "qiblaCompassUsageTip": "Hold the phone flat and turn its top edge toward the arrow. Magnetic interference and compass calibration can affect accuracy.",
   "@qiblaCompassUsageTip": {
     "description": "Guidance for using the device compass when it is available"
-  },
-  "@qiblaDisclaimer": {
-    "description": "Qibla disclaimer text"
   },
   "qiblaUndefinedAtKaaba": "You are at the Kaaba. Qibla direction is undefined.",
   "@qiblaUndefinedAtKaaba": {
@@ -271,12 +271,12 @@
     "description": "English language option"
   },
   "languageTurkish": "Türkçe",
+  "@languageTurkish": {
+    "description": "Turkish language option"
+  },
   "languageArabic": "Arabic",
   "@languageArabic": {
     "description": "Arabic language name shown in the language selector"
-  },
-  "@languageTurkish": {
-    "description": "Turkish language option"
   },
   "themeTitle": "Theme",
   "@themeTitle": {
@@ -390,7 +390,7 @@
   "@quranMedinan": {
     "description": "Quran medinan revelation type"
   },
-  "quranAyahCount": "{count} Ayahs",
+  "quranAyahCount": "{count, plural, =1{1 Ayah} other{{count} Ayahs}}",
   "@quranAyahCount": {
     "description": "Quran ayah count formatting",
     "placeholders": {
@@ -447,27 +447,16 @@
   "@homeDailyOverview": {
     "description": "Home greeting header"
   },
-  "homeNextPrayer": "Next Prayer",
-  "@homeNextPrayer": {
-    "description": "Home next prayer label"
-  },
-  "homeRemaining": "remaining",
+  "homeRemaining": "{duration} remaining",
   "@homeRemaining": {
-    "description": "Home remaining time label"
+    "description": "Remaining time until the next prayer on the home screen",
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
   },
-  "homePrayerTimes": "Prayer Times",
-  "@homePrayerTimes": {
-    "description": "Home prayer times section"
-  },
-  "homeContinueReading": "Continue Reading",
-  "@homeContinueReading": {
-    "description": "Home continue reading section"
-  },
-  "homeBookmarks": "Bookmarks",
-  "@homeBookmarks": {
-    "description": "Home bookmarks shortcut label"
-  },
-  "homeSavedAyahs": "{count} saved ayahs",
+  "homeSavedAyahs": "{count, plural, =1{1 saved ayah} other{{count} saved ayahs}}",
   "@homeSavedAyahs": {
     "description": "Number of saved ayahs",
     "placeholders": {
@@ -480,37 +469,9 @@
   "@homeQibla": {
     "description": "Home qibla shortcut label"
   },
-  "homeSettings": "Settings",
-  "@homeSettings": {
-    "description": "Home settings shortcut label"
-  },
   "homeLocationUnavailable": "Location unavailable",
   "@homeLocationUnavailable": {
     "description": "Home location unavailable fallback"
-  },
-  "homePrayerFajr": "Fajr",
-  "@homePrayerFajr": {
-    "description": "Home fajr label"
-  },
-  "homePrayerSunrise": "Sunrise",
-  "@homePrayerSunrise": {
-    "description": "Home sunrise label"
-  },
-  "homePrayerDhuhr": "Dhuhr",
-  "@homePrayerDhuhr": {
-    "description": "Home dhuhr label"
-  },
-  "homePrayerAsr": "Asr",
-  "@homePrayerAsr": {
-    "description": "Home asr label"
-  },
-  "homePrayerMaghrib": "Maghrib",
-  "@homePrayerMaghrib": {
-    "description": "Home maghrib label"
-  },
-  "homePrayerIsha": "Isha",
-  "@homePrayerIsha": {
-    "description": "Home isha label"
   },
   "descDiyarTurk": "Diyanet Approximation using 18°/17° angles.",
   "@descDiyarTurk": {
@@ -524,11 +485,11 @@
   "@descIsna": {
     "description": "ISNA method description"
   },
-  "descEgypt": "Standard method in Africa and Middle East.",
+  "descEgypt": "Standard method in Africa and the Middle East.",
   "@descEgypt": {
     "description": "Egypt method description"
   },
-  "descMakkah": "Standard method in Arabian Peninsula.",
+  "descMakkah": "Standard method in the Arabian Peninsula.",
   "@descMakkah": {
     "description": "Makkah method description"
   },
@@ -568,7 +529,7 @@
   "@activityStatistics": {
     "description": "Activity statistics section"
   },
-  "statsDays": "{count} Days",
+  "statsDays": "{count, plural, =1{1 Day} other{{count} Days}}",
   "@statsDays": {
     "description": "Days count",
     "placeholders": {
@@ -598,7 +559,10 @@
     "description": "Toggle for master notifications"
   },
   "prayerReminders": "Prayer Reminders",
-  "prayerNotificationApproaching": "{minutes} minutes until {prayerName} prayer.",
+  "@prayerReminders": {
+    "description": "Prayer reminder setting label"
+  },
+  "prayerNotificationApproaching": "{minutes, plural, =1{1 minute until {prayerName} prayer.} other{{minutes} minutes until {prayerName} prayer.}}",
   "@prayerNotificationApproaching": {
     "description": "Prayer reminder body",
     "placeholders": {
@@ -609,9 +573,6 @@
         "type": "int"
       }
     }
-  },
-  "@prayerReminders": {
-    "description": "Prayer reminder setting label"
   },
   "dailyVerseEnabled": "Daily Quran Verse",
   "@dailyVerseEnabled": {
@@ -649,28 +610,8 @@
   "@menuPersonalizationGroup": {
     "description": "Menu item"
   },
-  "menuPreferences": "Preferences",
-  "@menuPreferences": {
-    "description": "Menu item"
-  },
   "menuToolsGroup": "Tools & Information",
   "@menuToolsGroup": {
-    "description": "Menu item"
-  },
-  "menuIslamicTools": "Islamic Tools",
-  "@menuIslamicTools": {
-    "description": "Menu item"
-  },
-  "menuInfoCenter": "Information Center",
-  "@menuInfoCenter": {
-    "description": "Menu item"
-  },
-  "menuHajjGuide": "Hajj & Umrah",
-  "@menuHajjGuide": {
-    "description": "Menu item opening the Hajj and Umrah hub"
-  },
-  "menuZakatCalc": "Zakat Calculator",
-  "@menuZakatCalc": {
     "description": "Menu item"
   },
   "menuAppGroup": "Application",
@@ -733,7 +674,7 @@
   "@zakatTotalWealth": {
     "description": "Result row"
   },
-  "zakatNisabAmount": "Nisab Threshold (80.18 gr):",
+  "zakatNisabAmount": "Nisab Threshold (80.18 g):",
   "@zakatNisabAmount": {
     "description": "Result row"
   },
@@ -789,7 +730,7 @@
   "@hajjTitle": {
     "description": "Hajj and Umrah hub title"
   },
-  "hajjDiyanetInfo": "For official Hajj and Umrah registration, organisation announcements and current administrative information in Türkiye, use the Presidency of Religious Affairs Hajj and Umrah website.",
+  "hajjDiyanetInfo": "For official Hajj and Umrah registration, organization announcements and current administrative information in Türkiye, use the Presidency of Religious Affairs Hajj and Umrah website.",
   "@hajjDiyanetInfo": {
     "description": "Official Diyanet Hajj and Umrah information"
   },
@@ -866,26 +807,26 @@
     "description": "Notifications section description"
   },
   "privacyStorageTitle": "Local storage and security",
-  "privacyStorageDesc": "Some preferences and records are stored using platform-protected secure storage. Other feature state may also remain in local application storage. Device security and operating-system backup or restore behavior can affect locally stored information.",
   "@privacyStorageTitle": {
     "description": "Local storage and security section title"
   },
+  "privacyStorageDesc": "Some preferences and records are stored using platform-protected secure storage. Other feature state may also remain in local application storage. Device security and operating-system backup or restore behavior can affect locally stored information.",
   "@privacyStorageDesc": {
     "description": "Local storage and security section description"
   },
   "privacyExternalTitle": "External services and links",
-  "privacyExternalDesc": "IslamFull may use operating-system services such as geocoding to obtain a readable place name. The relevant platform provider may process that request according to its own privacy practices. External links you choose to open, including official Diyanet pages, are governed by the destination service's own terms and privacy practices.",
   "@privacyExternalTitle": {
     "description": "External services and links section title"
   },
+  "privacyExternalDesc": "IslamFull may use operating-system services such as geocoding to obtain a readable place name. The relevant platform provider may process that request according to its own privacy practices. External links you choose to open, including official Diyanet pages, are governed by the destination service's own terms and privacy practices.",
   "@privacyExternalDesc": {
     "description": "External services and links section description"
   },
   "privacyRetentionTitle": "Retention and deletion",
-  "privacyRetentionDesc": "Optional religious progress is deleted locally when you withdraw consent or when an older consent no longer covers the current scope. Other locally stored app data may remain until its feature is reset, application storage is cleared where supported, or the application is removed. Operating-system backup, restore, secure-storage or keychain behavior may cause information to persist or reappear outside the app's immediate control. IslamFull currently does not maintain an IslamFull user account database.",
   "@privacyRetentionTitle": {
     "description": "Retention and deletion section title"
   },
+  "privacyRetentionDesc": "Optional religious progress is deleted locally when you withdraw consent or when an older consent no longer covers the current scope. Other locally stored app data may remain until its feature is reset, application storage is cleared where supported, or the application is removed. Operating-system backup, restore, secure-storage or keychain behavior may cause information to persist or reappear outside the app's immediate control. IslamFull currently does not maintain an IslamFull user account database.",
   "@privacyRetentionDesc": {
     "description": "Retention and deletion section description"
   },
@@ -990,7 +931,7 @@
   "@wuduStep3Desc": {
     "description": "Step"
   },
-  "wuduStep4Title": "4. Sniff Water into Nose",
+  "wuduStep4Title": "4. Rinse Nose",
   "@wuduStep4Title": {
     "description": "Step"
   },
@@ -1038,7 +979,7 @@
   "@wuduStep9Desc": {
     "description": "Step"
   },
-  "notificationMinutesBefore": "{minutes} minutes before",
+  "notificationMinutesBefore": "{minutes, plural, =1{1 minute before} other{{minutes} minutes before}}",
   "@notificationMinutesBefore": {
     "description": "Prayer reminder offset in minutes",
     "placeholders": {
@@ -1287,7 +1228,7 @@
   "@prayerGuidePreparationTitle": {
     "description": "Prayer preparation section title"
   },
-  "prayerGuidePreparationDesc": "Before prayer, ensure ritual purity, cleanliness of the body, clothing and place, appropriate covering, the correct prayer time, facing the Qiblah, and intention for the prayer.",
+  "prayerGuidePreparationDesc": "Before prayer, ensure ritual purity, cleanliness of the body, clothing and place, appropriate covering, the correct prayer time, facing the Qibla, and intention for the prayer.",
   "@prayerGuidePreparationDesc": {
     "description": "Prayer preparation requirements summary"
   },
@@ -1763,10 +1704,6 @@
   "@homeDailyVerseLoadFailed": {
     "description": "Error message shown when the daily Quran verse content cannot be loaded on Home"
   },
-  "ramadanGuideSectionTitle": "Ramadan Guide",
-  "@ramadanGuideSectionTitle": {
-    "description": "Section title linking to educational Ramadan guidance"
-  },
   "ramadanGuideTitle": "Ramadan Guide",
   "@ramadanGuideTitle": {
     "description": "Title of the educational Ramadan guide screen"
@@ -1819,7 +1756,7 @@
   "@ramadanGuideTarawihTitle": {
     "description": "Ramadan guide topic about Tarawih prayer"
   },
-  "ramadanGuideTarawihDesc": "Tarawih is a voluntary prayer associated with the nights of Ramadan. It is performed after the obligatory Isha prayer and may be prayed until the beginning of Fajr time. In the commonly taught Diyanet framework it is regarded as a strongly emphasised Sunnah for both women and men. It may be prayed individually or in congregation.",
+  "ramadanGuideTarawihDesc": "Tarawih is a voluntary prayer associated with the nights of Ramadan. It is performed after the obligatory Isha prayer and may be prayed until the beginning of Fajr time. In the commonly taught Diyanet framework it is regarded as a strongly emphasized Sunnah for both women and men. It may be prayed individually or in congregation.",
   "@ramadanGuideTarawihDesc": {
     "description": "Educational explanation of Tarawih prayer"
   },
@@ -1947,7 +1884,7 @@
   "@qurbanGuideProxyTitle": {
     "description": "Title of the proxy Qurban topic"
   },
-  "qurbanGuideProxyDesc": "A person may appoint another person or an organisation to purchase, sacrifice and distribute the animal on their behalf when the required proxy is given. Donating money without an eligible animal actually being sacrificed does not itself fulfil the udhiyah.",
+  "qurbanGuideProxyDesc": "A person may appoint another person or an organization to purchase, sacrifice and distribute the animal on their behalf when the required proxy is given. Donating money without an eligible animal actually being sacrificed does not itself fulfill the udhiyah.",
   "@qurbanGuideProxyDesc": {
     "description": "Explanation of proxy sacrifice and the distinction from ordinary donations"
   },
@@ -1955,7 +1892,7 @@
   "@qurbanGuideMeatTitle": {
     "description": "Title of the Qurban meat distribution topic"
   },
-  "qurbanGuideMeatDesc": "Sharing the meat between one's household, relatives or neighbours and people in need is recommended. Detailed distribution rules differ between schools of law. Meat, skin or other parts of the animal should not be used as payment for the slaughtering service.",
+  "qurbanGuideMeatDesc": "Sharing the meat between one's household, relatives or neighbors and people in need is recommended. Detailed distribution rules differ between schools of law. Meat, skin or other parts of the animal should not be used as payment for the slaughtering service.",
   "@qurbanGuideMeatDesc": {
     "description": "General guidance for distributing Qurban meat"
   },
@@ -2101,11 +2038,11 @@
   "@hajjFundamentalsTitle": {
     "description": "Title of the Hajj fundamentals guide"
   },
-  "hajjFundamentalsMenuDesc": "Learn the essential concepts of ihram, tawaf, sa'y, Arafat, Muzdalifah and Mina.",
+  "hajjFundamentalsMenuDesc": "Learn the essential concepts of ihram, miqat, tawaf, sa'y, Arafat, Muzdalifah and Mina.",
   "@hajjFundamentalsMenuDesc": {
     "description": "Navigation description for the Hajj fundamentals guide"
   },
-  "hajjFundamentalsIntro": "This guide introduces the main places and acts encountered during Hajj. It is an orientation guide rather than a personalised ruling or a complete day-by-day Hajj programme.",
+  "hajjFundamentalsIntro": "This guide introduces the main places and acts encountered during Hajj. It is an orientation guide rather than a personalized ruling or a complete day-by-day Hajj program.",
   "@hajjFundamentalsIntro": {
     "description": "Introduction to the Hajj fundamentals guide"
   },
@@ -2193,7 +2130,7 @@
   "@umrahGuideMenuDesc": {
     "description": "Navigation description for the Umrah guide"
   },
-  "umrahGuideIntro": "Umrah is performed through a concise sequence centred on ihram, tawaf, sa'y and leaving ihram. This guide explains that shared basic flow without treating school-specific details as universal.",
+  "umrahGuideIntro": "Umrah is performed through a concise sequence centered on ihram, tawaf, sa'y and leaving ihram. This guide explains that shared basic flow without treating school-specific details as universal.",
   "@umrahGuideIntro": {
     "description": "Introduction to the Umrah guide"
   },
@@ -2289,7 +2226,7 @@
   "@hajjDaysMenuDesc": {
     "description": "Navigation description for the Hajj days guide"
   },
-  "hajjDaysIntro": "This screen gives a learning overview of the main Hajj days. It is not a live itinerary: exact movement times, concessions and the order of some rites can differ by school of law, Hajj type, health, crowd conditions and official organisation instructions.",
+  "hajjDaysIntro": "This screen gives a learning overview of the main Hajj days. It is not a live itinerary: exact movement times, concessions and the order of some rites can differ by school of law, Hajj type, health, crowd conditions and official organization instructions.",
   "@hajjDaysIntro": {
     "description": "Introduction to the day-by-day Hajj guide"
   },
@@ -2461,7 +2398,7 @@
   "@hajjSpecialCrowdingTitle": {
     "description": "Title for crowding and physical difficulty"
   },
-  "hajjSpecialCrowdingDesc": "Hajj rulings include concessions for genuine difficulty. For example, current Presidency of Religious Affairs guidance allows the visitation tawaf to be delayed because of severe crowding, old age or illness without automatically requiring a penalty. Follow official organisation instructions and qualified religious guidance for the actual situation.",
+  "hajjSpecialCrowdingDesc": "Hajj rulings include concessions for genuine difficulty. For example, current Presidency of Religious Affairs guidance allows the visitation tawaf to be delayed because of severe crowding, old age or illness without automatically requiring a penalty. Follow official organization instructions and qualified religious guidance for the actual situation.",
   "@hajjSpecialCrowdingDesc": {
     "description": "Guidance for crowding age and physical difficulty during Hajj"
   },
@@ -2473,7 +2410,7 @@
   "@hajjSpecialEarlyHaircutDesc": {
     "description": "Guidance when hair was cut before the appropriate stage"
   },
-  "hajjSpecialCasesNote": "This guide intentionally avoids assigning penalties. When a rite was missed, performed in the wrong order or affected by illness, menstruation, crowding or an Ihram violation, use current official guidance and a qualified religious adviser who can evaluate the complete situation.",
+  "hajjSpecialCasesNote": "This guide intentionally avoids assigning penalties. When a rite was missed, performed in the wrong order or affected by illness, menstruation, crowding or an Ihram violation, use current official guidance and a qualified religious advisor who can evaluate the complete situation.",
   "@hajjSpecialCasesNote": {
     "description": "Disclaimer for special Hajj and Umrah situations"
   },
@@ -2750,7 +2687,7 @@
   "@religiousDaysCountdownTomorrow": {
     "description": "Countdown label when a religious event is tomorrow"
   },
-  "religiousDaysCountdownInDays": "{days} days left",
+  "religiousDaysCountdownInDays": "{days, plural, =1{1 day left} other{{days} days left}}",
   "@religiousDaysCountdownInDays": {
     "description": "Countdown label when a religious event is multiple days away",
     "placeholders": {
@@ -2921,5 +2858,23 @@
   "quranSourcesPolicyLinkLabel": "View republishing policy",
   "@quranSourcesPolicyLinkLabel": {
     "description": "Link label to open the QuranEnc / IslamHouse republishing policy"
+  },
+  "appVersionLabel": "Version: {version}",
+  "@appVersionLabel": {
+    "description": "Application version label shown on the splash screen",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "quranSurahNumber": "Surah {number}",
+  "@quranSurahNumber": {
+    "description": "Fallback Surah title with its number while details are loading",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
   }
 }

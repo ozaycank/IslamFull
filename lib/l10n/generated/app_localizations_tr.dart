@@ -47,7 +47,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get emptyStateDefaultDesc =>
-      'Bu modül gelecekteki fazlar için geliştirme aşamasındadır.';
+      'Bu bölüm henüz geliştirme aşamasındadır.';
 
   @override
   String get errorStateDefaultTitle => 'Bir Hata Oluştu';
@@ -347,19 +347,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get homeDailyOverview => 'Günün Özeti';
 
   @override
-  String get homeNextPrayer => 'Sıradaki Vakit';
-
-  @override
-  String get homeRemaining => 'kaldı';
-
-  @override
-  String get homePrayerTimes => 'Namaz Vakitleri';
-
-  @override
-  String get homeContinueReading => 'Okumaya Devam Et';
-
-  @override
-  String get homeBookmarks => 'Yer İmleri';
+  String homeRemaining(String duration) {
+    return '$duration kaldı';
+  }
 
   @override
   String homeSavedAyahs(int count) {
@@ -370,28 +360,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get homeQibla => 'Kıble';
 
   @override
-  String get homeSettings => 'Ayarlar';
-
-  @override
   String get homeLocationUnavailable => 'Konum bulunamadı';
-
-  @override
-  String get homePrayerFajr => 'İmsak';
-
-  @override
-  String get homePrayerSunrise => 'Güneş';
-
-  @override
-  String get homePrayerDhuhr => 'Öğle';
-
-  @override
-  String get homePrayerAsr => 'İkindi';
-
-  @override
-  String get homePrayerMaghrib => 'Akşam';
-
-  @override
-  String get homePrayerIsha => 'Yatsı';
 
   @override
   String get descDiyarTurk =>
@@ -474,7 +443,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get activityMotivation =>
-      'Bugün kalbini ferahlatmak için harika bir gün.';
+      'Bugün kalbinizi ferahlatmak için güzel bir gün.';
 
   @override
   String get activityHistoryEmptyDesc =>
@@ -498,22 +467,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get menuPersonalizationGroup => 'Kişiselleştirme';
 
   @override
-  String get menuPreferences => 'Tercihler';
-
-  @override
-  String get menuToolsGroup => 'Araçlar & Bilgi';
-
-  @override
-  String get menuIslamicTools => 'İslami Araçlar';
-
-  @override
-  String get menuInfoCenter => 'Bilgi Merkezi';
-
-  @override
-  String get menuHajjGuide => 'Hac ve Umre';
-
-  @override
-  String get menuZakatCalc => 'Zekât Hesaplama';
+  String get menuToolsGroup => 'Araçlar ve Bilgi';
 
   @override
   String get menuAppGroup => 'Uygulama';
@@ -531,10 +485,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get zakatGoldPriceLabel => 'Güncel 1 Gram Altın Fiyatı (TL)';
 
   @override
-  String get zakatAssetsGroup => 'Varlıklarınız (Nisab Kapsamı)';
+  String get zakatAssetsGroup => 'Varlıklarınız (Nisap Kapsamı)';
 
   @override
-  String get zakatCashLabel => 'Nakit Para & Banka (TL)';
+  String get zakatCashLabel => 'Nakit Para ve Banka (TL)';
 
   @override
   String get zakatGoldGramsLabel => 'Sahip Olunan Altın (Gram)';
@@ -562,7 +516,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get zakatTotalWealth => 'Toplam Net Varlık:';
 
   @override
-  String get zakatNisabAmount => 'Nisab Sınırı (80.18 gr):';
+  String get zakatNisabAmount => 'Nisap Sınırı (80,18 g):';
 
   @override
   String get zakatRequiredAmount => 'Tahmini Zekât Tutarı:';
@@ -725,7 +679,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get prefHapticFeedback => 'Dokunmatik Titreşim';
 
   @override
-  String get prefHapticDesc => 'Zikirmatik ve butonlarda dokunmatik titreşim';
+  String get prefHapticDesc => 'Zikirmatik ve düğmelerde dokunmatik titreşim';
 
   @override
   String get prefDailyVerse => 'Günün Ayeti';
@@ -891,7 +845,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get newMuslimJourneyNoteBody =>
-      'IslamFull temel ve öğretici bir rehber sunar. Kişisel durumunuza özel dini hükümler veya ayrıntılı konular için güvenilir ve yetkin bir din âlimine danışın.';
+      'IslamFull temel ve öğretici bir rehber sunar. Kişisel durumunuza özel dinî hükümler veya ayrıntılı konular için güvenilir ve yetkin bir din âlimine danışın.';
 
   @override
   String get islamFoundationsTitle => 'İslam\'ın Temelleri';
@@ -929,7 +883,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get pillarZakatDesc =>
-      'Dini şartları oluştuğunda malın belirli bir kısmını zekât olarak vermektir.';
+      'Dinî şartları oluştuğunda malın belirli bir kısmını zekât olarak vermektir.';
 
   @override
   String get pillarFastingTitle => 'Ramazan Orucu';
@@ -996,7 +950,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get islamFoundationsDisclaimer =>
-      'Bu bölüm kısa bir eğitim özeti sunar; ayrıntılı dini eğitimin veya kişiye özel dini danışmanlığın yerine geçmez.';
+      'Bu bölüm kısa bir eğitim özeti sunar; ayrıntılı dinî eğitimin veya kişiye özel dinî danışmanlığın yerine geçmez.';
 
   @override
   String get wuduGuideMenuDesc =>
@@ -1072,7 +1026,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get prayerGuideStep4Desc =>
-      'Rükûdan doğrulurken \'Semi’allâhü limen hamideh\' denilerek ayağa kalkılır. Tam olarak doğrulup ayakta durulduğunda \'Rabbenâ leke’l-hamd\' denilerek secdeye geçmeden önce kısa bir süre sükûnetle durulur.';
+      'Rükûdan doğrulurken \'Semi\'allâhü limen hamideh\' denilerek ayağa kalkılır. Tam olarak doğrulup ayakta durulduğunda \'Rabbenâ leke\'l-hamd\' denilerek secdeye geçmeden önce kısa bir süre sükûnetle durulur.';
 
   @override
   String get prayerGuideStep5Title => '5. İki Secde';
@@ -1093,7 +1047,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get prayerGuideStep7Desc =>
-      '\'Allahu ekber\' denilerek ikinci rekâta kalkılır. Fâtiha ve Kur\'an\'dan bir bölüm okunduktan sonra rükû ve iki secde tekrar edilir.';
+      'İkinci rekâtın ardından son oturuş için oturulur. Diyanet\'in yaygın öğretiminde burada Ettehiyyâtü ile Salli-Bârik duaları okunur.';
 
   @override
   String get prayerGuideStep8Title => '8. Selam ile Tamamlama';
@@ -1171,11 +1125,11 @@ class AppLocalizationsTr extends AppLocalizations {
       'Guslün farzlarıyla ilgili bazı ayrıntılar mezheplere göre farklılık gösterir. Bu rehber Diyanet\'in Hanefî ağırlıklı yaygın anlatımını temel alır ve ortak amaç olan tam hükmî temizliği esas alır.';
 
   @override
-  String get journeyLearningPathTitle => 'Öğrenme Yolun';
+  String get journeyLearningPathTitle => 'Öğrenme Yolunuz';
 
   @override
   String get journeyLearningPathDesc =>
-      'Bu işaretleri yalnızca hangi konuları incelediğini ve nereden devam etmek istediğini hatırlamak için kullan. Bunlar puan, ödül veya başarı göstergesi değildir.';
+      'Bu işaretleri yalnızca hangi konuları incelediğinizi ve nereden devam etmek istediğinizi hatırlamak için kullanın. Bunlar puan, ödül veya başarı göstergesi değildir.';
 
   @override
   String get journeyReviewed => 'İncelendi';
@@ -1190,7 +1144,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get journeyRemoveReviewed => 'İşareti kaldır';
 
   @override
-  String get journeyContinueButton => 'Kaldığın Yerden Devam Et';
+  String get journeyContinueButton => 'Kaldığınız Yerden Devam Edin';
 
   @override
   String get newMuslimJourneyDuasTitle => 'Günlük Duaları Öğrenin';
@@ -1332,7 +1286,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'Bizi yediren, içiren ve Müslümanlardan kılan Allah\'a hamdolsun.';
 
   @override
-  String get duaAfterMealSource => 'Tirmizî, Daavât, 56';
+  String get duaAfterMealSource => 'Tirmizî, Deavât, 56';
 
   @override
   String get duaTravelTitle => 'Yolculuk';
@@ -1439,9 +1393,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get homeDailyVerseLoadFailed => 'Günün ayeti yüklenemedi.';
 
   @override
-  String get ramadanGuideSectionTitle => 'Ramazan Rehberi';
-
-  @override
   String get ramadanGuideTitle => 'Ramazan Rehberi';
 
   @override
@@ -1523,7 +1474,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get ramadanGuideEidDesc =>
-      'Ramazan Bayramı, Ramazan ayının tamamlanmasının ardından gelir. Bayram namazı cemaatle kılınır; namazın fıkhi hükmü ve bazı uygulama ayrıntıları mezheplere göre değişebilir. Fitre bayramdan önce verilebilir ve ihtiyaç sahiplerinin bayram sevincine katılabilmesi için bayram namazından önce verilmesi tavsiye edilmiştir.';
+      'Ramazan Bayramı, Ramazan ayının tamamlanmasının ardından gelir. Bayram namazı cemaatle kılınır; namazın fıkhî hükmü ve bazı uygulama ayrıntıları mezheplere göre değişebilir. Fitre bayramdan önce verilebilir ve ihtiyaç sahiplerinin bayram sevincine katılabilmesi için bayram namazından önce verilmesi tavsiye edilmiştir.';
 
   @override
   String get ramadanGuideEidSource =>
@@ -1804,7 +1755,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get hajjFundamentalsSchoolNote =>
-      'Bu ekran haccın ortak temel kavramlarını tanıtır. Kesin sıra ve ayrıntılı hükümler hac türüne, mezhebe ve kişisel duruma göre değişebilir. Hac türleri ve gün gün uygulama ayrı rehberlerde ele alınacaktır.';
+      'Bu ekran haccın ortak temel kavramlarını tanıtır. Kesin sıra ve ayrıntılı hükümler hac türüne, mezhebe ve kişisel duruma göre değişebilir. Hac türleri ve gün gün uygulama ayrı rehberlerde ele alınmaktadır.';
 
   @override
   String get hajjUmrahSourceNote =>
@@ -2071,14 +2022,14 @@ class AppLocalizationsTr extends AppLocalizations {
       'Bu rehber özellikle ceza belirlemekten kaçınır. Bir menâsik atlandıysa, sırası değiştiyse veya hastalık, âdet hâli, izdiham ya da ihram yasağı ihlali söz konusuysa güncel resmî bilgileri ve olayın tamamını değerlendirebilecek yetkin dinî rehberliği kullanın.';
 
   @override
-  String get manualLocationTitle => 'Konumu Manuel Belirle';
+  String get manualLocationTitle => 'Konumu Elle Belirle';
 
   @override
   String get manualLocationDescription =>
       'Cihazınız kesin bir konum sağlayamıyorsa güvendiğiniz bir haritadan enlem ve boylam bilgilerini girin.';
 
   @override
-  String get manualLocationButton => 'Koordinatları Manuel Gir';
+  String get manualLocationButton => 'Koordinatları Elle Gir';
 
   @override
   String get manualLatitudeLabel => 'Enlem';
@@ -2104,7 +2055,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get locationAccuracyInsufficientMessage =>
-      'Cihazınızın sağladığı konum, güvenilir namaz vakitleri için fazla yaklaşık. Tekrar deneyin veya koordinatları manuel girin.';
+      'Cihazınızın sağladığı konum, güvenilir namaz vakitleri için fazla yaklaşık. Tekrar deneyin veya koordinatları elle girin.';
 
   @override
   String get locationServiceDisabledMessage =>
@@ -2112,15 +2063,15 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get locationPermissionDeniedMessage =>
-      'Konum izni verilmedi. Konum erişimine izin verebilir veya koordinatları manuel girebilirsiniz.';
+      'Konum izni verilmedi. Konum erişimine izin verebilir veya koordinatları elle girebilirsiniz.';
 
   @override
   String get locationPermissionDeniedForeverMessage =>
-      'Konum erişimi sistem veya tarayıcı ayarlarında engellenmiş. İzni buradan değiştirebilir veya koordinatları manuel girebilirsiniz.';
+      'Konum erişimi sistem veya tarayıcı ayarlarında engellenmiş. İzni buradan değiştirebilir veya koordinatları elle girebilirsiniz.';
 
   @override
   String get locationTimeoutMessage =>
-      'Yeterince kesin bir konum zamanında alınamadı. Tekrar deneyin veya koordinatları manuel girin.';
+      'Yeterince kesin bir konum zamanında alınamadı. Tekrar deneyin veya koordinatları elle girin.';
 
   @override
   String get locationInvalidCoordinatesMessage =>
@@ -2135,7 +2086,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get prayerLocationUnavailableMessage =>
-      'Namaz vakitlerinin hesaplanabilmesi için bir konum gereklidir. Cihaz konumunu yenileyin veya koordinatları manuel girin.';
+      'Namaz vakitlerinin hesaplanabilmesi için bir konum gereklidir. Cihaz konumunu yenileyin veya koordinatları elle girin.';
 
   @override
   String get privacyReligiousProgressTitle =>
@@ -2162,7 +2113,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get privacyReligiousProgressActionFailed =>
-      'Gizlilik tercihi güncellenemedi.';
+      'Gizlilik tercihi güncellenemedi. Lütfen tekrar deneyin.';
 
   @override
   String get activityReligiousProgressConsentDesc =>
@@ -2188,25 +2139,25 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String prayerNotificationAtTime(String prayerName) {
-    return '$prayerName namaz vakti girdi.';
+    return '$prayerName vakti girdi.';
   }
 
   @override
-  String get homeLocationSetupTitle => 'Konumunu belirle';
+  String get homeLocationSetupTitle => 'Konumunuzu belirleyin';
 
   @override
   String get homeLocationSetupDescription =>
-      'Namaz vakitlerini ve kıble yönünü hesaplamak için konum bilgine ihtiyacımız var. İstersen koordinatları kendin de girebilirsin.';
+      'Namaz vakitlerini ve kıble yönünü hesaplamak için konum bilginize ihtiyacımız var. İsterseniz koordinatları elle de girebilirsiniz.';
 
   @override
   String get homeUseCurrentLocation => 'Mevcut konumumu kullan';
 
   @override
-  String get homeNotificationSetupTitle => 'Namaz vakitlerini kaçırma';
+  String get homeNotificationSetupTitle => 'Namaz vakitlerini kaçırmayın';
 
   @override
   String get homeNotificationSetupDescription =>
-      'Namazdan önce hatırlatma ve vakit girdiğinde bildirim almak için bildirimlere izin ver. Bu tercihi daha sonra Ayarlar\'dan değiştirebilirsin.';
+      'Namazdan önce hatırlatma ve vakit girdiğinde bildirim almak için bildirimlere izin verin. Bu tercihi daha sonra Ayarlar\'dan değiştirebilirsiniz.';
 
   @override
   String get homeEnableNotifications => 'Bildirimleri etkinleştir';
@@ -2411,4 +2362,14 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get quranSourcesPolicyLinkLabel => 'Yeniden yayımlama koşullarını aç';
+
+  @override
+  String appVersionLabel(String version) {
+    return 'Sürüm: $version';
+  }
+
+  @override
+  String quranSurahNumber(int number) {
+    return 'Sure $number';
+  }
 }

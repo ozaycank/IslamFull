@@ -151,8 +151,7 @@ class QuranAyahView extends ConsumerWidget {
                   color: colorScheme.error,
                   fontStyle: FontStyle.italic,
                 ),
-                textAlign: TextAlign.left,
-                textDirection: TextDirection.ltr,
+                textAlign: TextAlign.start,
               ),
           ],
 

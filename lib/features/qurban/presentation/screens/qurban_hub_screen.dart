@@ -93,10 +93,8 @@ class QurbanHubScreen extends ConsumerWidget {
                         subtitle: Text(
                           l10n.qurbanGuideMenuDesc,
                         ),
-                        trailing: Icon(
-                          Directionality.of(context) == TextDirection.rtl
-                              ? Icons.chevron_left
-                              : Icons.chevron_right,
+                        trailing: const Icon(
+                          Icons.chevron_right,
                         ),
                         onTap: () => context.push(
                           AppRoutes.qurbanGuide,
@@ -118,10 +116,8 @@ class QurbanHubScreen extends ConsumerWidget {
                         subtitle: Text(
                           l10n.qurbanEidGuideMenuDesc,
                         ),
-                        trailing: Icon(
-                          Directionality.of(context) == TextDirection.rtl
-                              ? Icons.chevron_left
-                              : Icons.chevron_right,
+                        trailing: const Icon(
+                          Icons.chevron_right,
                         ),
                         onTap: () => context.push(
                           AppRoutes.qurbanEidGuide,
