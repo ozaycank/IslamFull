@@ -1,6 +1,8 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:islamfull/core/services/notification_schedule_policy.dart';
 import 'package:islamfull/features/prayer/prayer_times/domain/value_objects/prayer_name.dart';
+import 'package:islamfull/features/quran/application/services/daily_verse_notification_scheduler.dart';
 
 void main() {
   group('NotificationSchedulePolicy - prayer notifications', () {
@@ -381,6 +383,28 @@ void main() {
             }
           }
         }
+      },
+    );
+
+    test(
+      'keeps total iOS pending local notifications within Apple 64-notification cap',
+      () {
+        final iosDays =
+            NotificationSchedulePolicy.prayerRollingWindowDaysForPlatform(
+          TargetPlatform.iOS,
+        );
+        final androidDays =
+            NotificationSchedulePolicy.prayerRollingWindowDaysForPlatform(
+          TargetPlatform.android,
+        );
+
+        expect(iosDays, 5);
+        expect(androidDays, 7);
+
+        // 5 prayers x 2 (before-prayer reminder + exact-time) + 7 daily verses
+        final maxIosPending = (iosDays * 10) +
+            DailyVerseNotificationScheduler.rollingWindowDays;
+        expect(maxIosPending, lessThanOrEqualTo(64));
       },
     );
   });

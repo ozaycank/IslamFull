@@ -112,8 +112,11 @@ final notificationCoordinatorProvider = Provider<void>((ref) {
       }
 
       final locationChanged = previous?.location != next.location;
+      final scheduleDateChanged = next.schedule != null &&
+          previous?.schedule?.today.targetDate !=
+              next.schedule?.today.targetDate;
 
-      if (locationChanged) {
+      if (locationChanged || scheduleDateChanged) {
         enqueueDailyVerseSync();
       }
     },

@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart';
+
 import '../../features/prayer/prayer_times/domain/value_objects/prayer_name.dart';
 
 /// Defines deterministic scheduling rules for local notifications.
@@ -31,11 +33,26 @@ final class NotificationSchedulePolicy {
   /// Maximum prayer reminder offset currently supported by the application.
   static const int maxPrayerReminderMinutes = 180;
 
-  /// Number of calendar days kept in the future prayer reminder window.
+  /// Number of calendar days kept in the future prayer reminder window on
+  /// Android and other platforms without the iOS 64-notification ceiling.
   static const int prayerRollingWindowDays = 7;
+
+  /// Number of calendar days kept on iOS so 5 days x 10 prayer notifications
+  /// (50) plus 7 daily verse notifications (57 total) stay safely below the
+  /// iOS UNUserNotificationCenter limit of 64 pending local notifications.
+  static const int iosPrayerRollingWindowDays = 5;
 
   /// Includes yesterday and one extra future day to remove stale schedules.
   static const int prayerCleanupWindowDays = prayerRollingWindowDays + 2;
+
+  /// Returns the platform-appropriate prayer notification rolling window.
+  static int prayerRollingWindowDaysForPlatform(TargetPlatform platform) {
+    if (platform == TargetPlatform.iOS) {
+      return iosPrayerRollingWindowDays;
+    }
+
+    return prayerRollingWindowDays;
+  }
 
   /// Creates a deterministic ID for a prayer reminder scheduled before prayer.
   static int prayerNotificationId(

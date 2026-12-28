@@ -20,6 +20,7 @@ class LocalNotificationService {
       StreamController<String>.broadcast();
 
   bool _isInitialized = false;
+  Future<void>? _initFuture;
   String? _initialNotificationPayload;
 
   bool get isSupportedPlatform {
@@ -48,11 +49,21 @@ class LocalNotificationService {
     return payload;
   }
 
-  Future<void> init() async {
+  Future<void> init() {
     if (_isInitialized) {
-      return;
+      return Future<void>.value();
     }
 
+    return _initFuture ??= _performInit().catchError((
+      Object error,
+      StackTrace stackTrace,
+    ) {
+      _initFuture = null;
+      Error.throwWithStackTrace(error, stackTrace);
+    });
+  }
+
+  Future<void> _performInit() async {
     if (!isSupportedPlatform) {
       _isInitialized = true;
       return;
@@ -331,6 +342,23 @@ class LocalNotificationService {
       location,
     );
 
+    final id = NotificationSchedulePolicy.prayerNotificationId(
+      prayer.name,
+      prayerDateTime,
+    );
+
+    final legacyId = NotificationSchedulePolicy.legacyPrayerNotificationId(
+      prayer.name,
+      prayerDateTime,
+    );
+
+    // Cancel only this before-prayer reminder (and its legacy ID) so an
+    // independently scheduled exact-time prayer notification is preserved.
+    await _plugin.cancel(id);
+    if (legacyId != id) {
+      await _plugin.cancel(legacyId);
+    }
+
     final now = tz.TZDateTime.now(
       location,
     );
@@ -338,15 +366,6 @@ class LocalNotificationService {
     if (!scheduledDate.isAfter(now)) {
       return;
     }
-
-    final id = NotificationSchedulePolicy.prayerNotificationId(
-      prayer.name,
-      prayer.time,
-    );
-
-    await cancelPrayer(
-      prayer,
-    );
 
     const details = NotificationDetails(
       android: AndroidNotificationDetails(
@@ -401,7 +420,7 @@ class LocalNotificationService {
 
     final id = NotificationSchedulePolicy.exactPrayerNotificationId(
       prayer.name,
-      prayer.time,
+      scheduledDate,
     );
 
     // Remove a previous version of this exact-time notification.

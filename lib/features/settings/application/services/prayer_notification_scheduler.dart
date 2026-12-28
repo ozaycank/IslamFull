@@ -1,5 +1,6 @@
 import 'dart:developer' as developer;
 
+import 'package:flutter/foundation.dart';
 import 'package:timezone/timezone.dart' as tz;
 
 import '../../../../core/base/result.dart';
@@ -15,7 +16,7 @@ import 'prayer_notification_text.dart';
 /// Rebuilds a rolling window of local prayer notifications.
 ///
 /// For each prayer, the scheduler creates:
-/// - the existing notification before the prayer time;
+/// - the existing notification before the prayer time (when reminderMinutes > 0);
 /// - a separate notification at the exact prayer time.
 ///
 /// Prayer times are calculated for each selected-location calendar date so
@@ -35,6 +36,7 @@ class PrayerNotificationScheduler {
     required int reminderMinutes,
     required AppLocalizations localizations,
     DateTime? referenceNow,
+    int? rollingWindowDays,
   }) async {
     final timezone = _resolveLocation(location.timezoneIdentifier);
 
@@ -46,6 +48,11 @@ class PrayerNotificationScheduler {
       return;
     }
 
+    final windowDays = rollingWindowDays ??
+        NotificationSchedulePolicy.prayerRollingWindowDaysForPlatform(
+          defaultTargetPlatform,
+        );
+
     final now = referenceNow == null
         ? tz.TZDateTime.now(timezone)
         : tz.TZDateTime.from(referenceNow, timezone);
@@ -56,9 +63,7 @@ class PrayerNotificationScheduler {
       days: NotificationSchedulePolicy.prayerCleanupWindowDays,
     );
 
-    for (var offset = 0;
-        offset < NotificationSchedulePolicy.prayerRollingWindowDays;
-        offset++) {
+    for (var offset = 0; offset < windowDays; offset++) {
       final targetDate = DateTime.utc(
         today.year,
         today.month,
@@ -99,34 +104,38 @@ class PrayerNotificationScheduler {
           continue;
         }
 
-        final reminderContent = PrayerNotificationText.forPrayer(
-          prayer: prayer.name,
-          minutes: reminderMinutes,
-          localizations: localizations,
-        );
-
         final exactTimeContent = PrayerNotificationText.atPrayerTime(
           prayer: prayer.name,
           localizations: localizations,
         );
 
-        // Schedule the existing before-prayer reminder independently.
-        try {
-          await _notificationService.schedulePrayer(
-            prayer,
-            reminderMinutes,
-            reminderContent.title,
-            reminderContent.body,
-            location.timezoneIdentifier,
+        // Schedule the before-prayer reminder independently when an offset is set.
+        // When reminderMinutes is 0, only the exact-time notification fires so
+        // two notifications are not delivered at the exact same instant.
+        if (reminderMinutes > 0) {
+          final reminderContent = PrayerNotificationText.forPrayer(
+            prayer: prayer.name,
+            minutes: reminderMinutes,
+            localizations: localizations,
           );
-        } catch (error, stackTrace) {
-          developer.log(
-            'Failed to schedule the ${prayer.name.name} reminder '
-            'on $targetDate.',
-            name: 'PrayerNotificationScheduler',
-            error: error,
-            stackTrace: stackTrace,
-          );
+
+          try {
+            await _notificationService.schedulePrayer(
+              prayer,
+              reminderMinutes,
+              reminderContent.title,
+              reminderContent.body,
+              location.timezoneIdentifier,
+            );
+          } catch (error, stackTrace) {
+            developer.log(
+              'Failed to schedule the ${prayer.name.name} reminder '
+              'on $targetDate.',
+              name: 'PrayerNotificationScheduler',
+              error: error,
+              stackTrace: stackTrace,
+            );
+          }
         }
 
         // A failure in the reminder must not prevent the exact-time

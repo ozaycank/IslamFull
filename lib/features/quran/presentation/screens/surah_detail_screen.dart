@@ -50,6 +50,33 @@ class _SurahDetailScreenState extends ConsumerState<SurahDetailScreen> {
     _loadSurahDetail();
   }
 
+  @override
+  void didUpdateWidget(covariant SurahDetailScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+
+    if (oldWidget.surahNumber != widget.surahNumber) {
+      setState(() {
+        _surah = null;
+        _hasError = false;
+        _isLoading = true;
+        _initialScrollIndex = 0;
+        _highestVisibleAyah = 1;
+      });
+      _loadSurahDetail();
+      return;
+    }
+
+    if (oldWidget.jumpToAyah != widget.jumpToAyah &&
+        widget.jumpToAyah != null &&
+        _surah != null) {
+      final targetIndex = _resolveInitialScrollIndex(_surah!);
+      _initialScrollIndex = targetIndex;
+      if (_itemScrollController.isAttached) {
+        _itemScrollController.jumpTo(index: targetIndex);
+      }
+    }
+  }
+
   Future<void> _loadSurahDetail() async {
     try {
       final repository = getIt<QuranRepository>();

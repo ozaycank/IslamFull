@@ -119,6 +119,59 @@ void main() {
       isTrue,
     );
   });
+
+  test('limits iOS prayer window to 5 days to stay within 64-notification cap',
+      () async {
+    final repository = _FakePrayerTimesRepository();
+    final notifications = _FakeLocalNotificationService();
+    final scheduler = PrayerNotificationScheduler(
+      repository: repository,
+      notificationService: notifications,
+    );
+    final localizations = await AppLocalizations.delegate.load(
+      const Locale('en'),
+    );
+
+    await scheduler.reschedule(
+      location: location,
+      reminderMinutes: 30,
+      localizations: localizations,
+      referenceNow: DateTime.utc(2026, 9, 18, 10),
+      rollingWindowDays: 5,
+    );
+
+    expect(repository.requestedDates, hasLength(5));
+    expect(notifications.scheduledPrayers, hasLength(25));
+    expect(notifications.scheduledAtPrayerTimes, hasLength(25));
+    expect(
+      notifications.scheduledPrayers.length +
+          notifications.scheduledAtPrayerTimes.length +
+          7,
+      lessThanOrEqualTo(64),
+    );
+  });
+
+  test('skips before-prayer reminders when reminderMinutes is zero', () async {
+    final repository = _FakePrayerTimesRepository();
+    final notifications = _FakeLocalNotificationService();
+    final scheduler = PrayerNotificationScheduler(
+      repository: repository,
+      notificationService: notifications,
+    );
+    final localizations = await AppLocalizations.delegate.load(
+      const Locale('en'),
+    );
+
+    await scheduler.reschedule(
+      location: location,
+      reminderMinutes: 0,
+      localizations: localizations,
+      referenceNow: DateTime.utc(2026, 9, 18, 10),
+    );
+
+    expect(notifications.scheduledPrayers, isEmpty);
+    expect(notifications.scheduledAtPrayerTimes, hasLength(35));
+  });
 }
 
 class _FakePrayerTimesRepository implements PrayerTimesRepository {
