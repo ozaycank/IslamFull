@@ -33,4 +33,7 @@ class AppAssets {
 
 // Empty States
   static const String emptyBookmark = '$_illustrationPath/empty_bookmark.png';
+
+// ElifBa
+  static const String elifbaHero = '$_illustrationPath/elifba_hero.png';
 }

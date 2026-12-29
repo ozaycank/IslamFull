@@ -2684,4 +2684,861 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get activityErrorHistoryFailed =>
       'تعذّر تحميل بعض السجلات السابقة حاليًا.';
+
+  @override
+  String get elifbaTitle => 'ألف باء';
+
+  @override
+  String get elifbaMenuDesc =>
+      'تعلّم الحروف العربية والحركات وأساسيات قراءة القرآن خطوة بخطوة.';
+
+  @override
+  String get elifbaQuranEntryTitle =>
+      'هل تبدأ بتعلّم الحروف؟ ابدأ بدروس ألف باء';
+
+  @override
+  String get elifbaQuranEntrySubtitle =>
+      'دليل مبسّط للمبتدئين من التعرّف على الحروف إلى قراءة الكلمات القصيرة.';
+
+  @override
+  String get elifbaScopeBadge => 'للمبتدئين · التمهيد لقراءة القرآن';
+
+  @override
+  String get elifbaHubHeadline => 'تعلّم قراءة القرآن خطوة بخطوة';
+
+  @override
+  String get elifbaHubSubtitle =>
+      'ابدأ بالحروف العربية الثمانية والعشرين، ثم انتقل بهدوء إلى أشكالها والحركات والسكون والشدّة والمدّ وتدريبات القراءة القصيرة.';
+
+  @override
+  String get elifbaOverallProgressTitle => 'تقدّمك في التعلّم';
+
+  @override
+  String elifbaLessonsProgressCount(int completed, int total) {
+    return '$completed / $total درس';
+  }
+
+  @override
+  String elifbaContinueFrom(String module, String lesson) {
+    return 'واصل من: $module · $lesson';
+  }
+
+  @override
+  String get elifbaStartFirstLessonHint =>
+      'ابدأ بالدرس الأول للتعرّف على الحروف العربية بالوتيرة التي تناسبك.';
+
+  @override
+  String get elifbaStartButton => 'ابدأ التعلّم';
+
+  @override
+  String get elifbaContinueButton => 'متابعة التعلّم';
+
+  @override
+  String get elifbaModulesHeader => 'وحدات التعلّم';
+
+  @override
+  String elifbaModuleNumberedTitle(int number, String title) {
+    return 'الوحدة $number: $title';
+  }
+
+  @override
+  String get elifbaOpenLessonButton => 'الدروس';
+
+  @override
+  String get elifbaPracticeButton => 'تدريب';
+
+  @override
+  String get elifbaScopeNoteTitle => 'نطاق هذا القسم';
+
+  @override
+  String get elifbaScopeNoteBody =>
+      'يركّز هذا القسم على أساسيات ألف باء والتمهيد لقراءة القرآن الكريم، ولا يغني عن دراسة أحكام التجويد المتقدمة أو التلقّي المباشر على يد معلّم متقن.';
+
+  @override
+  String get elifbaViewSourcesButton => 'المصادر والمنهج التعليمي';
+
+  @override
+  String get elifbaResetAction => 'إعادة ضبط التقدّم';
+
+  @override
+  String get elifbaResetConfirmTitle => 'إعادة ضبط تقدّم ألف باء؟';
+
+  @override
+  String get elifbaResetConfirmDesc =>
+      'سيؤدي هذا إلى مسح الدروس والتدريبات المكتملة في قسم ألف باء على هذا الجهاز لتبدأ من جديد.';
+
+  @override
+  String get elifbaModuleLettersTitle => 'التعرّف على الحروف العربية';
+
+  @override
+  String get elifbaModuleLettersDesc =>
+      'تعرّف على الحروف الثمانية والعشرين وأسمائها وفروق النقاط ومجموعات النطق الأساسية.';
+
+  @override
+  String get elifbaModuleFormsTitle => 'أشكال الحروف ومواضعها';
+
+  @override
+  String get elifbaModuleFormsDesc =>
+      'تعرّف على شكل الحرف منفردًا وفي أول الكلمة ووسطها وآخرها، والحروف التي لا تتصل بما بعدها.';
+
+  @override
+  String get elifbaModuleHarakatTitle => 'الحركات القصيرة';
+
+  @override
+  String get elifbaModuleHarakatDesc =>
+      'اقرأ الحروف مع الفتحة والكسرة والضمة ودرّب نفسك على المقاطع والكلمات القصيرة.';
+
+  @override
+  String get elifbaModuleTanwinTitle => 'التنوين';
+
+  @override
+  String get elifbaModuleTanwinDesc =>
+      'تعرّف على تنوين الفتح وتنوين الكسر وتنوين الضم وقراءتها في أواخر الكلمات.';
+
+  @override
+  String get elifbaModuleSukunShaddahTitle => 'السكون والشدّة';
+
+  @override
+  String get elifbaModuleSukunShaddahDesc =>
+      'اربط الحرف الساكن بما قبله بالسكون، واقرأ الحرف المشدّد بنطقه المزدوج بوضوح.';
+
+  @override
+  String get elifbaModuleMaddTitle => 'حروف المدّ';
+
+  @override
+  String get elifbaModuleMaddDesc =>
+      'تعلّم المدّ الطبيعي بالألف والواو والياء وميّز بين الصوت القصير والصوت الممدود.';
+
+  @override
+  String get elifbaModuleReadingTitle => 'تدريبات الكلمات والقراءة القصيرة';
+
+  @override
+  String get elifbaModuleReadingDesc =>
+      'اجمع الحروف والمقاطع لقراءة كلمات كاملة وعبارات قرآنية قصيرة تمهيدًا للتلاوة.';
+
+  @override
+  String elifbaLessonChipLabel(int number) {
+    return 'الدرس $number';
+  }
+
+  @override
+  String get elifbaTapLetterHint =>
+      'اضغط على أي حرف لعرض إشارة نطقه وأشكاله الأربعة وقراءته بالحركات.';
+
+  @override
+  String get elifbaLamelifNoteTitle => 'ملاحظة حول لا';
+
+  @override
+  String get elifbaLamelifNoteBody =>
+      'قد تظهر (لا) في بعض الجداول التعليمية، لكنها ليست حرفًا مستقلًا بل هي اجتماع حرف اللام (ل) مع الألف (ا).';
+
+  @override
+  String get elifbaLetterFormsHeader => 'أشكال الحرف حسب موضعه';
+
+  @override
+  String get elifbaLetterHarakatHeader => 'مع الحركات القصيرة';
+
+  @override
+  String get elifbaFormIsolated => 'منفرد';
+
+  @override
+  String get elifbaFormInitial => 'في الأول';
+
+  @override
+  String get elifbaFormMedial => 'في الوسط';
+
+  @override
+  String get elifbaFormFinal => 'في الآخر';
+
+  @override
+  String get elifbaTraitHeavy => 'مفخّم';
+
+  @override
+  String get elifbaTraitInterdental => 'لثوي';
+
+  @override
+  String get elifbaTraitThroat => 'حلقي';
+
+  @override
+  String get elifbaTraitNonConnector => 'لا يتصل بما بعده';
+
+  @override
+  String get elifbaAudioPlay => 'استمع';
+
+  @override
+  String get elifbaAudioUpcomingNote =>
+      'لا يتضمن هذا الإصدار الأول تسجيلات صوتية؛ ويُستحسن التدرّب على النطق الصحيح بالاستماع لتلاوة موثوقة أو على يد معلّم متقن.';
+
+  @override
+  String get elifbaExamplesHeader => 'أمثلة للقراءة';
+
+  @override
+  String get elifbaShortSoundLabel => 'حركة قصيرة';
+
+  @override
+  String get elifbaLongSoundLabel => 'صوت ممدود';
+
+  @override
+  String get elifbaMarkLessonCompleted => 'تحديد الدرس كمكتمل';
+
+  @override
+  String get elifbaLessonCompletedBadge => 'تم إكمال الدرس';
+
+  @override
+  String get elifbaPreviousLesson => 'الدرس السابق';
+
+  @override
+  String get elifbaNextLesson => 'الدرس التالي';
+
+  @override
+  String get elifbaGoToPractice => 'انتقل إلى التدريب';
+
+  @override
+  String get elifbaReadyForQuranDesc =>
+      'لقد تعرّفت على أساسيات ألف باء. يمكنك فتح سورة الفاتحة متى شعرت بالاستعداد للبدء بتلاوة هادئة ومتأنّية.';
+
+  @override
+  String get elifbaOpenQuranButton => 'افتح القرآن الكريم';
+
+  @override
+  String get elifbaMarkFatha => 'فتحة';
+
+  @override
+  String get elifbaMarkKasra => 'كسرة';
+
+  @override
+  String get elifbaMarkDamma => 'ضمة';
+
+  @override
+  String get elifbaMarkFathatan => 'تنوين فتح';
+
+  @override
+  String get elifbaMarkKasratan => 'تنوين كسر';
+
+  @override
+  String get elifbaMarkDammatan => 'تنوين ضم';
+
+  @override
+  String get elifbaMarkSukun => 'سكون';
+
+  @override
+  String get elifbaMarkShaddah => 'شدّة';
+
+  @override
+  String get elifbaMarkMaddAlif => 'ألف المدّ (ا)';
+
+  @override
+  String get elifbaMarkMaddWaw => 'واو المدّ (و)';
+
+  @override
+  String get elifbaMarkMaddYa => 'ياء المدّ (ي)';
+
+  @override
+  String get elifbaLessonAlphabetTitle => 'الحروف العربية الثمانية والعشرون';
+
+  @override
+  String get elifbaLessonAlphabetBody =>
+      'تُقرأ العربية وتُكتب من اليمين إلى اليسار، وتتألف الأبجدية من ثمانية وعشرين حرفًا. التعرّف الهادئ على شكل كل حرف واسمه هو الأساس لكل ما يلي.';
+
+  @override
+  String get elifbaLessonAlphabetTip =>
+      'ركّز على أربعة أو خمسة حروف في كل جلسة بدل الاستعجال. اضغط على أي حرف لمعاينة أشكاله وحركاته.';
+
+  @override
+  String get elifbaLessonSimilarTitle => 'التمييز بين الحروف المتشابهة';
+
+  @override
+  String get elifbaLessonSimilarBody =>
+      'تشترك كثير من الحروف العربية في الرسم الأساسي، ويُميَّز بينها بعدد النقاط وموضعها فوق الحرف أو تحته أو داخله.';
+
+  @override
+  String get elifbaLessonSimilarTip =>
+      'انظر أولًا إلى موضع النقطة: هل هي تحت الحرف أم داخله أم فوقه؟ مقارنة الحروف المتقاربة معًا تمنع الالتباس.';
+
+  @override
+  String get elifbaLessonArticulationTitle => 'مجموعات النطق الأساسية';
+
+  @override
+  String get elifbaLessonArticulationBody =>
+      'معرفة ثلاث مجموعات أساسية منذ البداية — حروف التفخيم والحروف اللثوية وحروف الحلق — تساعدك على التمييز الصوتي الصحيح.';
+
+  @override
+  String get elifbaLessonArticulationTip =>
+      'لا تُرهق نفسك بتفاصيل التجويد المتقدمة الآن؛ تعرّف أولًا على حروف كل مجموعة، ثم حسّن المخارج بالاستماع والمشافهة.';
+
+  @override
+  String get elifbaLessonPositionsTitle =>
+      'أشكال الحروف في أول الكلمة ووسطها وآخرها';
+
+  @override
+  String get elifbaLessonPositionsBody =>
+      'الكتابة العربية متصلة؛ فيتغيّر شكل الحرف قليلًا بحسب موقعه في أول الكلمة أو وسطها أو آخرها، لكن نقاطه المميِّزة تبقى كما هي.';
+
+  @override
+  String get elifbaLessonPositionsTip =>
+      'اقرأ كل صف من اليمين إلى اليسار: منفرد، ثم في الأول، ثم في الوسط، ثم في الآخر، ولاحظ بقاء رأس الحرف ونقاطه.';
+
+  @override
+  String get elifbaLessonNonConnectorsTitle =>
+      'الحروف الستة التي لا تتصل بما بعدها';
+
+  @override
+  String get elifbaLessonNonConnectorsBody =>
+      'ستة حروف فقط — ا، د، ذ، ر، ز، و — تتصل بما قبلها من جهة اليمين، لكنها لا تتصل أبدًا بالحرف الذي يليها من جهة اليسار.';
+
+  @override
+  String get elifbaLessonNonConnectorsTip =>
+      'وجود فراغ صغير داخل الكلمة لا يعني دائمًا بداية كلمة جديدة؛ تحقّق إن كان الحرف الذي قبله أحد هذه الحروف الستة.';
+
+  @override
+  String get elifbaLessonTrickyShapesTitle => 'حروف يتغيّر شكلها بوضوح';
+
+  @override
+  String get elifbaLessonTrickyShapesBody =>
+      'تختلف أشكال بعض الحروف بوضوح داخل الكلمة مقارنة بشكلها المنفرد، خصوصًا (ه، ع، غ، ك، م، ي)، وكذلك التاء المربوطة (ة / ـة) في آخر الكلمة.';
+
+  @override
+  String get elifbaLessonTrickyShapesTip =>
+      'انتبه بشكل خاص لشكل الهاء الوسطية (ـهـ) والعين الوسطية (ـعـ) لأنهما الأكثر التباسًا عند المبتدئين.';
+
+  @override
+  String get elifbaLessonFathaTitle => 'الفتحة (◌َ)';
+
+  @override
+  String get elifbaLessonFathaBody =>
+      'الفتحة شرطة مائلة صغيرة تُكتب فوق الحرف، وتمنحه صوتًا مفتوحًا قصيرًا واضحًا دون إطالة، مع تفخيم الصوت في حروف التفخيم.';
+
+  @override
+  String get elifbaLessonFathaTip =>
+      'احرص على قصر صوت الفتحة وعدم مدّها حتى لا تختلط بألف المدّ.';
+
+  @override
+  String get elifbaLessonKasraTitle => 'الكسرة (◌ِ)';
+
+  @override
+  String get elifbaLessonKasraBody =>
+      'الكسرة شرطة مائلة صغيرة تُكتب تحت الحرف، وتمنحه صوتًا مكسورًا قصيرًا واضحًا دون إمالة أو مدّ.';
+
+  @override
+  String get elifbaLessonKasraTip =>
+      'تُميَّز الكسرة بسهولة لأنها الحركة الوحيدة التي تُكتب تحت الحرف.';
+
+  @override
+  String get elifbaLessonDammaTitle => 'الضمة (◌ُ)';
+
+  @override
+  String get elifbaLessonDammaBody =>
+      'الضمة علامة صغيرة تشبه الواو تُكتب فوق الحرف، وتُقرأ بضمّ الشفتين قليلًا لإخراج صوت مضموم قصير.';
+
+  @override
+  String get elifbaLessonDammaTip =>
+      'ضمّ الشفتين بوضوح عند الضمة ثم انتقل مباشرة إلى الحرف التالي دون مدّ.';
+
+  @override
+  String get elifbaLessonHarakatSyllablesTitle =>
+      'قراءة كلمات تجمع الحركات الثلاث';
+
+  @override
+  String get elifbaLessonHarakatSyllablesBody =>
+      'الآن نجمع الفتحة والكسرة والضمة في كلمات ثلاثية. اقرأ كل حرف بحركته من اليمين إلى اليسار ثم صلها بسلاسة.';
+
+  @override
+  String get elifbaLessonHarakatSyllablesTip =>
+      'أعطِ كل حركة قصيرة زمنًا متساويًا دون إطالة أي مقطع.';
+
+  @override
+  String get elifbaLessonFathatanTitle => 'تنوين الفتح (◌ً)';
+
+  @override
+  String get elifbaLessonFathatanBody =>
+      'التنوين نون ساكنة تُلفظ في آخر الاسم ولا تُكتب، ويُرمز لها بتكرار الحركة. يُقرأ تنوين الفتح بفتحة تليها نون ساكنة، وغالبًا ما تُكتب بعده ألف مساعدة لا تُنطق.';
+
+  @override
+  String get elifbaLessonFathatanTip =>
+      'لا تنطق الألف المساعدة بعد تنوين الفتح كحرف مستقل عند الوصل، وركّز على صوت التنوين.';
+
+  @override
+  String get elifbaLessonKasratanTitle => 'تنوين الكسر (◌ٍ)';
+
+  @override
+  String get elifbaLessonKasratanBody =>
+      'تنوين الكسر شرطتان صغيرتان تحت الحرف الأخير من الكلمة، ويُقرأ بكسرة قصيرة تليها نون ساكنة.';
+
+  @override
+  String get elifbaLessonKasratanTip =>
+      'لاحظ الفرق الواضح بين الكسرة المفردة (بِ) وتنوين الكسر (بٍ).';
+
+  @override
+  String get elifbaLessonDammatanTitle => 'تنوين الضم (◌ٌ)';
+
+  @override
+  String get elifbaLessonDammatanBody =>
+      'تنوين الضم علامة فوق الحرف الأخير من الكلمة، ويُقرأ بضمة قصيرة تليها نون ساكنة.';
+
+  @override
+  String get elifbaLessonDammatanTip =>
+      'قد يختلف رسم تنوين الضم قليلًا بين المصاحف، لكنه يدلّ دائمًا على الصوت نفسه.';
+
+  @override
+  String get elifbaLessonSukunTitle => 'السكون (◌ْ)';
+
+  @override
+  String get elifbaLessonSukunBody =>
+      'السكون علامة صغيرة فوق الحرف تدلّ على خلوّه من الحركة؛ فلا يُنطق وحده بل يُربط مباشرة بالحرف المتحرك قبله في مقطع واحد.';
+
+  @override
+  String get elifbaLessonSukunTip =>
+      'توقّف بوضوح على الحرف الساكن دون إضافة حركة زائدة بعده.';
+
+  @override
+  String get elifbaLessonShaddahTitle => 'الشدّة (◌ّ)';
+
+  @override
+  String get elifbaLessonShaddahBody =>
+      'الشدّة علامة فوق الحرف تدلّ على أنه حرفان متماثلان أُدمجا معًا: يُنطق الأول ساكنًا متصلًا بما قبله، ثم يُنطق الثاني بحركته.';
+
+  @override
+  String get elifbaLessonShaddahTip =>
+      'تخيّل (رَبَّ) كأنها (رَبْ + بَ)، ولاحظ أن الكسرة قد تُكتب مباشرة تحت الشدّة أو تحت الحرف.';
+
+  @override
+  String get elifbaLessonSukunShaddahComboTitle => 'الجمع بين السكون والشدّة';
+
+  @override
+  String get elifbaLessonSukunShaddahComboBody =>
+      'تجمع كلمات قرآنية كثيرة بين السكون والشدّة معًا. قسّم الكلمة بهدوء إلى مقاطع ثم اقرأها متصلة.';
+
+  @override
+  String get elifbaLessonSukunShaddahComboTip =>
+      'لاحظ أن (الْـ) في بداية الكلمة تكوّن مقطعًا ساكنًا واضحًا كما في (الْحَقُّ).';
+
+  @override
+  String get elifbaLessonMaddAlifTitle => 'المدّ بالألف (ا)';
+
+  @override
+  String get elifbaLessonMaddAlifBody =>
+      'إذا جاءت الألف الساكنة بعد حرف مفتوح فإنها تمدّ صوت الفتحة مدًّا طبيعيًا بمقدار حركتين، وكذلك الألف الخنجرية الصغيرة (◌ٰ) كما في (رَحْمٰنِ).';
+
+  @override
+  String get elifbaLessonMaddAlifTip =>
+      'تذكّر دائمًا: ألف المدّ خالية من الحركة ويسبقها حرف مفتوح.';
+
+  @override
+  String get elifbaLessonMaddWawYaTitle => 'المدّ بالواو والياء';
+
+  @override
+  String get elifbaLessonMaddWawYaBody =>
+      'الواو الساكنة بعد ضمة تمدّ الصوت (نُورٌ)، والياء الساكنة بعد كسرة تمدّ الصوت (كَرِيمٌ) مدًّا طبيعيًا واضحًا.';
+
+  @override
+  String get elifbaLessonMaddWawYaTip =>
+      'اربط كل حركة بحرف مدّها: الفتحة مع الألف، والضمة مع الواو، والكسرة مع الياء.';
+
+  @override
+  String get elifbaLessonMaddContrastTitle => 'الفرق بين الصوت القصير والممدود';
+
+  @override
+  String get elifbaLessonMaddContrastBody =>
+      'في العربية قد يغيّر المدّ أو القصر معنى الكلمة. قارن بين الأزواج التالية لتعتاد التمييز الدقيق بين الحركة القصيرة والمدّ.';
+
+  @override
+  String get elifbaLessonMaddContrastTip =>
+      'يتناول هذا الدرس المدّ الطبيعي الأساسي فقط؛ أما أنواع المدود الفرعية فمكانها دروس التجويد بعد إتقان ألف باء.';
+
+  @override
+  String get elifbaLessonWordBuildingTitle => 'تركيب المقاطع وقراءة الكلمات';
+
+  @override
+  String get elifbaLessonWordBuildingBody =>
+      'أصبحت تعرف الآن جميع العلامات الأساسية لقراءة الكلمات العربية. اقرأ المقاطع المفكّكة أولًا ثم انطق الكلمة كاملة بوضوح.';
+
+  @override
+  String get elifbaLessonWordBuildingTip =>
+      'اقرأ ببطء وبصوت مسموع؛ فالإتقان يسبق السرعة دائمًا.';
+
+  @override
+  String get elifbaLessonShortPhrasesTitle =>
+      'عبارات قرآنية قصيرة والتمهيد للتلاوة';
+
+  @override
+  String get elifbaLessonShortPhrasesBody =>
+      'طبّق كل ما تعلّمته على عبارات وآيات قصيرة مألوفة، ولاحظ كيف تجتمع القواعد الأساسية بسلاسة في صفحة المصحف.';
+
+  @override
+  String get elifbaLessonShortPhrasesTip =>
+      'عند الانتقال إلى المصحف ابدأ بالسور القصيرة كالفاتحة والإخلاص، وواصل تحسين التلاوة مع معلّم متقن.';
+
+  @override
+  String get elifbaLetterAlif => 'أَلِف';
+
+  @override
+  String get elifbaLetterBa => 'بَاء';
+
+  @override
+  String get elifbaLetterTa => 'تَاء';
+
+  @override
+  String get elifbaLetterTha => 'ثَاء';
+
+  @override
+  String get elifbaLetterJim => 'جِيم';
+
+  @override
+  String get elifbaLetterHa => 'حَاء';
+
+  @override
+  String get elifbaLetterKha => 'خَاء';
+
+  @override
+  String get elifbaLetterDal => 'دَال';
+
+  @override
+  String get elifbaLetterDhal => 'ذَال';
+
+  @override
+  String get elifbaLetterRa => 'رَاء';
+
+  @override
+  String get elifbaLetterZay => 'زَاي';
+
+  @override
+  String get elifbaLetterSin => 'سِين';
+
+  @override
+  String get elifbaLetterShin => 'شِين';
+
+  @override
+  String get elifbaLetterSad => 'صَاد';
+
+  @override
+  String get elifbaLetterDad => 'ضَاد';
+
+  @override
+  String get elifbaLetterTta => 'طَاء';
+
+  @override
+  String get elifbaLetterZza => 'ظَاء';
+
+  @override
+  String get elifbaLetterAyn => 'عَيْن';
+
+  @override
+  String get elifbaLetterGhayn => 'غَيْن';
+
+  @override
+  String get elifbaLetterFa => 'فَاء';
+
+  @override
+  String get elifbaLetterQaf => 'قَاف';
+
+  @override
+  String get elifbaLetterKaf => 'كَاف';
+
+  @override
+  String get elifbaLetterLam => 'لَام';
+
+  @override
+  String get elifbaLetterMim => 'مِيم';
+
+  @override
+  String get elifbaLetterNun => 'نُون';
+
+  @override
+  String get elifbaLetterHah => 'هَاء';
+
+  @override
+  String get elifbaLetterWaw => 'وَاو';
+
+  @override
+  String get elifbaLetterYa => 'يَاء';
+
+  @override
+  String get elifbaSoundAlif =>
+      'حرف مدّ، ويحمل الهمزة والحركات في أول الكلمات.';
+
+  @override
+  String get elifbaSoundBa => 'صوت الباء الواضح من انطباق الشفتين.';
+
+  @override
+  String get elifbaSoundTa =>
+      'تاء مرقّقة واضحة من طرف اللسان وأصول الثنايا العليا.';
+
+  @override
+  String get elifbaSoundTha =>
+      'حرف لثوي رقيق يخرج من طرف اللسان مع أطراف الثنايا العليا.';
+
+  @override
+  String get elifbaSoundJim =>
+      'جيم واضحة تخرج من وسط اللسان مع ما يحاذيه من الحنك الأعلى.';
+
+  @override
+  String get elifbaSoundHa => 'حاء مَهموسة صافية تخرج من وسط الحلق دون خشونة.';
+
+  @override
+  String get elifbaSoundKha => 'خاء مفخّمة تخرج من أدنى الحلق.';
+
+  @override
+  String get elifbaSoundDal =>
+      'دال مرقّقة تخرج من طرف اللسان مع أصول الثنايا العليا.';
+
+  @override
+  String get elifbaSoundDhal =>
+      'ذال لثوية مرقّقة تخرج من طرف اللسان مع أطراف الثنايا العليا.';
+
+  @override
+  String get elifbaSoundRa =>
+      'راء واضحة من طرف اللسان؛ تُفخّم غالبًا مع الفتح والضمّ وتُرقّق مع الكسر.';
+
+  @override
+  String get elifbaSoundZay => 'زاي واضحة ذات صفير خفيف من طرف اللسان.';
+
+  @override
+  String get elifbaSoundSin => 'سين مرقّقة واضحة من طرف اللسان.';
+
+  @override
+  String get elifbaSoundShin => 'شين واضحة ذات تفشٍّ تخرج من وسط اللسان.';
+
+  @override
+  String get elifbaSoundSad => 'صاد مفخّمة تخرج مع ارتفاع أقصى اللسان.';
+
+  @override
+  String get elifbaSoundDad =>
+      'ضاد مفخّمة تخرج من حافة اللسان مع الأضراس العليا.';
+
+  @override
+  String get elifbaSoundTta =>
+      'طاء مفخّمة قوية من طرف اللسان مع أصول الثنايا العليا.';
+
+  @override
+  String get elifbaSoundZza =>
+      'ظاء لثوية مفخّمة تخرج من طرف اللسان مع أطراف الثنايا العليا.';
+
+  @override
+  String get elifbaSoundAyn => 'عين عميقة واضحة تخرج من وسط الحلق.';
+
+  @override
+  String get elifbaSoundGhayn => 'غين مفخّمة تخرج من أدنى الحلق.';
+
+  @override
+  String get elifbaSoundFa =>
+      'فاء واضحة من باطن الشفة السفلى مع أطراف الثنايا العليا.';
+
+  @override
+  String get elifbaSoundQaf =>
+      'قاف مفخّمة عميقة تخرج من أقصى اللسان مع الحنك اللحمي.';
+
+  @override
+  String get elifbaSoundKaf =>
+      'كاف مرقّقة تخرج من أقصى اللسان أسفل مخرج القاف قليلًا.';
+
+  @override
+  String get elifbaSoundLam =>
+      'لام واضحة تخرج من أدنى حافتي اللسان إلى منتهى طرفه.';
+
+  @override
+  String get elifbaSoundMim => 'ميم واضحة تخرج من انطباق الشفتين مع غنة خفيفة.';
+
+  @override
+  String get elifbaSoundNun =>
+      'نون واضحة تخرج من طرف اللسان مع ما يحاذيه من اللثة العليا.';
+
+  @override
+  String get elifbaSoundHah => 'هاء مرقّقة لطيفة تخرج من أقصى الحلق.';
+
+  @override
+  String get elifbaSoundWaw => 'واو تخرج بانضمام الشفتين إلى الأمام.';
+
+  @override
+  String get elifbaSoundYa => 'ياء واضحة تخرج من وسط اللسان.';
+
+  @override
+  String get elifbaGroupBaTaTha => 'الباء والتاء والثاء (ب ت ث)';
+
+  @override
+  String get elifbaGroupBaTaThaDesc =>
+      'رسم متشابه يفرّقه النقط: نقطة أسفل (ب)، نقطتان فوق (ت)، ثلاث نقاط فوق (ث).';
+
+  @override
+  String get elifbaGroupJimHaKha => 'الجيم والحاء والخاء (ج ح خ)';
+
+  @override
+  String get elifbaGroupJimHaKhaDesc =>
+      'شكل واحد تميّزه النقطة: نقطة بالداخل (ج)، بلا نقطة (ح)، نقطة فوق (خ).';
+
+  @override
+  String get elifbaGroupDalDhal => 'الدال والذال (د ذ)';
+
+  @override
+  String get elifbaGroupDalDhalDesc =>
+      'بلا نقطة دال (د)، وبنقطة فوقها ذال لثوية (ذ).';
+
+  @override
+  String get elifbaGroupRaZay => 'الراء والزاي (ر ز)';
+
+  @override
+  String get elifbaGroupRaZayDesc =>
+      'انحناء ممتد إلى الأسفل: بلا نقطة راء (ر)، وبنقطة فوقها زاي (ز).';
+
+  @override
+  String get elifbaGroupSinShin => 'السين والشين (س ش)';
+
+  @override
+  String get elifbaGroupSinShinDesc =>
+      'ثلاث أسنان متشابهة: بلا نقاط سين (س)، وبثلاث نقاط فوقها شين (ش).';
+
+  @override
+  String get elifbaGroupSadDad => 'الصاد والضاد (ص ض)';
+
+  @override
+  String get elifbaGroupSadDadDesc =>
+      'رأس بيضاوي متشابه: بلا نقطة صاد (ص)، وبنقطة فوقها ضاد (ض).';
+
+  @override
+  String get elifbaGroupTtaZza => 'الطاء والظاء (ط ظ)';
+
+  @override
+  String get elifbaGroupTtaZzaDesc =>
+      'شكل قائم متشابه: بلا نقطة طاء (ط)، وبنقطة واحدة ظاء (ظ).';
+
+  @override
+  String get elifbaGroupAynGhayn => 'العين والغين (ع غ)';
+
+  @override
+  String get elifbaGroupAynGhaynDesc =>
+      'قوس مفتوح متشابه: بلا نقطة عين (ع)، وبنقطة فوقها غين (غ).';
+
+  @override
+  String get elifbaGroupFaQaf => 'الفاء والقاف (ف ق)';
+
+  @override
+  String get elifbaGroupFaQafDesc =>
+      'نقطة واحدة فوق جسم مبسوط فاء (ف)، ونقطتان فوق قوس أعمق قاف (ق).';
+
+  @override
+  String get elifbaArticulationHeavyTitle => 'حروف التفخيم (الاستعلاء)';
+
+  @override
+  String get elifbaArticulationHeavyDesc =>
+      'هذه الحروف السبعة (خ ص ض غ ط ق ظ) تُفخّم دائمًا عند النطق بارتفاع أقصى اللسان.';
+
+  @override
+  String get elifbaArticulationInterdentalTitle => 'الحروف اللثوية';
+
+  @override
+  String get elifbaArticulationInterdentalDesc =>
+      'في حروف (ث، ذ، ظ) يلامس طرف اللسان أطراف الثنايا العليا برفق، تمييزًا لها عن (س، ز، ص).';
+
+  @override
+  String get elifbaArticulationThroatTitle => 'حروف الحلق';
+
+  @override
+  String get elifbaArticulationThroatDesc =>
+      'تخرج حروف (ح، ع، ه، خ، غ) من مواضع مختلفة في الحلق، ويساعد الاستماع الدقيق على التفريق بين الهاء والحاء والخاء.';
+
+  @override
+  String elifbaPracticeScreenTitle(String module) {
+    return '$module · تدريب';
+  }
+
+  @override
+  String elifbaPracticeStepCount(int current, int total) {
+    return 'السؤال $current من $total';
+  }
+
+  @override
+  String elifbaPracticePromptByName(String letter) {
+    return 'أيّ حرف من الحروف التالية هو حرف ($letter)؟';
+  }
+
+  @override
+  String elifbaPracticePromptBySound(String sound) {
+    return 'أيّ حرف يطابق وصف النطق التالي: $sound';
+  }
+
+  @override
+  String elifbaPracticePromptFromForm(String position) {
+    return 'لأيّ حرف يعود هذا الشكل المكتوب $position؟';
+  }
+
+  @override
+  String get elifbaPracticePromptNonConnector =>
+      'أيّ حرف من الحروف التالية لا يتصل بالحرف الذي بعده؟';
+
+  @override
+  String get elifbaPracticePromptReadArabic =>
+      'اختر القراءة أو التحليل الصحيح لهذا المقطع:';
+
+  @override
+  String get elifbaPracticePromptIdentifyMark =>
+      'ما العلامة أو حرف المدّ الظاهر في هذه الكلمة؟';
+
+  @override
+  String get elifbaPracticePromptBuildWord =>
+      'أيّ كلمة تتكوّن عند جمع هذه المقاطع؟';
+
+  @override
+  String get elifbaPracticeCorrectFeedback => 'أحسنت! إجابة صحيحة.';
+
+  @override
+  String get elifbaPracticeTryAgainFeedback =>
+      'ليس تمامًا بعد — تأمّل النقاط أو الحركات بهدوء وجرّب خيارًا آخر.';
+
+  @override
+  String get elifbaPracticeNextQuestion => 'التالي';
+
+  @override
+  String get elifbaPracticeFinishButton => 'إنهاء التدريب';
+
+  @override
+  String get elifbaPracticeCompleteTitle => 'اكتمل التدريب';
+
+  @override
+  String elifbaPracticeCompleteDesc(int correct, int total) {
+    return 'أجبت إجابة صحيحة من المحاولة الأولى على $correct من أصل $total. كل تكرار يزيدك إتقانًا، ويمكنك الإعادة في أي وقت.';
+  }
+
+  @override
+  String get elifbaPracticeRetryButton => 'أعِد التدريب';
+
+  @override
+  String get elifbaNextModuleButton => 'الوحدة التالية';
+
+  @override
+  String get elifbaSourcesTitle => 'مصادر ومنهج ألف باء';
+
+  @override
+  String get elifbaSourcesIntro =>
+      'صُمِّم قسم ألف باء في IslamFull ليكون دليلًا تمهيديًا هادئًا ومتدرّجًا من التعرّف على الحروف العربية إلى قراءة الكلمات القرآنية القصيرة.';
+
+  @override
+  String get elifbaSourcesOriginalTitle => 'المحتوى الأصلي والنطاق التعليمي';
+
+  @override
+  String get elifbaSourcesOriginalDesc =>
+      'جُمعت وشُرحت جميع الدروس والتدريبات والرسوم التوضيحية في هذا القسم بشكل أصلي لـ IslamFull دون نسخ من أي منشورات خارجية. ولا يشمل هذا القسم التمهيدي أحكام التجويد المتقدمة.';
+
+  @override
+  String get elifbaSourcesReferenceTitle => 'المراجع التعليمية المستأنس بها';
+
+  @override
+  String get elifbaSourcesReferenceDesc =>
+      'تم التحقق من التدرّج التعليمي (28 حرفًا، وملاحظة لا، وأشكال الحروف، والحركات، والتنوين، والسكون، والشدّة، والمدّ الطبيعي، وقراءة الكلمات) بالاستئناس بالمناهج التعليمية المفتوحة لرئاسة الشؤون الدينية التركية (ديانت).';
+
+  @override
+  String get elifbaSourcesDiyanetPortalLink => 'منصّة ديانت لتعليم ألف باء';
+
+  @override
+  String get elifbaSourcesDiyanetPdfLink =>
+      'ديانت — كتيّب ألف باء لتعلّم القرآن (PDF)';
+
+  @override
+  String get elifbaSourcesDiyanetDigitalLink =>
+      'ديانت الرقمية — ألف باء القرآن الكريم';
+
+  @override
+  String get elifbaSourcesAudioTitle => 'سياسة الصوت (بنية جاهزة للصوت)';
+
+  @override
+  String get elifbaSourcesAudioDesc =>
+      'حرصًا على دقة النطق واحترام حقوق النشر، لا يضم هذا الإصدار الأول أصواتًا آلية أو تسجيلات غير موثّقة. وقد صُمّم نموذج البيانات ليكون جاهزًا لإضافة تسجيلات صوتية موثّقة ومرخّصة في تحديث لاحق.';
 }

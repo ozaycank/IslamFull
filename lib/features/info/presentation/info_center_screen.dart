@@ -110,6 +110,26 @@ class InfoCenterScreen extends StatelessWidget {
                     AppRoutes.islamFoundations,
                   ),
                 ),
+                const Divider(height: 1),
+                ListTile(
+                  key: const ValueKey('infoCenterElifbaTile'),
+                  leading: Icon(
+                    Icons.school_outlined,
+                    color: colorScheme.primary,
+                  ),
+                  title: Text(
+                    l10n.elifbaTitle,
+                  ),
+                  subtitle: Text(
+                    l10n.elifbaMenuDesc,
+                  ),
+                  trailing: const Icon(
+                    Icons.chevron_right,
+                  ),
+                  onTap: () => context.push(
+                    AppRoutes.elifba,
+                  ),
+                ),
               ],
             ),
           ),

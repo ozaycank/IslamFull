@@ -2676,4 +2676,870 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get activityErrorHistoryFailed =>
       'Some past records could not be loaded right now.';
+
+  @override
+  String get elifbaTitle => 'ElifBa';
+
+  @override
+  String get elifbaMenuDesc =>
+      'Learn Arabic letters, vowels, and foundational Qur\'an reading step by step.';
+
+  @override
+  String get elifbaQuranEntryTitle => 'New to Arabic letters? Learn ElifBa';
+
+  @override
+  String get elifbaQuranEntrySubtitle =>
+      'Step-by-step beginner guide from letters to short Qur\'anic words.';
+
+  @override
+  String get elifbaScopeBadge => 'Beginner · Qur\'an Reading Readiness';
+
+  @override
+  String get elifbaHubHeadline => 'Learn to Read the Qur\'an Step by Step';
+
+  @override
+  String get elifbaHubSubtitle =>
+      'Start from the 28 Arabic letters and move calmly through shapes, vowels, sukun, shaddah, madd, and short reading practice.';
+
+  @override
+  String get elifbaOverallProgressTitle => 'Your Learning Progress';
+
+  @override
+  String elifbaLessonsProgressCount(int completed, int total) {
+    return '$completed / $total lessons';
+  }
+
+  @override
+  String elifbaContinueFrom(String module, String lesson) {
+    return 'Continue: $module · $lesson';
+  }
+
+  @override
+  String get elifbaStartFirstLessonHint =>
+      'Begin with Lesson 1 to meet the Arabic letters at your own pace.';
+
+  @override
+  String get elifbaStartButton => 'Start Learning';
+
+  @override
+  String get elifbaContinueButton => 'Continue';
+
+  @override
+  String get elifbaModulesHeader => 'Learning Modules';
+
+  @override
+  String elifbaModuleNumberedTitle(int number, String title) {
+    return '$number. $title';
+  }
+
+  @override
+  String get elifbaOpenLessonButton => 'Lessons';
+
+  @override
+  String get elifbaPracticeButton => 'Practice';
+
+  @override
+  String get elifbaScopeNoteTitle => 'Foundational Scope';
+
+  @override
+  String get elifbaScopeNoteBody =>
+      'This module focuses on foundational ElifBa and readiness for reading the Qur\'an. It does not replace full tajwid study or reading directly with a qualified teacher.';
+
+  @override
+  String get elifbaViewSourcesButton => 'Pedagogical sources & scope';
+
+  @override
+  String get elifbaResetAction => 'Reset progress';
+
+  @override
+  String get elifbaResetConfirmTitle => 'Reset ElifBa progress?';
+
+  @override
+  String get elifbaResetConfirmDesc =>
+      'This clears your completed ElifBa lessons and practice records on this device so you can start fresh.';
+
+  @override
+  String get elifbaModuleLettersTitle => 'Arabic Letters';
+
+  @override
+  String get elifbaModuleLettersDesc =>
+      'Meet all 28 letters, their names, dot patterns, and core sound groups.';
+
+  @override
+  String get elifbaModuleFormsTitle => 'Letter Shapes & Connections';
+
+  @override
+  String get elifbaModuleFormsDesc =>
+      'See how letters look alone and at the start, middle, and end of words.';
+
+  @override
+  String get elifbaModuleHarakatTitle => 'Short Vowels (Harakat)';
+
+  @override
+  String get elifbaModuleHarakatDesc =>
+      'Read consonants smoothly with Fatha, Kasra, and Damma in simple words.';
+
+  @override
+  String get elifbaModuleTanwinTitle => 'Tanwin (Double Vowels)';
+
+  @override
+  String get elifbaModuleTanwinDesc =>
+      'Recognize double Fatha, double Kasra, and double Damma endings.';
+
+  @override
+  String get elifbaModuleSukunShaddahTitle => 'Sukun (Cezm) & Shaddah';
+
+  @override
+  String get elifbaModuleSukunShaddahDesc =>
+      'Join silent letters cleanly with Sukun and read doubled letters with Shaddah.';
+
+  @override
+  String get elifbaModuleMaddTitle => 'Madd (Lengthening) Letters';
+
+  @override
+  String get elifbaModuleMaddDesc =>
+      'Distinguish short vowels from natural lengthening with Alif, Waw, and Ya.';
+
+  @override
+  String get elifbaModuleReadingTitle => 'Word & Short Reading Practice';
+
+  @override
+  String get elifbaModuleReadingDesc =>
+      'Combine letters and syllables into whole words and short Qur\'anic expressions.';
+
+  @override
+  String elifbaLessonChipLabel(int number) {
+    return 'Lesson $number';
+  }
+
+  @override
+  String get elifbaTapLetterHint =>
+      'Tap any letter to inspect its sound clue, four written shapes, and vowels.';
+
+  @override
+  String get elifbaLamelifNoteTitle => 'About Lamelif (لا)';
+
+  @override
+  String get elifbaLamelifNoteBody =>
+      'Although shown in some traditional charts, لا is not an independent 29th letter; it is the standard written combination of Lam (ل) followed by Alif (ا).';
+
+  @override
+  String get elifbaLetterFormsHeader => 'Written Shapes by Position';
+
+  @override
+  String get elifbaLetterHarakatHeader => 'With Short Vowels';
+
+  @override
+  String get elifbaFormIsolated => 'Isolated';
+
+  @override
+  String get elifbaFormInitial => 'Initial';
+
+  @override
+  String get elifbaFormMedial => 'Medial';
+
+  @override
+  String get elifbaFormFinal => 'Final';
+
+  @override
+  String get elifbaTraitHeavy => 'Heavy';
+
+  @override
+  String get elifbaTraitInterdental => 'Interdental';
+
+  @override
+  String get elifbaTraitThroat => 'Throat';
+
+  @override
+  String get elifbaTraitNonConnector => 'No left join';
+
+  @override
+  String get elifbaAudioPlay => 'Listen';
+
+  @override
+  String get elifbaAudioUpcomingNote =>
+      'Verified studio audio recitations are not bundled in this initial version. Practice accurate pronunciation alongside a qualified teacher or trusted recitation.';
+
+  @override
+  String get elifbaExamplesHeader => 'Reading Examples';
+
+  @override
+  String get elifbaShortSoundLabel => 'Short vowel';
+
+  @override
+  String get elifbaLongSoundLabel => 'Lengthened (Madd)';
+
+  @override
+  String get elifbaMarkLessonCompleted => 'Mark lesson as completed';
+
+  @override
+  String get elifbaLessonCompletedBadge => 'Lesson completed';
+
+  @override
+  String get elifbaPreviousLesson => 'Previous';
+
+  @override
+  String get elifbaNextLesson => 'Next Lesson';
+
+  @override
+  String get elifbaGoToPractice => 'Module Practice';
+
+  @override
+  String get elifbaReadyForQuranDesc =>
+      'You have reviewed the core ElifBa building blocks. Open Surah Al-Fatihah whenever you feel ready to practice slow, attentive reading.';
+
+  @override
+  String get elifbaOpenQuranButton => 'Open Qur\'an';
+
+  @override
+  String get elifbaMarkFatha => 'Fatha';
+
+  @override
+  String get elifbaMarkKasra => 'Kasra';
+
+  @override
+  String get elifbaMarkDamma => 'Damma';
+
+  @override
+  String get elifbaMarkFathatan => 'Fathatan (Double Fatha)';
+
+  @override
+  String get elifbaMarkKasratan => 'Kasratan (Double Kasra)';
+
+  @override
+  String get elifbaMarkDammatan => 'Dammatan (Double Damma)';
+
+  @override
+  String get elifbaMarkSukun => 'Sukun (Cezm)';
+
+  @override
+  String get elifbaMarkShaddah => 'Shaddah';
+
+  @override
+  String get elifbaMarkMaddAlif => 'Madd Alif (ا)';
+
+  @override
+  String get elifbaMarkMaddWaw => 'Madd Waw (و)';
+
+  @override
+  String get elifbaMarkMaddYa => 'Madd Ya (ي)';
+
+  @override
+  String get elifbaLessonAlphabetTitle => 'The 28 Arabic Letters';
+
+  @override
+  String get elifbaLessonAlphabetBody =>
+      'Arabic is written and read from right to left. The Qur\'anic alphabet consists of 28 consonant letters. Learning each letter\'s shape and name calmly is the foundation for every next step.';
+
+  @override
+  String get elifbaLessonAlphabetTip =>
+      'Focus on 4 to 5 letters at a time rather than rushing all 28 in one sitting. Tap any tile to see its shapes and vowel syllables.';
+
+  @override
+  String get elifbaLessonSimilarTitle => 'Distinguishing Similar Letters';
+
+  @override
+  String get elifbaLessonSimilarBody =>
+      'Many Arabic letters share an identical base outline and are distinguished only by the number and placement of their dots (above, below, or inside).';
+
+  @override
+  String get elifbaLessonSimilarTip =>
+      'Check the dot position first: below, inside, or above. Comparing sibling letters side by side prevents common reading mix-ups.';
+
+  @override
+  String get elifbaLessonArticulationTitle => 'Core Pronunciation Groups';
+
+  @override
+  String get elifbaLessonArticulationBody =>
+      'Recognizing three broad families early—heavy letters, gentle interdental letters, and throat letters—helps you notice sound differences that do not exist in every language.';
+
+  @override
+  String get elifbaLessonArticulationTip =>
+      'Do not stress over advanced tajwid yet. First learn which letters belong to each group, then refine exact articulation by listening to a teacher.';
+
+  @override
+  String get elifbaLessonPositionsTitle => 'Shapes in Start, Middle & End';
+
+  @override
+  String get elifbaLessonPositionsBody =>
+      'Arabic is a connected script: letters adapt slightly depending on whether they appear alone, at the beginning, in the middle, or at the end of a word. Their defining dots never disappear.';
+
+  @override
+  String get elifbaLessonPositionsTip =>
+      'Read every row from right to left: Isolated -> Initial -> Medial -> Final. Notice how the main head and dots of each letter stay recognizable.';
+
+  @override
+  String get elifbaLessonNonConnectorsTitle =>
+      'Letters That Do Not Connect Forward';
+
+  @override
+  String get elifbaLessonNonConnectorsBody =>
+      'Six letters — ا، د، ذ، ر، ز، و — connect to the letter before them on the right, but always leave a small break before the next letter on the left.';
+
+  @override
+  String get elifbaLessonNonConnectorsTip =>
+      'A visual gap inside an Arabic word does not always mean a new word started; check whether the letter before the gap is one of these six.';
+
+  @override
+  String get elifbaLessonTrickyShapesTitle => 'Shapes That Change Most';
+
+  @override
+  String get elifbaLessonTrickyShapesBody =>
+      'A few letters — especially ه، ع، غ، ك، م، ي — look noticeably different inside a word compared to their isolated form. Also watch for Tâ Marbûtah (ة / ـة) at the end of words.';
+
+  @override
+  String get elifbaLessonTrickyShapesTip =>
+      'Pay special attention to medial ه (ـهـ) and medial ع (ـعـ), as beginners most frequently pause on these two shapes.';
+
+  @override
+  String get elifbaLessonFathaTitle => 'Fatha (Üstün · ◌َ)';
+
+  @override
+  String get elifbaLessonFathaBody =>
+      'Fatha is a small slanted stroke written above a letter. It gives a crisp, short open vowel: light letters sound like a clear \'e/a\', while heavy letters (خ ص ض غ ط ق ظ) take a fuller \'a\' sound.';
+
+  @override
+  String get elifbaLessonFathaTip =>
+      'Keep every Fatha short and crisp — avoid stretching it into a long vowel.';
+
+  @override
+  String get elifbaLessonKasraTitle => 'Kasra (Esre · ◌ِ)';
+
+  @override
+  String get elifbaLessonKasraBody =>
+      'Kasra is a small slanted stroke placed beneath a letter. It produces a clean, short \'i\' sound (with a slightly deeper resonance on heavy letters).';
+
+  @override
+  String get elifbaLessonKasraTip =>
+      'Notice that Kasra is the only primary vowel written below the letter, making it quick to spot.';
+
+  @override
+  String get elifbaLessonDammaTitle => 'Damma (Ötre · ◌ُ)';
+
+  @override
+  String get elifbaLessonDammaBody =>
+      'Damma looks like a tiny Waw placed above a letter. It rounds the lips briefly to give a short \'u\' sound.';
+
+  @override
+  String get elifbaLessonDammaTip =>
+      'Round your lips briefly for Damma, then release cleanly before moving to the next letter.';
+
+  @override
+  String get elifbaLessonHarakatSyllablesTitle => 'Mixing All Three Harakat';
+
+  @override
+  String get elifbaLessonHarakatSyllablesBody =>
+      'Now combine Fatha, Kasra, and Damma inside real three-letter words. Read one letter and its vowel at a time from right to left, then join them smoothly.';
+
+  @override
+  String get elifbaLessonHarakatSyllablesTip =>
+      'Give each of the three short vowels equal, unhurried rhythm: none of them should be stretched.';
+
+  @override
+  String get elifbaLessonFathatanTitle => 'Double Fatha (İki Üstün · ◌ً)';
+
+  @override
+  String get elifbaLessonFathatanBody =>
+      'Tanwin means doubling a short vowel at the end of a noun to add a light \'-n\' sound. Double Fatha adds \'-an / -en\' and is usually accompanied by a silent supporting Alif (ا) or Alif Maqsurah (ى).';
+
+  @override
+  String get elifbaLessonFathatanTip =>
+      'Do not read the trailing supporting Alif as a separate letter; focus on the \'-an / -en\' ending on the letter carrying the two strokes.';
+
+  @override
+  String get elifbaLessonKasratanTitle => 'Double Kasra (İki Esre · ◌ٍ)';
+
+  @override
+  String get elifbaLessonKasratanBody =>
+      'Double Kasra consists of two small strokes beneath the final letter of a word, adding a clear \'-in\' ending sound.';
+
+  @override
+  String get elifbaLessonKasratanTip =>
+      'Hear the clear difference between single Kasra (بِ = bi) and double Kasra (بٍ = bin).';
+
+  @override
+  String get elifbaLessonDammatanTitle => 'Double Damma (İki Ötre · ◌ٌ)';
+
+  @override
+  String get elifbaLessonDammatanBody =>
+      'Double Damma appears above the final letter of a word and adds a clean \'-un / -ün\' ending sound.';
+
+  @override
+  String get elifbaLessonDammatanTip =>
+      'In different Qur\'an print styles, double Damma can look like two tiny Waws or one Waw with a curved tail — both represent the exact same sound.';
+
+  @override
+  String get elifbaLessonSukunTitle => 'Sukun / Cezm (◌ْ)';
+
+  @override
+  String get elifbaLessonSukunBody =>
+      'Sukun (cezm) is a small circle or open semicircle above a letter showing it has no vowel of its own. You join it directly to the preceding voweled letter to form one closed syllable.';
+
+  @override
+  String get elifbaLessonSukunTip =>
+      'Stop cleanly on the sakin letter without adding an accidental \'e\' or \'ı\' vowel after it (for example: \'min\', not \'mine\').';
+
+  @override
+  String get elifbaLessonShaddahTitle => 'Shaddah (Şedde · ◌ّ)';
+
+  @override
+  String get elifbaLessonShaddahBody =>
+      'Shaddah looks like a small \'w\' above a letter and means the letter is read twice in a row: first silently joined to the previous vowel, then immediately released with its own vowel.';
+
+  @override
+  String get elifbaLessonShaddahTip =>
+      'Think of رَبَّ as رَبْ + بَ (rab-be). Watch whether the vowel sits above the Shaddah (Fatha/Damma) or below the Shaddah/letter (Kasra).';
+
+  @override
+  String get elifbaLessonSukunShaddahComboTitle => 'Combining Cezm & Shaddah';
+
+  @override
+  String get elifbaLessonSukunShaddahComboBody =>
+      'Many frequent Qur\'anic words combine Sukun and Shaddah in the same word. Break each word calmly into closed syllables, then connect them smoothly.';
+
+  @override
+  String get elifbaLessonSukunShaddahComboTip =>
+      'Notice how the definite prefix الْـ (el-) forms a neat closed syllable right at the start of words like الْحَقُّ.';
+
+  @override
+  String get elifbaLessonMaddAlifTitle => 'Madd with Alif (ا)';
+
+  @override
+  String get elifbaLessonMaddAlifBody =>
+      'When an unvoweled Alif (ا) follows a letter with Fatha, it lengthens the Fatha sound smoothly by one natural count (two beats). A tiny vertical stroke (◌ٰ, dagger alif) works the same way in words like رَحْمٰنِ.';
+
+  @override
+  String get elifbaLessonMaddAlifTip =>
+      'Remember the rule: Madd Alif itself has no haraka and always follows Fatha.';
+
+  @override
+  String get elifbaLessonMaddWawYaTitle => 'Madd with Waw (و) & Ya (ي)';
+
+  @override
+  String get elifbaLessonMaddWawYaBody =>
+      'Unvoweled Waw (و) after Damma smoothly lengthens the \'u\' sound (as in نُورٌ). Unvoweled Ya (ي) after Kasra smoothly lengthens the \'i\' sound (as in كَرِيمٌ).';
+
+  @override
+  String get elifbaLessonMaddWawYaTip =>
+      'Match each vowel to its lengthening partner: Fatha -> ا, Damma -> و, Kasra -> ي.';
+
+  @override
+  String get elifbaLessonMaddContrastTitle => 'Short vs Lengthened Sounds';
+
+  @override
+  String get elifbaLessonMaddContrastBody =>
+      'In Arabic, stretching or shortening a vowel can change a word\'s meaning. Compare these word pairs side by side to train your eye and ear for natural Madd.';
+
+  @override
+  String get elifbaLessonMaddContrastTip =>
+      'This lesson teaches natural Madd (two counts). Longer tajwid madd rules (such as Muttasil or Lazim) belong to intermediate tajwid study after ElifBa.';
+
+  @override
+  String get elifbaLessonWordBuildingTitle => 'Building Complete Words';
+
+  @override
+  String get elifbaLessonWordBuildingBody =>
+      'You now know every core symbol needed to decode Arabic words: letters, shapes, harakat, tanwin, sukun, shaddah, and madd. Practice reading each syllable, then the whole word.';
+
+  @override
+  String get elifbaLessonWordBuildingTip =>
+      'Read slowly and aloud. Accuracy always comes before speed when building Qur\'an reading confidence.';
+
+  @override
+  String get elifbaLessonShortPhrasesTitle => 'Short Qur\'anic Expressions';
+
+  @override
+  String get elifbaLessonShortPhrasesBody =>
+      'Apply everything you learned to familiar short phrases and brief verses. Notice how the pieces you practiced fit together naturally on the Qur\'an page.';
+
+  @override
+  String get elifbaLessonShortPhrasesTip =>
+      'When reading the Qur\'an next, start with short surahs such as Al-Fatihah and Al-Ikhlas, and continue improving pronunciation with a qualified teacher.';
+
+  @override
+  String get elifbaLetterAlif => 'Alif';
+
+  @override
+  String get elifbaLetterBa => 'Ba';
+
+  @override
+  String get elifbaLetterTa => 'Ta';
+
+  @override
+  String get elifbaLetterTha => 'Tha';
+
+  @override
+  String get elifbaLetterJim => 'Jim';
+
+  @override
+  String get elifbaLetterHa => 'Ha';
+
+  @override
+  String get elifbaLetterKha => 'Kha';
+
+  @override
+  String get elifbaLetterDal => 'Dal';
+
+  @override
+  String get elifbaLetterDhal => 'Dhal';
+
+  @override
+  String get elifbaLetterRa => 'Ra';
+
+  @override
+  String get elifbaLetterZay => 'Zay';
+
+  @override
+  String get elifbaLetterSin => 'Sin';
+
+  @override
+  String get elifbaLetterShin => 'Shin';
+
+  @override
+  String get elifbaLetterSad => 'Sad';
+
+  @override
+  String get elifbaLetterDad => 'Dad';
+
+  @override
+  String get elifbaLetterTta => 'Ta (Heavy)';
+
+  @override
+  String get elifbaLetterZza => 'Za (Heavy)';
+
+  @override
+  String get elifbaLetterAyn => 'Ayn';
+
+  @override
+  String get elifbaLetterGhayn => 'Ghayn';
+
+  @override
+  String get elifbaLetterFa => 'Fa';
+
+  @override
+  String get elifbaLetterQaf => 'Qaf';
+
+  @override
+  String get elifbaLetterKaf => 'Kaf';
+
+  @override
+  String get elifbaLetterLam => 'Lam';
+
+  @override
+  String get elifbaLetterMim => 'Mim';
+
+  @override
+  String get elifbaLetterNun => 'Nun';
+
+  @override
+  String get elifbaLetterHah => 'Ha (Soft)';
+
+  @override
+  String get elifbaLetterWaw => 'Waw';
+
+  @override
+  String get elifbaLetterYa => 'Ya';
+
+  @override
+  String get elifbaSoundAlif =>
+      'Long \'a\' carrier; with Hamza/haraka starts a crisp vowel.';
+
+  @override
+  String get elifbaSoundBa => 'Clear \'b\' sound formed by closing both lips.';
+
+  @override
+  String get elifbaSoundTa =>
+      'Light, crisp \'t\' from the tip of the tongue behind upper teeth.';
+
+  @override
+  String get elifbaSoundTha =>
+      'Soft \'th\' as in \'think\', tongue tip gently at upper teeth.';
+
+  @override
+  String get elifbaSoundJim =>
+      'Clear \'j\' sound as in \'jam\' from the middle of the tongue.';
+
+  @override
+  String get elifbaSoundHa =>
+      'Clean, breathy \'h\' from the middle of the throat (no rasp).';
+
+  @override
+  String get elifbaSoundKha =>
+      'Heavy, slightly raspy \'kh\' from the upper throat.';
+
+  @override
+  String get elifbaSoundDal =>
+      'Light, clear \'d\' from the tongue tip behind upper teeth.';
+
+  @override
+  String get elifbaSoundDhal =>
+      'Soft \'th\' as in \'this\', tongue tip gently between the front teeth.';
+
+  @override
+  String get elifbaSoundRa =>
+      'Clear rolled \'r\'; sounds fuller with Fatha/Damma and lighter with Kasra.';
+
+  @override
+  String get elifbaSoundZay => 'Sharp, buzzing \'z\' as in \'zoo\'.';
+
+  @override
+  String get elifbaSoundSin => 'Light, crisp \'s\' as in \'sun\'.';
+
+  @override
+  String get elifbaSoundShin => 'Soft \'sh\' sound as in \'shine\'.';
+
+  @override
+  String get elifbaSoundSad =>
+      'Heavy, full-mouthed \'s\' with the back of the tongue raised.';
+
+  @override
+  String get elifbaSoundDad =>
+      'Deep, heavy \'d\' articulated from the side edge of the tongue.';
+
+  @override
+  String get elifbaSoundTta =>
+      'Heavy, emphatic \'t\' with a full-mouth resonance.';
+
+  @override
+  String get elifbaSoundZza =>
+      'Heavy, interdental \'z\' with the tongue tip at the upper teeth.';
+
+  @override
+  String get elifbaSoundAyn =>
+      'Deep voiced throat sound from the middle of the throat.';
+
+  @override
+  String get elifbaSoundGhayn =>
+      'Heavy voiced throat sound similar to a gentle French \'r\'.';
+
+  @override
+  String get elifbaSoundFa =>
+      'Clear \'f\' from upper front teeth touching the lower lip.';
+
+  @override
+  String get elifbaSoundQaf =>
+      'Deep, heavy \'q\' from the very back of the tongue.';
+
+  @override
+  String get elifbaSoundKaf =>
+      'Light, crisp \'k\' as in \'key\', forward of Qaf.';
+
+  @override
+  String get elifbaSoundLam =>
+      'Clear \'l\' sound from the front edge of the tongue.';
+
+  @override
+  String get elifbaSoundMim =>
+      'Clear \'m\' formed by gently closing both lips.';
+
+  @override
+  String get elifbaSoundNun =>
+      'Clear \'n\' from the tongue tip against the upper gum ridge.';
+
+  @override
+  String get elifbaSoundHah =>
+      'Gentle, airy \'h\' as in \'hello\', from the lower throat.';
+
+  @override
+  String get elifbaSoundWaw =>
+      'Rounded \'w\' formed by rounding the lips forward.';
+
+  @override
+  String get elifbaSoundYa =>
+      'Clear \'y\' as in \'yes\' from the middle of the tongue.';
+
+  @override
+  String get elifbaGroupBaTaTha => 'Ba · Ta · Tha (ب ت ث)';
+
+  @override
+  String get elifbaGroupBaTaThaDesc =>
+      'Same shallow bowl shape: 1 dot below (ب), 2 dots above (ت), 3 dots above (ث).';
+
+  @override
+  String get elifbaGroupJimHaKha => 'Jim · Ha · Kha (ج ح خ)';
+
+  @override
+  String get elifbaGroupJimHaKhaDesc =>
+      'Same curved hook: 1 dot inside (ج), no dot (ح), 1 dot above (خ).';
+
+  @override
+  String get elifbaGroupDalDhal => 'Dal · Dhal (د ذ)';
+
+  @override
+  String get elifbaGroupDalDhalDesc =>
+      'No dot is Dal (د); 1 dot above is soft interdental Dhal (ذ).';
+
+  @override
+  String get elifbaGroupRaZay => 'Ra · Zay (ر ز)';
+
+  @override
+  String get elifbaGroupRaZayDesc =>
+      'Longer descending curve: no dot is Ra (ر), 1 dot above is Zay (ز).';
+
+  @override
+  String get elifbaGroupSinShin => 'Sin · Shin (س ش)';
+
+  @override
+  String get elifbaGroupSinShinDesc =>
+      'Three teeth: plain is Sin (س); 3 dots above is Shin (ش).';
+
+  @override
+  String get elifbaGroupSadDad => 'Sad · Dad (ص ض)';
+
+  @override
+  String get elifbaGroupSadDadDesc =>
+      'Rounded loop with tail: plain is Sad (ص); 1 dot above is Dad (ض).';
+
+  @override
+  String get elifbaGroupTtaZza => 'Ta · Za (ط ظ)';
+
+  @override
+  String get elifbaGroupTtaZzaDesc =>
+      'Loop with tall vertical stem: plain is heavy Ta (ط); 1 dot is heavy Za (ظ).';
+
+  @override
+  String get elifbaGroupAynGhayn => 'Ayn · Ghayn (ع غ)';
+
+  @override
+  String get elifbaGroupAynGhaynDesc =>
+      'Open upper curve: plain is Ayn (ع); 1 dot above is Ghayn (غ).';
+
+  @override
+  String get elifbaGroupFaQaf => 'Fa · Qaf (ف ق)';
+
+  @override
+  String get elifbaGroupFaQafDesc =>
+      '1 dot on a wide shallow line is Fa (ف); 2 dots on a deeper bowl is heavy Qaf (ق).';
+
+  @override
+  String get elifbaArticulationHeavyTitle => 'Heavy (Full-Mouth) Letters';
+
+  @override
+  String get elifbaArticulationHeavyDesc =>
+      'These 7 letters (خ ص ض غ ط ق ظ) are pronounced with a fuller, resonant mouth posture even when carrying short vowels.';
+
+  @override
+  String get elifbaArticulationInterdentalTitle =>
+      'Interdental (Soft Tongue-Tip) Letters';
+
+  @override
+  String get elifbaArticulationInterdentalDesc =>
+      'For ث، ذ، ظ, the tip of the tongue gently touches the edge of the upper front teeth — distinct from sharp س، ز، ص.';
+
+  @override
+  String get elifbaArticulationThroatTitle => 'Throat Letters';
+
+  @override
+  String get elifbaArticulationThroatDesc =>
+      'ح، ع، ه، خ، غ originate from different depths of the throat. Listening closely helps distinguish soft ه from clean ح and raspy خ.';
+
+  @override
+  String elifbaPracticeScreenTitle(String module) {
+    return '$module · Practice';
+  }
+
+  @override
+  String elifbaPracticeStepCount(int current, int total) {
+    return 'Question $current of $total';
+  }
+
+  @override
+  String elifbaPracticePromptByName(String letter) {
+    return 'Which Arabic letter is \'$letter\'?';
+  }
+
+  @override
+  String elifbaPracticePromptBySound(String sound) {
+    return 'Which letter matches this pronunciation clue: $sound';
+  }
+
+  @override
+  String elifbaPracticePromptFromForm(String position) {
+    return 'Which letter is written in this $position shape?';
+  }
+
+  @override
+  String get elifbaPracticePromptNonConnector =>
+      'Which of these letters does NOT connect to the letter after it?';
+
+  @override
+  String get elifbaPracticePromptReadArabic =>
+      'How is this Arabic syllable or word read?';
+
+  @override
+  String get elifbaPracticePromptIdentifyMark =>
+      'Which mark or lengthening letter appears in this word?';
+
+  @override
+  String get elifbaPracticePromptBuildWord =>
+      'Which word is formed when you combine these parts?';
+
+  @override
+  String get elifbaPracticeCorrectFeedback =>
+      'Well done! That is the right match.';
+
+  @override
+  String get elifbaPracticeTryAgainFeedback =>
+      'Not quite yet — take a calm look at the dots or vowel marks and try another option.';
+
+  @override
+  String get elifbaPracticeNextQuestion => 'Next';
+
+  @override
+  String get elifbaPracticeFinishButton => 'Complete Practice';
+
+  @override
+  String get elifbaPracticeCompleteTitle => 'Practice Completed';
+
+  @override
+  String elifbaPracticeCompleteDesc(int correct, int total) {
+    return 'You answered $correct of $total items on the first try. Every repetition builds calm fluency — feel free to repeat anytime.';
+  }
+
+  @override
+  String get elifbaPracticeRetryButton => 'Practice Again';
+
+  @override
+  String get elifbaNextModuleButton => 'Next Module';
+
+  @override
+  String get elifbaSourcesTitle => 'ElifBa Scope & Sources';
+
+  @override
+  String get elifbaSourcesIntro =>
+      'IslamFull\'s ElifBa module is designed as a calm, step-by-step introductory guide from recognizing Arabic letters to reading short Qur\'anic words.';
+
+  @override
+  String get elifbaSourcesOriginalTitle => 'Original Authoring & Scope';
+
+  @override
+  String get elifbaSourcesOriginalDesc =>
+      'All lesson explanations, interactive practice items, layouts, and illustrations in this module were authored originally for IslamFull. No text, graphics, or recordings were copied from external publications. Advanced tajwid rules are intentionally outside this beginner module.';
+
+  @override
+  String get elifbaSourcesReferenceTitle => 'Pedagogical References Consulted';
+
+  @override
+  String get elifbaSourcesReferenceDesc =>
+      'The gradual lesson sequence (28 letters, Lam-Alif note, positional shapes, harakat, tanwin, sukun, shaddah, natural madd, and short word reading) was verified against publicly accessible Qur\'an education curricula of the Presidency of Religious Affairs of Türkiye (Diyanet İşleri Başkanlığı).';
+
+  @override
+  String get elifbaSourcesDiyanetPortalLink =>
+      'Diyanet Elif-Ba Learning Portal';
+
+  @override
+  String get elifbaSourcesDiyanetPdfLink =>
+      'Diyanet — Elif-Bâ Kur\'an Öğreniyorum (PDF)';
+
+  @override
+  String get elifbaSourcesDiyanetDigitalLink =>
+      'Diyanet Dijital — Tecvidli Kur\'an-ı Kerim Elif-Bâ\'sı';
+
+  @override
+  String get elifbaSourcesAudioTitle =>
+      'Audio Policy (Audio-Ready Architecture)';
+
+  @override
+  String get elifbaSourcesAudioDesc =>
+      'To uphold recitation accuracy and copyright compliance, this first version does not include synthetic TTS or unverified third-party recordings. The data model includes dedicated audio slots so licensed, verified studio recitations can be added cleanly in a future update.';
 }

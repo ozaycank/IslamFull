@@ -29,6 +29,8 @@ class RouteLocationPolicy {
     AppRoutes.tools,
     AppRoutes.tasbih,
     AppRoutes.infoCenter,
+    AppRoutes.elifba,
+    AppRoutes.elifbaSources,
     AppRoutes.wuduGuide,
     AppRoutes.newMuslimJourney,
     AppRoutes.islamFoundations,

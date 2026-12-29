@@ -2640,4 +2640,866 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get activityErrorHistoryFailed =>
       'Bazı geçmiş kayıtlar şu anda yüklenemedi.';
+
+  @override
+  String get elifbaTitle => 'ElifBa';
+
+  @override
+  String get elifbaMenuDesc =>
+      'Arapça harfleri, harekeleri ve Kur\'an okumaya hazırlık temellerini adım adım öğrenin.';
+
+  @override
+  String get elifbaQuranEntryTitle =>
+      'Harfleri yeni mi öğreniyorsunuz? ElifBa ile başlayın';
+
+  @override
+  String get elifbaQuranEntrySubtitle =>
+      'Harflerden kısa okuma alıştırmalarına adım adım başlangıç rehberi.';
+
+  @override
+  String get elifbaScopeBadge => 'Başlangıç · Kur\'an Okumaya Hazırlık';
+
+  @override
+  String get elifbaHubHeadline => 'Kur\'an Okumayı Adım Adım Öğrenin';
+
+  @override
+  String get elifbaHubSubtitle =>
+      '28 Arapça harften başlayarak yazılış biçimleri, harekeler, cezm, şedde, med ve kısa okuma alıştırmalarıyla sakin ve düzenli biçimde ilerleyin.';
+
+  @override
+  String get elifbaOverallProgressTitle => 'Öğrenme İlerlemeniz';
+
+  @override
+  String elifbaLessonsProgressCount(int completed, int total) {
+    return '$completed / $total ders';
+  }
+
+  @override
+  String elifbaContinueFrom(String module, String lesson) {
+    return 'Kaldığınız yer: $module · $lesson';
+  }
+
+  @override
+  String get elifbaStartFirstLessonHint =>
+      'Arapça harfleri kendi hızınızda tanımak için 1. dersten başlayabilirsiniz.';
+
+  @override
+  String get elifbaStartButton => 'Öğrenmeye Başla';
+
+  @override
+  String get elifbaContinueButton => 'Kaldığın Yerden Devam Et';
+
+  @override
+  String get elifbaModulesHeader => 'Öğrenme Bölümleri';
+
+  @override
+  String elifbaModuleNumberedTitle(int number, String title) {
+    return '$number. $title';
+  }
+
+  @override
+  String get elifbaOpenLessonButton => 'Dersler';
+
+  @override
+  String get elifbaPracticeButton => 'Alıştırma';
+
+  @override
+  String get elifbaScopeNoteTitle => 'Eğitim Kapsamı';
+
+  @override
+  String get elifbaScopeNoteBody =>
+      'Bu modül temel ElifBa ve Kur\'an okumaya hazırlık aşamasını kapsar. İleri seviye tecvid eğitiminin veya ehil bir öğretici eşliğinde okumanın yerini almaz.';
+
+  @override
+  String get elifbaViewSourcesButton => 'Eğitim kaynakları ve kapsam';
+
+  @override
+  String get elifbaResetAction => 'İlerlemeyi sıfırla';
+
+  @override
+  String get elifbaResetConfirmTitle => 'ElifBa ilerlemesi sıfırlansın mı?';
+
+  @override
+  String get elifbaResetConfirmDesc =>
+      'Bu işlem cihazınızdaki tamamlanan ElifBa dersleri ve alıştırma kayıtlarını temizler; yeniden başlayabilirsiniz.';
+
+  @override
+  String get elifbaModuleLettersTitle => 'Arapça Harfleri Tanıma';
+
+  @override
+  String get elifbaModuleLettersDesc =>
+      '28 harfi, isimlerini, nokta farklarını ve temel sesletim gruplarını tanıyın.';
+
+  @override
+  String get elifbaModuleFormsTitle => 'Harflerin Yazılış Biçimleri';
+
+  @override
+  String get elifbaModuleFormsDesc =>
+      'Harflerin tek başına, başta, ortada ve sondaki biçimleriyle birleşmeyen harfleri öğrenin.';
+
+  @override
+  String get elifbaModuleHarakatTitle => 'Harekeler (Üstün, Esre, Ötre)';
+
+  @override
+  String get elifbaModuleHarakatDesc =>
+      'Üstün, esre ve ötre işaretleriyle harfleri seslendirin ve ilk heceleri okuyun.';
+
+  @override
+  String get elifbaModuleTanwinTitle => 'Tenvin';
+
+  @override
+  String get elifbaModuleTanwinDesc =>
+      'İki üstün, iki esre ve iki ötre işaretleriyle sonuna \'n\' sesi eklenen okumaları öğrenin.';
+
+  @override
+  String get elifbaModuleSukunShaddahTitle => 'Cezm ve Şedde';
+
+  @override
+  String get elifbaModuleSukunShaddahDesc =>
+      'Cezm ile sakin harfleri birleştirin, şedde ile çift okunan harfleri kavrayın.';
+
+  @override
+  String get elifbaModuleMaddTitle => 'Med Harfleri';
+
+  @override
+  String get elifbaModuleMaddDesc =>
+      'Elif, vav ve yâ ile doğal uzatma mantığını ve kısa-uzun ses farkını öğrenin.';
+
+  @override
+  String get elifbaModuleReadingTitle => 'Kelime ve Kısa Okuma Alıştırmaları';
+
+  @override
+  String get elifbaModuleReadingDesc =>
+      'Harfleri ve heceleri birleştirip kısa kelimeleri ve bilindik Kur\'an ifadelerini çözümleyin.';
+
+  @override
+  String elifbaLessonChipLabel(int number) {
+    return 'Ders $number';
+  }
+
+  @override
+  String get elifbaTapLetterHint =>
+      'Ses ipucunu, dört yazılış biçimini ve harekeli okunuşunu görmek için bir harfe dokunun.';
+
+  @override
+  String get elifbaLamelifNoteTitle => 'Lâmelif (لا) Hakkında';
+
+  @override
+  String get elifbaLamelifNoteBody =>
+      'Bazı ElifBa tablolarında yer alan لا müstakil 29. bir harf değil, lâm (ل) ve elif (ا) harflerinin bitişik yazım biçimidir.';
+
+  @override
+  String get elifbaLetterFormsHeader => 'Konuma Göre Yazılış Biçimleri';
+
+  @override
+  String get elifbaLetterHarakatHeader => 'Harekelerle Okunuşu';
+
+  @override
+  String get elifbaFormIsolated => 'Tek Başına';
+
+  @override
+  String get elifbaFormInitial => 'Başta';
+
+  @override
+  String get elifbaFormMedial => 'Ortada';
+
+  @override
+  String get elifbaFormFinal => 'Sonda';
+
+  @override
+  String get elifbaTraitHeavy => 'Kalın';
+
+  @override
+  String get elifbaTraitInterdental => 'Peltek';
+
+  @override
+  String get elifbaTraitThroat => 'Boğaz';
+
+  @override
+  String get elifbaTraitNonConnector => 'Sonrasıyla birleşmez';
+
+  @override
+  String get elifbaAudioPlay => 'Dinle';
+
+  @override
+  String get elifbaAudioUpcomingNote =>
+      'Bu ilk sürümde ses kayıtları yer almamaktadır. Doğru mahreç ve telaffuz için yetkin bir öğretici veya güvenilir bir kıraat eşliğinde çalışmanız önerilir.';
+
+  @override
+  String get elifbaExamplesHeader => 'Okuma Örnekleri';
+
+  @override
+  String get elifbaShortSoundLabel => 'Kısa okunuş';
+
+  @override
+  String get elifbaLongSoundLabel => 'Uzatmalı (Med)';
+
+  @override
+  String get elifbaMarkLessonCompleted => 'Dersi tamamlandı işaretle';
+
+  @override
+  String get elifbaLessonCompletedBadge => 'Ders tamamlandı';
+
+  @override
+  String get elifbaPreviousLesson => 'Önceki Ders';
+
+  @override
+  String get elifbaNextLesson => 'Sonraki Ders';
+
+  @override
+  String get elifbaGoToPractice => 'Bölüm Alıştırmasına Geç';
+
+  @override
+  String get elifbaReadyForQuranDesc =>
+      'Temel ElifBa yapı taşlarını tamamladınız. Hazır hissettiğinizde Fâtiha Suresi ile sakin ve dikkatli okumaya başlayabilirsiniz.';
+
+  @override
+  String get elifbaOpenQuranButton => 'Kur\'an Sayfasına Git';
+
+  @override
+  String get elifbaMarkFatha => 'Üstün (Fetha)';
+
+  @override
+  String get elifbaMarkKasra => 'Esre (Kesra)';
+
+  @override
+  String get elifbaMarkDamma => 'Ötre (Damme)';
+
+  @override
+  String get elifbaMarkFathatan => 'İki Üstün';
+
+  @override
+  String get elifbaMarkKasratan => 'İki Esre';
+
+  @override
+  String get elifbaMarkDammatan => 'İki Ötre';
+
+  @override
+  String get elifbaMarkSukun => 'Cezm (Sükûn)';
+
+  @override
+  String get elifbaMarkShaddah => 'Şedde';
+
+  @override
+  String get elifbaMarkMaddAlif => 'Med Elifi (ا)';
+
+  @override
+  String get elifbaMarkMaddWaw => 'Med Vavı (و)';
+
+  @override
+  String get elifbaMarkMaddYa => 'Med Yâsı (ي)';
+
+  @override
+  String get elifbaLessonAlphabetTitle => '28 Arapça Harf';
+
+  @override
+  String get elifbaLessonAlphabetBody =>
+      'Arapça sağdan sola doğru okunur ve yazılır. Kur\'an alfabesi 28 sessiz harften oluşur. Önce her harfin şeklini ve adını sakin biçimde tanımak sonraki tüm adımların temelidir.';
+
+  @override
+  String get elifbaLessonAlphabetTip =>
+      '28 harfin tamamını tek seferde ezberlemeye çalışmak yerine her oturumda 4-5 harfe odaklanın. Detayları görmek için herhangi bir harfe dokunun.';
+
+  @override
+  String get elifbaLessonSimilarTitle => 'Birbirine Benzeyen Harfler';
+
+  @override
+  String get elifbaLessonSimilarBody =>
+      'Arapça harflerin çoğu aynı gövde şeklini paylaşır; birbirinden yalnızca noktalarının sayısı ve yeri (üstte, altta veya ortada) ile ayrılır.';
+
+  @override
+  String get elifbaLessonSimilarTip =>
+      'Önce noktanın yerine bakın: altta mı, içinde mi, üstte mi? Kardeş harfleri yan yana incelemek okuma karışıklıklarını hızla azaltır.';
+
+  @override
+  String get elifbaLessonArticulationTitle => 'Temel Sesletim Grupları';
+
+  @override
+  String get elifbaLessonArticulationBody =>
+      'Kalın harfler, peltek harfler ve boğaz harfleri olmak üzere üç temel ses grubunu baştan fark etmek, Türkçede birebir karşılığı olmayan sesleri ayırt etmeyi kolaylaştırır.';
+
+  @override
+  String get elifbaLessonArticulationTip =>
+      'Bu aşamada ileri tecvid ayrıntılarıyla kendinizi yormayın. Önce hangi harfin hangi grupta olduğunu tanıyın; ince sesletimi ehil bir okuyucudan dinleyerek pekiştirin.';
+
+  @override
+  String get elifbaLessonPositionsTitle => 'Başta, Ortada ve Sonda Yazılış';
+
+  @override
+  String get elifbaLessonPositionsBody =>
+      'Arapça bitişik bir yazıdır; harfler kelimenin başında, ortasında veya sonunda olmalarına göre hafifçe şekil değiştirir. Ancak harfi tanıtan noktalar hiçbir konumda kaybolmaz.';
+
+  @override
+  String get elifbaLessonPositionsTip =>
+      'Her satırı sağdan sola okuyun: Tek Başına -> Başta -> Ortada -> Sonda. Harfin gövde başının ve noktalarının korunduğuna dikkat edin.';
+
+  @override
+  String get elifbaLessonNonConnectorsTitle => 'Sonrasıyla Birleşmeyen 6 Harf';
+
+  @override
+  String get elifbaLessonNonConnectorsBody =>
+      'Altı harf — ا، د، ذ، ر، ز، و — kendisinden önceki (sağdaki) harfle birleşebilir; ancak kendisinden sonra (solda) gelen harfle hiçbir zaman birleşmez.';
+
+  @override
+  String get elifbaLessonNonConnectorsTip =>
+      'Bir Arapça kelimenin içindeki küçük boşluk her zaman yeni kelime başladığı anlamına gelmez; boşluktan önceki harfin bu altı harften biri olup olmadığına bakın.';
+
+  @override
+  String get elifbaLessonTrickyShapesTitle => 'Şekli En Çok Değişen Harfler';
+
+  @override
+  String get elifbaLessonTrickyShapesBody =>
+      'Bazı harflerin — özellikle ه، ع، غ، ك، م، ي — kelime içindeki biçimleri tek başındaki hâlinden belirgin şekilde farklı görünür. Kelime sonundaki yuvarlak te (ة / ـة) biçimini de tanıyın.';
+
+  @override
+  String get elifbaLessonTrickyShapesTip =>
+      'Başlangıçta en sık duraksanan iki biçim ortadaki he (ـهـ) ve ortadaki ayn (ـعـ) şekilleridir; örnek kelimelerde bu ikisini inceleyin.';
+
+  @override
+  String get elifbaLessonFathaTitle => 'Üstün (Fetha · ◌َ)';
+
+  @override
+  String get elifbaLessonFathaBody =>
+      'Üstün (fetha), harfin üzerine yazılan hafif eğik küçük çizgidir. İnce harfleri kısa \'e\' sesiyle, kalın harfleri (خ ص ض غ ط ق ظ) ise dolgun ve kısa \'a\' sesiyle okutur.';
+
+  @override
+  String get elifbaLessonFathaTip =>
+      'Üstün harekeli harfleri uzatmadan, kısa ve net şekilde okuyun.';
+
+  @override
+  String get elifbaLessonKasraTitle => 'Esre (Kesra · ◌ِ)';
+
+  @override
+  String get elifbaLessonKasraBody =>
+      'Esre (kesra), harfin altına yazılan küçük çizgidir. İnce harfleri net ve kısa \'i\' sesiyle, kalın harflerde ise kalınlığı koruyarak kısa \'i/ı\' tonunda okutur.';
+
+  @override
+  String get elifbaLessonKasraTip =>
+      'Esre, üç temel hareke arasında harfin altına yazılan tek işarettir; gözünüz hemen ayırt edebilir.';
+
+  @override
+  String get elifbaLessonDammaTitle => 'Ötre (Damme · ◌ُ)';
+
+  @override
+  String get elifbaLessonDammaBody =>
+      'Ötre (damme), harfin üzerine yazılan küçük bir vav biçimindeki işarettir. Dudakları hafifçe öne toplayarak kısa \'u / ü\' sesi verir.';
+
+  @override
+  String get elifbaLessonDammaTip =>
+      'Ötre okurken dudaklarınızı kısaca toplayın ve sesi uzatmadan sonraki harfe geçin.';
+
+  @override
+  String get elifbaLessonHarakatSyllablesTitle => 'Üç Hareke ile Kelime Okuma';
+
+  @override
+  String get elifbaLessonHarakatSyllablesBody =>
+      'Şimdi üstün, esre ve ötreyi birlikte içeren üç harfli kelimeleri okuyalım. Sağdan sola her harfi kendi harekesiyle okuyup ardından akıcı biçimde birleştirin.';
+
+  @override
+  String get elifbaLessonHarakatSyllablesTip =>
+      'Üç harfe de eşit ve kısa ritim verin; hiçbir heceyi gereksiz yere uzatmayın.';
+
+  @override
+  String get elifbaLessonFathatanTitle => 'İki Üstün (Fethateyn · ◌ً)';
+
+  @override
+  String get elifbaLessonFathatanBody =>
+      'Tenvin, kelimenin sonundaki harekenin çift yazılmasıyla okunuşa \'-n\' sesi eklenmesidir. İki üstün \'-en / -an\' sesi verir ve çoğu zaman yanında okunmayan bir destek elifi (ا) veya (ى) bulunur.';
+
+  @override
+  String get elifbaLessonFathatanTip =>
+      'İki üstünün yanındaki destek elifini ayrı bir harf gibi okumayın; tenvini taşıyan harfin sonuna net bir \'-n\' sesi ekleyin.';
+
+  @override
+  String get elifbaLessonKasratanTitle => 'İki Esre (Kesrateyn · ◌ٍ)';
+
+  @override
+  String get elifbaLessonKasratanBody =>
+      'İki esre, kelimenin son harfinin altına yazılan çift çizgidir ve harfin okunuşuna net bir \'-in\' sesi ekler.';
+
+  @override
+  String get elifbaLessonKasratanTip =>
+      'Tek esre (بِ = bi) ile iki esre (بٍ = bin) arasındaki belirgin farkı sesli tekrar ederek hissedin.';
+
+  @override
+  String get elifbaLessonDammatanTitle => 'İki Ötre (Dammeteyn · ◌ٌ)';
+
+  @override
+  String get elifbaLessonDammatanBody =>
+      'İki ötre, kelimenin son harfinin üzerine yazılır ve harfin okunuşuna \'-un / -ün\' sesi kazandırır.';
+
+  @override
+  String get elifbaLessonDammatanTip =>
+      'Farklı mushaf baskılarında iki ötre bazen iki küçük vav, bazen kıvrık kuyruklu tek işaret gibi görünebilir; ikisi de aynı tenvindir.';
+
+  @override
+  String get elifbaLessonSukunTitle => 'Cezm / Sükûn (◌ْ)';
+
+  @override
+  String get elifbaLessonSukunBody =>
+      'Cezm (sükûn), üzerinde bulunduğu harfin harekesiz (sakin) olduğunu gösterir. Cezmli harf tek başına okunmaz; kendisinden önceki harekeli harfle birleşerek kapalı bir hece oluşturur.';
+
+  @override
+  String get elifbaLessonSukunTip =>
+      'Cezmli harfte dururken sonuna yanlışlıkla ekstra bir ünlü eklemeyin (örneğin \'min\', \'mine\' değil).';
+
+  @override
+  String get elifbaLessonShaddahTitle => 'Şedde (◌ّ)';
+
+  @override
+  String get elifbaLessonShaddahBody =>
+      'Şedde, harfin üzerine yazılan küçük \'w\' benzeri işarettir ve o harfin peş peşe iki kez okunacağını gösterir: önce önceki harfe cezmle bağlanır, ardından kendi harekesiyle okunur.';
+
+  @override
+  String get elifbaLessonShaddahTip =>
+      'رَبَّ kelimesini رَبْ + بَ (rab-be) şeklinde düşünün. Esrenin bazen doğrudan şeddenin hemen altına yazılabildiğini unutmayın.';
+
+  @override
+  String get elifbaLessonSukunShaddahComboTitle => 'Cezm ve Şedde Birlikte';
+
+  @override
+  String get elifbaLessonSukunShaddahComboBody =>
+      'Kur\'an\'da sık geçen pek çok kelimede cezm ve şedde bir arada bulunur. Her kelimeyi önce kapalı hecelerine ayırıp sonra birleştirerek okuyun.';
+
+  @override
+  String get elifbaLessonSukunShaddahComboTip =>
+      'Kelime başlarındaki الْـ (el-) takısının tek bir kapalı hece oluşturduğunu fark edin: الْـ + حَقْ + قُ.';
+
+  @override
+  String get elifbaLessonMaddAlifTitle => 'Elif ile Uzatma (Med Elifi)';
+
+  @override
+  String get elifbaLessonMaddAlifBody =>
+      'Üstün harekeli bir harften sonra harekesiz elif (ا) geldiğinde önceki harf doğal olarak bir elif miktarı uzatılarak okunur. رَحْمٰنِ örneğindeki küçük dik çizgi (âsar · ◌ٰ) de aynı uzatmayı gösterir.';
+
+  @override
+  String get elifbaLessonMaddAlifTip =>
+      'Kuralı hatırlayın: Med elifinin üzerinde hareke yoktur ve kendisinden önceki harf üstünlüdür.';
+
+  @override
+  String get elifbaLessonMaddWawYaTitle => 'Vav ve Yâ ile Uzatma';
+
+  @override
+  String get elifbaLessonMaddWawYaBody =>
+      'Ötreden sonra gelen harekesiz vav (و) sesi \'û\' şeklinde uzatır (نُورٌ gibi). Esreden sonra gelen harekesiz yâ (ي) ise sesi \'î\' şeklinde uzatır (كَرِيمٌ gibi).';
+
+  @override
+  String get elifbaLessonMaddWawYaTip =>
+      'Üç eşleşmeyi birlikte düşünün: Üstün -> ا, Ötre -> و, Esre -> ي.';
+
+  @override
+  String get elifbaLessonMaddContrastTitle => 'Kısa ve Uzun Okunuş Farkı';
+
+  @override
+  String get elifbaLessonMaddContrastBody =>
+      'Arapçada bir sesi uzatmak veya kısa okumak kelimenin anlamını değiştirebilir. Aşağıdaki çiftleri karşılaştırarak kısa hareke ile med farkını netleştirin.';
+
+  @override
+  String get elifbaLessonMaddContrastTip =>
+      'Bu derste temel (tabiî) uzatma işlenir. Daha uzun uzatma kuralları (medd-i muttasıl, lâzım vb.) ElifBa sonrası tecvid derslerinin konusudur.';
+
+  @override
+  String get elifbaLessonWordBuildingTitle =>
+      'Heceleri Birleştirerek Kelime Okuma';
+
+  @override
+  String get elifbaLessonWordBuildingBody =>
+      'Artık Arapça kelimeleri çözümlemek için gereken tüm temel işaretleri tanıyorsunuz: harfler, biçimler, harekeler, tenvin, cezm, şedde ve med. Önce heceleri, sonra tam kelimeyi okuyun.';
+
+  @override
+  String get elifbaLessonWordBuildingTip =>
+      'Yavaş ve sesli okuyun. Kur\'an okumaya hazırlanırken doğruluk her zaman hızdan önce gelir.';
+
+  @override
+  String get elifbaLessonShortPhrasesTitle =>
+      'Kısa İfadeler ve Kur\'an\'a Hazırlık';
+
+  @override
+  String get elifbaLessonShortPhrasesBody =>
+      'Öğrendiğiniz tüm temelleri yakından tanıdığınız kısa ifadeler ve ayetler üzerinde uygulayın. Parçaların mushaf sayfasında nasıl birleştiğini görün.';
+
+  @override
+  String get elifbaLessonShortPhrasesTip =>
+      'Bundan sonraki adımda Fâtiha ve İhlâs gibi kısa surelerle başlayabilir, zamanla bir hoca eşliğinde tecvid bilginizi geliştirebilirsiniz.';
+
+  @override
+  String get elifbaLetterAlif => 'Elif';
+
+  @override
+  String get elifbaLetterBa => 'Be';
+
+  @override
+  String get elifbaLetterTa => 'Te';
+
+  @override
+  String get elifbaLetterTha => 'Se (Peltek)';
+
+  @override
+  String get elifbaLetterJim => 'Cîm';
+
+  @override
+  String get elifbaLetterHa => 'Hâ';
+
+  @override
+  String get elifbaLetterKha => 'Hı';
+
+  @override
+  String get elifbaLetterDal => 'Dâl';
+
+  @override
+  String get elifbaLetterDhal => 'Zel (Peltek)';
+
+  @override
+  String get elifbaLetterRa => 'Râ';
+
+  @override
+  String get elifbaLetterZay => 'Ze';
+
+  @override
+  String get elifbaLetterSin => 'Sîn';
+
+  @override
+  String get elifbaLetterShin => 'Şîn';
+
+  @override
+  String get elifbaLetterSad => 'Sâd';
+
+  @override
+  String get elifbaLetterDad => 'Dâd';
+
+  @override
+  String get elifbaLetterTta => 'Tı';
+
+  @override
+  String get elifbaLetterZza => 'Zı';
+
+  @override
+  String get elifbaLetterAyn => 'Ayn';
+
+  @override
+  String get elifbaLetterGhayn => 'Gayn';
+
+  @override
+  String get elifbaLetterFa => 'Fe';
+
+  @override
+  String get elifbaLetterQaf => 'Kâf (Kalın)';
+
+  @override
+  String get elifbaLetterKaf => 'Kef (İnce)';
+
+  @override
+  String get elifbaLetterLam => 'Lâm';
+
+  @override
+  String get elifbaLetterMim => 'Mîm';
+
+  @override
+  String get elifbaLetterNun => 'Nûn';
+
+  @override
+  String get elifbaLetterHah => 'He';
+
+  @override
+  String get elifbaLetterWaw => 'Vav';
+
+  @override
+  String get elifbaLetterYa => 'Yâ';
+
+  @override
+  String get elifbaSoundAlif =>
+      'Uzatma taşıyıcısıdır; hemze/hareke aldığında \'e, i, u\' sesiyle başlar.';
+
+  @override
+  String get elifbaSoundBa => 'İki dudağın kapanmasıyla çıkan net \'b\' sesi.';
+
+  @override
+  String get elifbaSoundTa =>
+      'Dil ucunun üst diş köküne dokunmasıyla çıkan ince \'t\' sesi.';
+
+  @override
+  String get elifbaSoundTha =>
+      'Dil ucu üst dişlerin ucuna hafifçe değerek çıkan peltek \'s\' sesi.';
+
+  @override
+  String get elifbaSoundJim => 'Dil ortasından çıkan net \'c\' sesi.';
+
+  @override
+  String get elifbaSoundHa =>
+      'Boğazın ortasından hırıltısız, temiz ve güçlü nefesle çıkan \'h\' sesi.';
+
+  @override
+  String get elifbaSoundKha =>
+      'Boğazın üst kısmından hafif hırıltılı ve kalın çıkan \'h\' sesi.';
+
+  @override
+  String get elifbaSoundDal =>
+      'Dil ucunun üst diş köküne değmesiyle çıkan ince \'d\' sesi.';
+
+  @override
+  String get elifbaSoundDhal =>
+      'Dil ucu ön dişlerin ucuna hafifçe değerek çıkan peltek \'z\' sesi.';
+
+  @override
+  String get elifbaSoundRa =>
+      'Net \'r\' sesi; üstün ve ötrede dolgun, esrede daha ince duyulur.';
+
+  @override
+  String get elifbaSoundZay => 'Keskin ve net \'z\' sesi.';
+
+  @override
+  String get elifbaSoundSin => 'İnce ve keskin \'s\' sesi.';
+
+  @override
+  String get elifbaSoundShin => 'Yumuşak ve yaygın \'ş\' sesi.';
+
+  @override
+  String get elifbaSoundSad => 'Ağız dolusu, kalın ve keskin \'s\' sesi.';
+
+  @override
+  String get elifbaSoundDad =>
+      'Dil yan kenarının üst azı dişlerine yaslanmasıyla çıkan kalın \'d\' sesi.';
+
+  @override
+  String get elifbaSoundTta => 'Ağız dolusu ve kalın çıkan \'t\' sesi.';
+
+  @override
+  String get elifbaSoundZza =>
+      'Dil ucu üst dişlerin ucuna değerek çıkan kalın ve peltek \'z\' sesi.';
+
+  @override
+  String get elifbaSoundAyn =>
+      'Boğazın ortasından hafif sıkılarak çıkan kendine özgü boğaz sesi.';
+
+  @override
+  String get elifbaSoundGhayn =>
+      'Boğazın üstünden yumuşak gırtlak titreşimiyle çıkan kalın \'ğ\' sesi.';
+
+  @override
+  String get elifbaSoundFa =>
+      'Üst ön dişlerin alt dudağa dokunmasıyla çıkan net \'f\' sesi.';
+
+  @override
+  String get elifbaSoundQaf =>
+      'Dilin en arka kısmından çıkan kalın ve tok \'k\' sesi.';
+
+  @override
+  String get elifbaSoundKaf =>
+      'Kâf harfinden daha önden çıkan ince \'k\' sesi.';
+
+  @override
+  String get elifbaSoundLam =>
+      'Dilin ön kenarının üst damağa değmesiyle çıkan net \'l\' sesi.';
+
+  @override
+  String get elifbaSoundMim =>
+      'İki dudağın birleşmesiyle çıkan net \'m\' sesi.';
+
+  @override
+  String get elifbaSoundNun =>
+      'Dil ucunun üst diş etine dokunmasıyla çıkan net \'n\' sesi.';
+
+  @override
+  String get elifbaSoundHah =>
+      'Göğse yakın alt boğazdan yumuşak ve rahatça çıkan \'h\' sesi.';
+
+  @override
+  String get elifbaSoundWaw =>
+      'Dudakları öne doğru yuvarlayarak çıkan yumuşak \'v/w\' sesi.';
+
+  @override
+  String get elifbaSoundYa => 'Dil ortasından çıkan ince \'y\' sesi.';
+
+  @override
+  String get elifbaGroupBaTaTha => 'Be · Te · Se (ب ت ث)';
+
+  @override
+  String get elifbaGroupBaTaThaDesc =>
+      'Aynı tekne gövdesi: altta 1 nokta (ب), üstte 2 nokta (ت), üstte 3 nokta (ث).';
+
+  @override
+  String get elifbaGroupJimHaKha => 'Cîm · Hâ · Hı (ج ح خ)';
+
+  @override
+  String get elifbaGroupJimHaKhaDesc =>
+      'Aynı kıvrımlı gövde: içinde 1 nokta (ج), noktasız (ح), üstte 1 nokta (خ).';
+
+  @override
+  String get elifbaGroupDalDhal => 'Dâl · Zel (د ذ)';
+
+  @override
+  String get elifbaGroupDalDhalDesc =>
+      'Noktasız olan Dâl (د), üstte 1 noktalı olan peltek Zel\'dir (ذ).';
+
+  @override
+  String get elifbaGroupRaZay => 'Râ · Ze (ر ز)';
+
+  @override
+  String get elifbaGroupRaZayDesc =>
+      'Aşağı uzanan kavisli biçim: noktasız Râ (ر), üstte 1 noktalı Ze (ز).';
+
+  @override
+  String get elifbaGroupSinShin => 'Sîn · Şîn (س ش)';
+
+  @override
+  String get elifbaGroupSinShinDesc =>
+      'Üç dişli gövde: noktasız Sîn (س), üstte 3 noktalı Şîn (ش).';
+
+  @override
+  String get elifbaGroupSadDad => 'Sâd · Dâd (ص ض)';
+
+  @override
+  String get elifbaGroupSadDadDesc =>
+      'Kapalı oval baş ve çanak: noktasız Sâd (ص), üstte 1 noktalı Dâd (ض).';
+
+  @override
+  String get elifbaGroupTtaZza => 'Tı · Zı (ط ظ)';
+
+  @override
+  String get elifbaGroupTtaZzaDesc =>
+      'Dik çizgili gövde: noktasız Tı (ط), 1 noktalı peltek ve kalın Zı (ظ).';
+
+  @override
+  String get elifbaGroupAynGhayn => 'Ayn · Gayn (ع غ)';
+
+  @override
+  String get elifbaGroupAynGhaynDesc =>
+      'Üstü açık kavis: noktasız Ayn (ع), üstte 1 noktalı Gayn (غ).';
+
+  @override
+  String get elifbaGroupFaQaf => 'Fe · Kâf (ف ق)';
+
+  @override
+  String get elifbaGroupFaQafDesc =>
+      'Yayvan gövdede 1 nokta Fe (ف), daha derin çanakta 2 nokta kalın Kâf\'tır (ق).';
+
+  @override
+  String get elifbaArticulationHeavyTitle => 'Kalın Okunan Harfler (7 Harf)';
+
+  @override
+  String get elifbaArticulationHeavyDesc =>
+      'Bu 7 harf (خ ص ض غ ط ق ظ) ağız dolusu ve kalın bir ses tonuyla okunur; üstün harekeyle \'a\' sesine yakın duyulur.';
+
+  @override
+  String get elifbaArticulationInterdentalTitle => 'Peltek Harfler (3 Harf)';
+
+  @override
+  String get elifbaArticulationInterdentalDesc =>
+      'ث، ذ ve ظ harflerinde dil ucu üst ön dişlerin ucuna hafifçe dokunur; keskin س، ز ve ص seslerinden ayrılır.';
+
+  @override
+  String get elifbaArticulationThroatTitle => 'Boğaz Harfleri';
+
+  @override
+  String get elifbaArticulationThroatDesc =>
+      'ح، ع، ه، خ ve غ harfleri boğazın farklı derinliklerinden çıkar; özellikle yumuşak ه, temiz ح ve kalın خ seslerini birbirinden ayırmaya özen gösterin.';
+
+  @override
+  String elifbaPracticeScreenTitle(String module) {
+    return '$module · Alıştırma';
+  }
+
+  @override
+  String elifbaPracticeStepCount(int current, int total) {
+    return 'Soru $current / $total';
+  }
+
+  @override
+  String elifbaPracticePromptByName(String letter) {
+    return '\'$letter\' harfi aşağıdakilerden hangisidir?';
+  }
+
+  @override
+  String elifbaPracticePromptBySound(String sound) {
+    return 'Şu sesletim ipucuna hangi harf karşılık gelir: $sound';
+  }
+
+  @override
+  String elifbaPracticePromptFromForm(String position) {
+    return '$position konumdaki bu yazılış hangi harfe aittir?';
+  }
+
+  @override
+  String get elifbaPracticePromptNonConnector =>
+      'Aşağıdaki harflerden hangisi kendisinden sonraki harfle birleşmez?';
+
+  @override
+  String get elifbaPracticePromptReadArabic =>
+      'Bu Arapça hece veya kelime nasıl okunur?';
+
+  @override
+  String get elifbaPracticePromptIdentifyMark =>
+      'Bu kelimede aşağıdaki işaret veya med harflerinden hangisi öne çıkıyor?';
+
+  @override
+  String get elifbaPracticePromptBuildWord =>
+      'Bu heceler birleştirildiğinde hangi kelime oluşur?';
+
+  @override
+  String get elifbaPracticeCorrectFeedback =>
+      'Tebrikler! Doğru seçimi buldunuz.';
+
+  @override
+  String get elifbaPracticeTryAgainFeedback =>
+      'Henüz değil — noktalara veya hareke işaretine sakinçe tekrar bakıp başka bir seçeneği deneyin.';
+
+  @override
+  String get elifbaPracticeNextQuestion => 'Sonraki';
+
+  @override
+  String get elifbaPracticeFinishButton => 'Alıştırmayı Tamamla';
+
+  @override
+  String get elifbaPracticeCompleteTitle => 'Alıştırma Tamamlandı';
+
+  @override
+  String elifbaPracticeCompleteDesc(int correct, int total) {
+    return '$total sorunun $correct tanesini ilk denemede doğru yanıtladınız. Her tekrar okuma akıcılığınızı güçlendirir; dilediğiniz zaman yeniden pratik yapabilirsiniz.';
+  }
+
+  @override
+  String get elifbaPracticeRetryButton => 'Tekrar Pratik Yap';
+
+  @override
+  String get elifbaNextModuleButton => 'Sonraki Bölüme Geç';
+
+  @override
+  String get elifbaSourcesTitle => 'ElifBa Kaynakları ve Kapsamı';
+
+  @override
+  String get elifbaSourcesIntro =>
+      'IslamFull ElifBa modülü, Arapça harfleri hiç bilmeyen kullanıcıları temel Kur\'an okumaya hazırlamak için sade ve aşamalı bir başlangıç rehberi olarak hazırlanmıştır.';
+
+  @override
+  String get elifbaSourcesOriginalTitle => 'Özgün İçerik ve Kapsam';
+
+  @override
+  String get elifbaSourcesOriginalDesc =>
+      'Bu modüldeki tüm ders anlatımları, etkileşimli alıştırmalar, arayüz tasarımı ve başlık görseli IslamFull için özgün olarak hazırlanmıştır; harici yayınlardan metin, görsel veya ses kopyalanmamıştır. İleri düzey tecvid kuralları bu başlangıç modülünün kapsamı dışındadır.';
+
+  @override
+  String get elifbaSourcesReferenceTitle => 'Başvurulan Eğitim Kaynakları';
+
+  @override
+  String get elifbaSourcesReferenceDesc =>
+      'Aşamalı müfredat sırası (28 harf, Lâmelif açıklaması, harf biçimleri, harekeler, tenvin, cezm, şedde, tabiî med ve kelime okuma) T.C. Diyanet İşleri Başkanlığının kamuya açık Kur\'an öğretim materyalleri esas alınarak pedagojik doğruluk yönünden kontrol edilmiştir.';
+
+  @override
+  String get elifbaSourcesDiyanetPortalLink =>
+      'Diyanet Kur\'an Portalı — Elif-Bâ';
+
+  @override
+  String get elifbaSourcesDiyanetPdfLink =>
+      'Diyanet — Elif-Bâ Kur\'an Öğreniyorum (PDF)';
+
+  @override
+  String get elifbaSourcesDiyanetDigitalLink =>
+      'Diyanet Dijital — Tecvidli Kur\'an-ı Kerim Elif-Bâ\'sı';
+
+  @override
+  String get elifbaSourcesAudioTitle => 'Ses Desteği Yaklaşımı';
+
+  @override
+  String get elifbaSourcesAudioDesc =>
+      'Telaffuz doğruluğunu ve telif kurallarını korumak amacıyla ilk sürümde sentetik seslendirme veya kaynağı doğrulanmamış ses kayıtları kullanılmamıştır. Veri modeli, ileride lisanslı ve doğrulanmış stüdyo kayıtlarının eklenebilmesi için hazır yapıdadır.';
 }

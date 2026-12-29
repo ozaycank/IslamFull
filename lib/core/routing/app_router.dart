@@ -3,6 +3,11 @@ import 'package:go_router/go_router.dart';
 
 import '../../features/activity/presentation/screens/activity_screen.dart';
 import '../../features/dua/presentation/screens/duas_screen.dart';
+import '../../features/elifba/domain/elifba_models.dart';
+import '../../features/elifba/presentation/screens/elifba_hub_screen.dart';
+import '../../features/elifba/presentation/screens/elifba_lesson_screen.dart';
+import '../../features/elifba/presentation/screens/elifba_practice_screen.dart';
+import '../../features/elifba/presentation/screens/elifba_sources_screen.dart';
 import '../../features/guidance/presentation/screens/ghusl_guide_screen.dart';
 import '../../features/guidance/presentation/screens/islam_foundations_screen.dart';
 import '../../features/guidance/presentation/screens/new_muslim_journey_screen.dart';
@@ -228,6 +233,57 @@ class AppRouter {
             state,
           ) =>
               const InfoCenterScreen(),
+        ),
+        GoRoute(
+          parentNavigatorKey: _rootNavigatorKey,
+          path: AppRoutes.elifba,
+          builder: (context, state) => const ElifbaHubScreen(),
+        ),
+        GoRoute(
+          parentNavigatorKey: _rootNavigatorKey,
+          path: AppRoutes.elifbaSources,
+          builder: (context, state) => const ElifbaSourcesScreen(),
+        ),
+        GoRoute(
+          parentNavigatorKey: _rootNavigatorKey,
+          path: AppRoutes.elifbaLesson,
+          redirect: (context, state) {
+            final moduleId = ElifbaModuleId.tryParse(
+              state.pathParameters['moduleId'],
+            );
+            if (moduleId == null) {
+              return AppRoutes.elifba;
+            }
+            return null;
+          },
+          builder: (context, state) {
+            final moduleId = ElifbaModuleId.tryParse(
+              state.pathParameters['moduleId'],
+            )!;
+            return ElifbaLessonScreen(
+              moduleId: moduleId,
+              initialLessonId: state.uri.queryParameters['lesson'],
+            );
+          },
+        ),
+        GoRoute(
+          parentNavigatorKey: _rootNavigatorKey,
+          path: AppRoutes.elifbaPractice,
+          redirect: (context, state) {
+            final moduleId = ElifbaModuleId.tryParse(
+              state.pathParameters['moduleId'],
+            );
+            if (moduleId == null) {
+              return AppRoutes.elifba;
+            }
+            return null;
+          },
+          builder: (context, state) {
+            final moduleId = ElifbaModuleId.tryParse(
+              state.pathParameters['moduleId'],
+            )!;
+            return ElifbaPracticeScreen(moduleId: moduleId);
+          },
         ),
         GoRoute(
           parentNavigatorKey: _rootNavigatorKey,

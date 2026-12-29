@@ -3233,5 +3233,1050 @@
   "activityErrorHistoryFailed": "Some past records could not be loaded right now.",
   "@activityErrorHistoryFailed": {
     "description": "Localized error message when loading past worship history fails"
+  },
+  "elifbaTitle": "ElifBa",
+  "@elifbaTitle": {
+    "description": "Title of the ElifBa learning module"
+  },
+  "elifbaMenuDesc": "Learn Arabic letters, vowels, and foundational Qur'an reading step by step.",
+  "@elifbaMenuDesc": {
+    "description": "Subtitle for ElifBa inside Info Center"
+  },
+  "elifbaQuranEntryTitle": "New to Arabic letters? Learn ElifBa",
+  "@elifbaQuranEntryTitle": {
+    "description": "Compact card title on Quran home screen linking to ElifBa"
+  },
+  "elifbaQuranEntrySubtitle": "Step-by-step beginner guide from letters to short Qur'anic words.",
+  "@elifbaQuranEntrySubtitle": {
+    "description": "Compact card subtitle on Quran home screen linking to ElifBa"
+  },
+  "elifbaScopeBadge": "Beginner · Qur'an Reading Readiness",
+  "@elifbaScopeBadge": {
+    "description": "Badge clarifying the beginner scope of ElifBa"
+  },
+  "elifbaHubHeadline": "Learn to Read the Qur'an Step by Step",
+  "@elifbaHubHeadline": {
+    "description": "Main headline on the ElifBa hub screen"
+  },
+  "elifbaHubSubtitle": "Start from the 28 Arabic letters and move calmly through shapes, vowels, sukun, shaddah, madd, and short reading practice.",
+  "@elifbaHubSubtitle": {
+    "description": "Encouraging intro subtitle on the ElifBa hub screen"
+  },
+  "elifbaOverallProgressTitle": "Your Learning Progress",
+  "@elifbaOverallProgressTitle": {
+    "description": "Header for overall ElifBa progress card"
+  },
+  "elifbaLessonsProgressCount": "{completed} / {total} lessons",
+  "@elifbaLessonsProgressCount": {
+    "description": "Completed lessons ratio",
+    "placeholders": {
+      "completed": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "elifbaContinueFrom": "Continue: {module} · {lesson}",
+  "@elifbaContinueFrom": {
+    "description": "Continue prompt showing module and lesson names",
+    "placeholders": {
+      "module": {
+        "type": "String"
+      },
+      "lesson": {
+        "type": "String"
+      }
+    }
+  },
+  "elifbaStartFirstLessonHint": "Begin with Lesson 1 to meet the Arabic letters at your own pace.",
+  "@elifbaStartFirstLessonHint": {
+    "description": "Hint shown on ElifBa hub before any lesson is started"
+  },
+  "elifbaStartButton": "Start Learning",
+  "@elifbaStartButton": {
+    "description": "Primary CTA to start ElifBa from the first lesson"
+  },
+  "elifbaContinueButton": "Continue",
+  "@elifbaContinueButton": {
+    "description": "Primary CTA to resume ElifBa from the last lesson"
+  },
+  "elifbaModulesHeader": "Learning Modules",
+  "@elifbaModulesHeader": {
+    "description": "Section header above the 7 ElifBa modules"
+  },
+  "elifbaModuleNumberedTitle": "{number}. {title}",
+  "@elifbaModuleNumberedTitle": {
+    "description": "Numbered ElifBa module heading",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "elifbaOpenLessonButton": "Lessons",
+  "@elifbaOpenLessonButton": {
+    "description": "Button label to open lessons of an ElifBa module"
+  },
+  "elifbaPracticeButton": "Practice",
+  "@elifbaPracticeButton": {
+    "description": "Button label to open interactive practice for a module"
+  },
+  "elifbaScopeNoteTitle": "Foundational Scope",
+  "@elifbaScopeNoteTitle": {
+    "description": "Title of the pedagogical scope card on ElifBa hub"
+  },
+  "elifbaScopeNoteBody": "This module focuses on foundational ElifBa and readiness for reading the Qur'an. It does not replace full tajwid study or reading directly with a qualified teacher.",
+  "@elifbaScopeNoteBody": {
+    "description": "Body text explaining foundational scope of ElifBa"
+  },
+  "elifbaViewSourcesButton": "Pedagogical sources & scope",
+  "@elifbaViewSourcesButton": {
+    "description": "Link button opening the ElifBa sources screen"
+  },
+  "elifbaResetAction": "Reset progress",
+  "@elifbaResetAction": {
+    "description": "Tooltip and button label to reset local ElifBa progress"
+  },
+  "elifbaResetConfirmTitle": "Reset ElifBa progress?",
+  "@elifbaResetConfirmTitle": {
+    "description": "Confirmation dialog title before resetting ElifBa progress"
+  },
+  "elifbaResetConfirmDesc": "This clears your completed ElifBa lessons and practice records on this device so you can start fresh.",
+  "@elifbaResetConfirmDesc": {
+    "description": "Confirmation dialog message before resetting ElifBa progress"
+  },
+  "elifbaModuleLettersTitle": "Arabic Letters",
+  "@elifbaModuleLettersTitle": {
+    "description": "Module 1 title"
+  },
+  "elifbaModuleLettersDesc": "Meet all 28 letters, their names, dot patterns, and core sound groups.",
+  "@elifbaModuleLettersDesc": {
+    "description": "Module 1 description"
+  },
+  "elifbaModuleFormsTitle": "Letter Shapes & Connections",
+  "@elifbaModuleFormsTitle": {
+    "description": "Module 2 title"
+  },
+  "elifbaModuleFormsDesc": "See how letters look alone and at the start, middle, and end of words.",
+  "@elifbaModuleFormsDesc": {
+    "description": "Module 2 description"
+  },
+  "elifbaModuleHarakatTitle": "Short Vowels (Harakat)",
+  "@elifbaModuleHarakatTitle": {
+    "description": "Module 3 title"
+  },
+  "elifbaModuleHarakatDesc": "Read consonants smoothly with Fatha, Kasra, and Damma in simple words.",
+  "@elifbaModuleHarakatDesc": {
+    "description": "Module 3 description"
+  },
+  "elifbaModuleTanwinTitle": "Tanwin (Double Vowels)",
+  "@elifbaModuleTanwinTitle": {
+    "description": "Module 4 title"
+  },
+  "elifbaModuleTanwinDesc": "Recognize double Fatha, double Kasra, and double Damma endings.",
+  "@elifbaModuleTanwinDesc": {
+    "description": "Module 4 description"
+  },
+  "elifbaModuleSukunShaddahTitle": "Sukun (Cezm) & Shaddah",
+  "@elifbaModuleSukunShaddahTitle": {
+    "description": "Module 5 title"
+  },
+  "elifbaModuleSukunShaddahDesc": "Join silent letters cleanly with Sukun and read doubled letters with Shaddah.",
+  "@elifbaModuleSukunShaddahDesc": {
+    "description": "Module 5 description"
+  },
+  "elifbaModuleMaddTitle": "Madd (Lengthening) Letters",
+  "@elifbaModuleMaddTitle": {
+    "description": "Module 6 title"
+  },
+  "elifbaModuleMaddDesc": "Distinguish short vowels from natural lengthening with Alif, Waw, and Ya.",
+  "@elifbaModuleMaddDesc": {
+    "description": "Module 6 description"
+  },
+  "elifbaModuleReadingTitle": "Word & Short Reading Practice",
+  "@elifbaModuleReadingTitle": {
+    "description": "Module 7 title"
+  },
+  "elifbaModuleReadingDesc": "Combine letters and syllables into whole words and short Qur'anic expressions.",
+  "@elifbaModuleReadingDesc": {
+    "description": "Module 7 description"
+  },
+  "elifbaLessonChipLabel": "Lesson {number}",
+  "@elifbaLessonChipLabel": {
+    "description": "Chip label in lesson stepper",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "elifbaTapLetterHint": "Tap any letter to inspect its sound clue, four written shapes, and vowels.",
+  "@elifbaTapLetterHint": {
+    "description": "Helper text above the interactive 28-letter grid"
+  },
+  "elifbaLamelifNoteTitle": "About Lamelif (لا)",
+  "@elifbaLamelifNoteTitle": {
+    "description": "Title of info card explaining the Lam-Alif ligature"
+  },
+  "elifbaLamelifNoteBody": "Although shown in some traditional charts, لا is not an independent 29th letter; it is the standard written combination of Lam (ل) followed by Alif (ا).",
+  "@elifbaLamelifNoteBody": {
+    "description": "Explanation of Lam-Alif ligature"
+  },
+  "elifbaLetterFormsHeader": "Written Shapes by Position",
+  "@elifbaLetterFormsHeader": {
+    "description": "Subheading inside letter detail sheet"
+  },
+  "elifbaLetterHarakatHeader": "With Short Vowels",
+  "@elifbaLetterHarakatHeader": {
+    "description": "Subheading inside letter detail sheet for harakat"
+  },
+  "elifbaFormIsolated": "Isolated",
+  "@elifbaFormIsolated": {
+    "description": "Isolated letter position label"
+  },
+  "elifbaFormInitial": "Initial",
+  "@elifbaFormInitial": {
+    "description": "Initial letter position label"
+  },
+  "elifbaFormMedial": "Medial",
+  "@elifbaFormMedial": {
+    "description": "Medial letter position label"
+  },
+  "elifbaFormFinal": "Final",
+  "@elifbaFormFinal": {
+    "description": "Final letter position label"
+  },
+  "elifbaTraitHeavy": "Heavy",
+  "@elifbaTraitHeavy": {
+    "description": "Badge for emphatic/heavy Arabic letters"
+  },
+  "elifbaTraitInterdental": "Interdental",
+  "@elifbaTraitInterdental": {
+    "description": "Badge for interdental letters (tha, dhal, zza)"
+  },
+  "elifbaTraitThroat": "Throat",
+  "@elifbaTraitThroat": {
+    "description": "Badge for throat letters"
+  },
+  "elifbaTraitNonConnector": "No left join",
+  "@elifbaTraitNonConnector": {
+    "description": "Badge for the 6 right-joining-only Arabic letters"
+  },
+  "elifbaAudioPlay": "Listen",
+  "@elifbaAudioPlay": {
+    "description": "Tooltip for future verified letter audio playback button"
+  },
+  "elifbaAudioUpcomingNote": "Verified studio audio recitations are not bundled in this initial version. Practice accurate pronunciation alongside a qualified teacher or trusted recitation.",
+  "@elifbaAudioUpcomingNote": {
+    "description": "Transparent note inside letter detail sheet when audio is unavailable"
+  },
+  "elifbaExamplesHeader": "Reading Examples",
+  "@elifbaExamplesHeader": {
+    "description": "Header above reading examples in a lesson"
+  },
+  "elifbaShortSoundLabel": "Short vowel",
+  "@elifbaShortSoundLabel": {
+    "description": "Badge on short-vowel side of Madd contrast pair"
+  },
+  "elifbaLongSoundLabel": "Lengthened (Madd)",
+  "@elifbaLongSoundLabel": {
+    "description": "Badge on lengthened side of Madd contrast pair"
+  },
+  "elifbaMarkLessonCompleted": "Mark lesson as completed",
+  "@elifbaMarkLessonCompleted": {
+    "description": "Primary button to mark an ElifBa lesson completed"
+  },
+  "elifbaLessonCompletedBadge": "Lesson completed",
+  "@elifbaLessonCompletedBadge": {
+    "description": "State label when the current ElifBa lesson is already completed"
+  },
+  "elifbaPreviousLesson": "Previous",
+  "@elifbaPreviousLesson": {
+    "description": "Button to move to the previous lesson in the module"
+  },
+  "elifbaNextLesson": "Next Lesson",
+  "@elifbaNextLesson": {
+    "description": "Button to move to the next lesson in the module"
+  },
+  "elifbaGoToPractice": "Module Practice",
+  "@elifbaGoToPractice": {
+    "description": "Button at the end of a module's lessons to open its practice"
+  },
+  "elifbaReadyForQuranDesc": "You have reviewed the core ElifBa building blocks. Open Surah Al-Fatihah whenever you feel ready to practice slow, attentive reading.",
+  "@elifbaReadyForQuranDesc": {
+    "description": "Readiness encouragement at the end of Module 7"
+  },
+  "elifbaOpenQuranButton": "Open Qur'an",
+  "@elifbaOpenQuranButton": {
+    "description": "CTA button opening the Quran screen from ElifBa readiness lesson"
+  },
+  "elifbaMarkFatha": "Fatha",
+  "@elifbaMarkFatha": {
+    "description": "Name of Fatha short vowel mark"
+  },
+  "elifbaMarkKasra": "Kasra",
+  "@elifbaMarkKasra": {
+    "description": "Name of Kasra short vowel mark"
+  },
+  "elifbaMarkDamma": "Damma",
+  "@elifbaMarkDamma": {
+    "description": "Name of Damma short vowel mark"
+  },
+  "elifbaMarkFathatan": "Fathatan (Double Fatha)",
+  "@elifbaMarkFathatan": {
+    "description": "Name of double Fatha tanwin"
+  },
+  "elifbaMarkKasratan": "Kasratan (Double Kasra)",
+  "@elifbaMarkKasratan": {
+    "description": "Name of double Kasra tanwin"
+  },
+  "elifbaMarkDammatan": "Dammatan (Double Damma)",
+  "@elifbaMarkDammatan": {
+    "description": "Name of double Damma tanwin"
+  },
+  "elifbaMarkSukun": "Sukun (Cezm)",
+  "@elifbaMarkSukun": {
+    "description": "Name of Sukun mark"
+  },
+  "elifbaMarkShaddah": "Shaddah",
+  "@elifbaMarkShaddah": {
+    "description": "Name of Shaddah mark"
+  },
+  "elifbaMarkMaddAlif": "Madd Alif (ا)",
+  "@elifbaMarkMaddAlif": {
+    "description": "Name of Alif lengthening letter"
+  },
+  "elifbaMarkMaddWaw": "Madd Waw (و)",
+  "@elifbaMarkMaddWaw": {
+    "description": "Name of Waw lengthening letter"
+  },
+  "elifbaMarkMaddYa": "Madd Ya (ي)",
+  "@elifbaMarkMaddYa": {
+    "description": "Name of Ya lengthening letter"
+  },
+  "elifbaLessonAlphabetTitle": "The 28 Arabic Letters",
+  "@elifbaLessonAlphabetTitle": {
+    "description": "Lesson 1.1 title"
+  },
+  "elifbaLessonAlphabetBody": "Arabic is written and read from right to left. The Qur'anic alphabet consists of 28 consonant letters. Learning each letter's shape and name calmly is the foundation for every next step.",
+  "@elifbaLessonAlphabetBody": {
+    "description": "Lesson 1.1 body"
+  },
+  "elifbaLessonAlphabetTip": "Focus on 4 to 5 letters at a time rather than rushing all 28 in one sitting. Tap any tile to see its shapes and vowel syllables.",
+  "@elifbaLessonAlphabetTip": {
+    "description": "Lesson 1.1 tip"
+  },
+  "elifbaLessonSimilarTitle": "Distinguishing Similar Letters",
+  "@elifbaLessonSimilarTitle": {
+    "description": "Lesson 1.2 title"
+  },
+  "elifbaLessonSimilarBody": "Many Arabic letters share an identical base outline and are distinguished only by the number and placement of their dots (above, below, or inside).",
+  "@elifbaLessonSimilarBody": {
+    "description": "Lesson 1.2 body"
+  },
+  "elifbaLessonSimilarTip": "Check the dot position first: below, inside, or above. Comparing sibling letters side by side prevents common reading mix-ups.",
+  "@elifbaLessonSimilarTip": {
+    "description": "Lesson 1.2 tip"
+  },
+  "elifbaLessonArticulationTitle": "Core Pronunciation Groups",
+  "@elifbaLessonArticulationTitle": {
+    "description": "Lesson 1.3 title"
+  },
+  "elifbaLessonArticulationBody": "Recognizing three broad families early—heavy letters, gentle interdental letters, and throat letters—helps you notice sound differences that do not exist in every language.",
+  "@elifbaLessonArticulationBody": {
+    "description": "Lesson 1.3 body"
+  },
+  "elifbaLessonArticulationTip": "Do not stress over advanced tajwid yet. First learn which letters belong to each group, then refine exact articulation by listening to a teacher.",
+  "@elifbaLessonArticulationTip": {
+    "description": "Lesson 1.3 tip"
+  },
+  "elifbaLessonPositionsTitle": "Shapes in Start, Middle & End",
+  "@elifbaLessonPositionsTitle": {
+    "description": "Lesson 2.1 title"
+  },
+  "elifbaLessonPositionsBody": "Arabic is a connected script: letters adapt slightly depending on whether they appear alone, at the beginning, in the middle, or at the end of a word. Their defining dots never disappear.",
+  "@elifbaLessonPositionsBody": {
+    "description": "Lesson 2.1 body"
+  },
+  "elifbaLessonPositionsTip": "Read every row from right to left: Isolated -> Initial -> Medial -> Final. Notice how the main head and dots of each letter stay recognizable.",
+  "@elifbaLessonPositionsTip": {
+    "description": "Lesson 2.1 tip"
+  },
+  "elifbaLessonNonConnectorsTitle": "Letters That Do Not Connect Forward",
+  "@elifbaLessonNonConnectorsTitle": {
+    "description": "Lesson 2.2 title"
+  },
+  "elifbaLessonNonConnectorsBody": "Six letters — ا، د، ذ، ر، ز، و — connect to the letter before them on the right, but always leave a small break before the next letter on the left.",
+  "@elifbaLessonNonConnectorsBody": {
+    "description": "Lesson 2.2 body"
+  },
+  "elifbaLessonNonConnectorsTip": "A visual gap inside an Arabic word does not always mean a new word started; check whether the letter before the gap is one of these six.",
+  "@elifbaLessonNonConnectorsTip": {
+    "description": "Lesson 2.2 tip"
+  },
+  "elifbaLessonTrickyShapesTitle": "Shapes That Change Most",
+  "@elifbaLessonTrickyShapesTitle": {
+    "description": "Lesson 2.3 title"
+  },
+  "elifbaLessonTrickyShapesBody": "A few letters — especially ه، ع، غ، ك، م، ي — look noticeably different inside a word compared to their isolated form. Also watch for Tâ Marbûtah (ة / ـة) at the end of words.",
+  "@elifbaLessonTrickyShapesBody": {
+    "description": "Lesson 2.3 body"
+  },
+  "elifbaLessonTrickyShapesTip": "Pay special attention to medial ه (ـهـ) and medial ع (ـعـ), as beginners most frequently pause on these two shapes.",
+  "@elifbaLessonTrickyShapesTip": {
+    "description": "Lesson 2.3 tip"
+  },
+  "elifbaLessonFathaTitle": "Fatha (Üstün · ◌َ)",
+  "@elifbaLessonFathaTitle": {
+    "description": "Lesson 3.1 title"
+  },
+  "elifbaLessonFathaBody": "Fatha is a small slanted stroke written above a letter. It gives a crisp, short open vowel: light letters sound like a clear 'e/a', while heavy letters (خ ص ض غ ط ق ظ) take a fuller 'a' sound.",
+  "@elifbaLessonFathaBody": {
+    "description": "Lesson 3.1 body"
+  },
+  "elifbaLessonFathaTip": "Keep every Fatha short and crisp — avoid stretching it into a long vowel.",
+  "@elifbaLessonFathaTip": {
+    "description": "Lesson 3.1 tip"
+  },
+  "elifbaLessonKasraTitle": "Kasra (Esre · ◌ِ)",
+  "@elifbaLessonKasraTitle": {
+    "description": "Lesson 3.2 title"
+  },
+  "elifbaLessonKasraBody": "Kasra is a small slanted stroke placed beneath a letter. It produces a clean, short 'i' sound (with a slightly deeper resonance on heavy letters).",
+  "@elifbaLessonKasraBody": {
+    "description": "Lesson 3.2 body"
+  },
+  "elifbaLessonKasraTip": "Notice that Kasra is the only primary vowel written below the letter, making it quick to spot.",
+  "@elifbaLessonKasraTip": {
+    "description": "Lesson 3.2 tip"
+  },
+  "elifbaLessonDammaTitle": "Damma (Ötre · ◌ُ)",
+  "@elifbaLessonDammaTitle": {
+    "description": "Lesson 3.3 title"
+  },
+  "elifbaLessonDammaBody": "Damma looks like a tiny Waw placed above a letter. It rounds the lips briefly to give a short 'u' sound.",
+  "@elifbaLessonDammaBody": {
+    "description": "Lesson 3.3 body"
+  },
+  "elifbaLessonDammaTip": "Round your lips briefly for Damma, then release cleanly before moving to the next letter.",
+  "@elifbaLessonDammaTip": {
+    "description": "Lesson 3.3 tip"
+  },
+  "elifbaLessonHarakatSyllablesTitle": "Mixing All Three Harakat",
+  "@elifbaLessonHarakatSyllablesTitle": {
+    "description": "Lesson 3.4 title"
+  },
+  "elifbaLessonHarakatSyllablesBody": "Now combine Fatha, Kasra, and Damma inside real three-letter words. Read one letter and its vowel at a time from right to left, then join them smoothly.",
+  "@elifbaLessonHarakatSyllablesBody": {
+    "description": "Lesson 3.4 body"
+  },
+  "elifbaLessonHarakatSyllablesTip": "Give each of the three short vowels equal, unhurried rhythm: none of them should be stretched.",
+  "@elifbaLessonHarakatSyllablesTip": {
+    "description": "Lesson 3.4 tip"
+  },
+  "elifbaLessonFathatanTitle": "Double Fatha (İki Üstün · ◌ً)",
+  "@elifbaLessonFathatanTitle": {
+    "description": "Lesson 4.1 title"
+  },
+  "elifbaLessonFathatanBody": "Tanwin means doubling a short vowel at the end of a noun to add a light '-n' sound. Double Fatha adds '-an / -en' and is usually accompanied by a silent supporting Alif (ا) or Alif Maqsurah (ى).",
+  "@elifbaLessonFathatanBody": {
+    "description": "Lesson 4.1 body"
+  },
+  "elifbaLessonFathatanTip": "Do not read the trailing supporting Alif as a separate letter; focus on the '-an / -en' ending on the letter carrying the two strokes.",
+  "@elifbaLessonFathatanTip": {
+    "description": "Lesson 4.1 tip"
+  },
+  "elifbaLessonKasratanTitle": "Double Kasra (İki Esre · ◌ٍ)",
+  "@elifbaLessonKasratanTitle": {
+    "description": "Lesson 4.2 title"
+  },
+  "elifbaLessonKasratanBody": "Double Kasra consists of two small strokes beneath the final letter of a word, adding a clear '-in' ending sound.",
+  "@elifbaLessonKasratanBody": {
+    "description": "Lesson 4.2 body"
+  },
+  "elifbaLessonKasratanTip": "Hear the clear difference between single Kasra (بِ = bi) and double Kasra (بٍ = bin).",
+  "@elifbaLessonKasratanTip": {
+    "description": "Lesson 4.2 tip"
+  },
+  "elifbaLessonDammatanTitle": "Double Damma (İki Ötre · ◌ٌ)",
+  "@elifbaLessonDammatanTitle": {
+    "description": "Lesson 4.3 title"
+  },
+  "elifbaLessonDammatanBody": "Double Damma appears above the final letter of a word and adds a clean '-un / -ün' ending sound.",
+  "@elifbaLessonDammatanBody": {
+    "description": "Lesson 4.3 body"
+  },
+  "elifbaLessonDammatanTip": "In different Qur'an print styles, double Damma can look like two tiny Waws or one Waw with a curved tail — both represent the exact same sound.",
+  "@elifbaLessonDammatanTip": {
+    "description": "Lesson 4.3 tip"
+  },
+  "elifbaLessonSukunTitle": "Sukun / Cezm (◌ْ)",
+  "@elifbaLessonSukunTitle": {
+    "description": "Lesson 5.1 title"
+  },
+  "elifbaLessonSukunBody": "Sukun (cezm) is a small circle or open semicircle above a letter showing it has no vowel of its own. You join it directly to the preceding voweled letter to form one closed syllable.",
+  "@elifbaLessonSukunBody": {
+    "description": "Lesson 5.1 body"
+  },
+  "elifbaLessonSukunTip": "Stop cleanly on the sakin letter without adding an accidental 'e' or 'ı' vowel after it (for example: 'min', not 'mine').",
+  "@elifbaLessonSukunTip": {
+    "description": "Lesson 5.1 tip"
+  },
+  "elifbaLessonShaddahTitle": "Shaddah (Şedde · ◌ّ)",
+  "@elifbaLessonShaddahTitle": {
+    "description": "Lesson 5.2 title"
+  },
+  "elifbaLessonShaddahBody": "Shaddah looks like a small 'w' above a letter and means the letter is read twice in a row: first silently joined to the previous vowel, then immediately released with its own vowel.",
+  "@elifbaLessonShaddahBody": {
+    "description": "Lesson 5.2 body"
+  },
+  "elifbaLessonShaddahTip": "Think of رَبَّ as رَبْ + بَ (rab-be). Watch whether the vowel sits above the Shaddah (Fatha/Damma) or below the Shaddah/letter (Kasra).",
+  "@elifbaLessonShaddahTip": {
+    "description": "Lesson 5.2 tip"
+  },
+  "elifbaLessonSukunShaddahComboTitle": "Combining Cezm & Shaddah",
+  "@elifbaLessonSukunShaddahComboTitle": {
+    "description": "Lesson 5.3 title"
+  },
+  "elifbaLessonSukunShaddahComboBody": "Many frequent Qur'anic words combine Sukun and Shaddah in the same word. Break each word calmly into closed syllables, then connect them smoothly.",
+  "@elifbaLessonSukunShaddahComboBody": {
+    "description": "Lesson 5.3 body"
+  },
+  "elifbaLessonSukunShaddahComboTip": "Notice how the definite prefix الْـ (el-) forms a neat closed syllable right at the start of words like الْحَقُّ.",
+  "@elifbaLessonSukunShaddahComboTip": {
+    "description": "Lesson 5.3 tip"
+  },
+  "elifbaLessonMaddAlifTitle": "Madd with Alif (ا)",
+  "@elifbaLessonMaddAlifTitle": {
+    "description": "Lesson 6.1 title"
+  },
+  "elifbaLessonMaddAlifBody": "When an unvoweled Alif (ا) follows a letter with Fatha, it lengthens the Fatha sound smoothly by one natural count (two beats). A tiny vertical stroke (◌ٰ, dagger alif) works the same way in words like رَحْمٰنِ.",
+  "@elifbaLessonMaddAlifBody": {
+    "description": "Lesson 6.1 body"
+  },
+  "elifbaLessonMaddAlifTip": "Remember the rule: Madd Alif itself has no haraka and always follows Fatha.",
+  "@elifbaLessonMaddAlifTip": {
+    "description": "Lesson 6.1 tip"
+  },
+  "elifbaLessonMaddWawYaTitle": "Madd with Waw (و) & Ya (ي)",
+  "@elifbaLessonMaddWawYaTitle": {
+    "description": "Lesson 6.2 title"
+  },
+  "elifbaLessonMaddWawYaBody": "Unvoweled Waw (و) after Damma smoothly lengthens the 'u' sound (as in نُورٌ). Unvoweled Ya (ي) after Kasra smoothly lengthens the 'i' sound (as in كَرِيمٌ).",
+  "@elifbaLessonMaddWawYaBody": {
+    "description": "Lesson 6.2 body"
+  },
+  "elifbaLessonMaddWawYaTip": "Match each vowel to its lengthening partner: Fatha -> ا, Damma -> و, Kasra -> ي.",
+  "@elifbaLessonMaddWawYaTip": {
+    "description": "Lesson 6.2 tip"
+  },
+  "elifbaLessonMaddContrastTitle": "Short vs Lengthened Sounds",
+  "@elifbaLessonMaddContrastTitle": {
+    "description": "Lesson 6.3 title"
+  },
+  "elifbaLessonMaddContrastBody": "In Arabic, stretching or shortening a vowel can change a word's meaning. Compare these word pairs side by side to train your eye and ear for natural Madd.",
+  "@elifbaLessonMaddContrastBody": {
+    "description": "Lesson 6.3 body"
+  },
+  "elifbaLessonMaddContrastTip": "This lesson teaches natural Madd (two counts). Longer tajwid madd rules (such as Muttasil or Lazim) belong to intermediate tajwid study after ElifBa.",
+  "@elifbaLessonMaddContrastTip": {
+    "description": "Lesson 6.3 tip"
+  },
+  "elifbaLessonWordBuildingTitle": "Building Complete Words",
+  "@elifbaLessonWordBuildingTitle": {
+    "description": "Lesson 7.1 title"
+  },
+  "elifbaLessonWordBuildingBody": "You now know every core symbol needed to decode Arabic words: letters, shapes, harakat, tanwin, sukun, shaddah, and madd. Practice reading each syllable, then the whole word.",
+  "@elifbaLessonWordBuildingBody": {
+    "description": "Lesson 7.1 body"
+  },
+  "elifbaLessonWordBuildingTip": "Read slowly and aloud. Accuracy always comes before speed when building Qur'an reading confidence.",
+  "@elifbaLessonWordBuildingTip": {
+    "description": "Lesson 7.1 tip"
+  },
+  "elifbaLessonShortPhrasesTitle": "Short Qur'anic Expressions",
+  "@elifbaLessonShortPhrasesTitle": {
+    "description": "Lesson 7.2 title"
+  },
+  "elifbaLessonShortPhrasesBody": "Apply everything you learned to familiar short phrases and brief verses. Notice how the pieces you practiced fit together naturally on the Qur'an page.",
+  "@elifbaLessonShortPhrasesBody": {
+    "description": "Lesson 7.2 body"
+  },
+  "elifbaLessonShortPhrasesTip": "When reading the Qur'an next, start with short surahs such as Al-Fatihah and Al-Ikhlas, and continue improving pronunciation with a qualified teacher.",
+  "@elifbaLessonShortPhrasesTip": {
+    "description": "Lesson 7.2 tip"
+  },
+  "elifbaLetterAlif": "Alif",
+  "@elifbaLetterAlif": {
+    "description": "Arabic letter Alif name"
+  },
+  "elifbaLetterBa": "Ba",
+  "@elifbaLetterBa": {
+    "description": "Arabic letter Ba name"
+  },
+  "elifbaLetterTa": "Ta",
+  "@elifbaLetterTa": {
+    "description": "Arabic letter Ta name"
+  },
+  "elifbaLetterTha": "Tha",
+  "@elifbaLetterTha": {
+    "description": "Arabic letter Tha name"
+  },
+  "elifbaLetterJim": "Jim",
+  "@elifbaLetterJim": {
+    "description": "Arabic letter Jim name"
+  },
+  "elifbaLetterHa": "Ha",
+  "@elifbaLetterHa": {
+    "description": "Arabic letter Ha name"
+  },
+  "elifbaLetterKha": "Kha",
+  "@elifbaLetterKha": {
+    "description": "Arabic letter Kha name"
+  },
+  "elifbaLetterDal": "Dal",
+  "@elifbaLetterDal": {
+    "description": "Arabic letter Dal name"
+  },
+  "elifbaLetterDhal": "Dhal",
+  "@elifbaLetterDhal": {
+    "description": "Arabic letter Dhal name"
+  },
+  "elifbaLetterRa": "Ra",
+  "@elifbaLetterRa": {
+    "description": "Arabic letter Ra name"
+  },
+  "elifbaLetterZay": "Zay",
+  "@elifbaLetterZay": {
+    "description": "Arabic letter Zay name"
+  },
+  "elifbaLetterSin": "Sin",
+  "@elifbaLetterSin": {
+    "description": "Arabic letter Sin name"
+  },
+  "elifbaLetterShin": "Shin",
+  "@elifbaLetterShin": {
+    "description": "Arabic letter Shin name"
+  },
+  "elifbaLetterSad": "Sad",
+  "@elifbaLetterSad": {
+    "description": "Arabic letter Sad name"
+  },
+  "elifbaLetterDad": "Dad",
+  "@elifbaLetterDad": {
+    "description": "Arabic letter Dad name"
+  },
+  "elifbaLetterTta": "Ta (Heavy)",
+  "@elifbaLetterTta": {
+    "description": "Arabic letter Tta name"
+  },
+  "elifbaLetterZza": "Za (Heavy)",
+  "@elifbaLetterZza": {
+    "description": "Arabic letter Zza name"
+  },
+  "elifbaLetterAyn": "Ayn",
+  "@elifbaLetterAyn": {
+    "description": "Arabic letter Ayn name"
+  },
+  "elifbaLetterGhayn": "Ghayn",
+  "@elifbaLetterGhayn": {
+    "description": "Arabic letter Ghayn name"
+  },
+  "elifbaLetterFa": "Fa",
+  "@elifbaLetterFa": {
+    "description": "Arabic letter Fa name"
+  },
+  "elifbaLetterQaf": "Qaf",
+  "@elifbaLetterQaf": {
+    "description": "Arabic letter Qaf name"
+  },
+  "elifbaLetterKaf": "Kaf",
+  "@elifbaLetterKaf": {
+    "description": "Arabic letter Kaf name"
+  },
+  "elifbaLetterLam": "Lam",
+  "@elifbaLetterLam": {
+    "description": "Arabic letter Lam name"
+  },
+  "elifbaLetterMim": "Mim",
+  "@elifbaLetterMim": {
+    "description": "Arabic letter Mim name"
+  },
+  "elifbaLetterNun": "Nun",
+  "@elifbaLetterNun": {
+    "description": "Arabic letter Nun name"
+  },
+  "elifbaLetterHah": "Ha (Soft)",
+  "@elifbaLetterHah": {
+    "description": "Arabic letter Hah name"
+  },
+  "elifbaLetterWaw": "Waw",
+  "@elifbaLetterWaw": {
+    "description": "Arabic letter Waw name"
+  },
+  "elifbaLetterYa": "Ya",
+  "@elifbaLetterYa": {
+    "description": "Arabic letter Ya name"
+  },
+  "elifbaSoundAlif": "Long 'a' carrier; with Hamza/haraka starts a crisp vowel.",
+  "@elifbaSoundAlif": {
+    "description": "Sound clue for Alif"
+  },
+  "elifbaSoundBa": "Clear 'b' sound formed by closing both lips.",
+  "@elifbaSoundBa": {
+    "description": "Sound clue for Ba"
+  },
+  "elifbaSoundTa": "Light, crisp 't' from the tip of the tongue behind upper teeth.",
+  "@elifbaSoundTa": {
+    "description": "Sound clue for Ta"
+  },
+  "elifbaSoundTha": "Soft 'th' as in 'think', tongue tip gently at upper teeth.",
+  "@elifbaSoundTha": {
+    "description": "Sound clue for Tha"
+  },
+  "elifbaSoundJim": "Clear 'j' sound as in 'jam' from the middle of the tongue.",
+  "@elifbaSoundJim": {
+    "description": "Sound clue for Jim"
+  },
+  "elifbaSoundHa": "Clean, breathy 'h' from the middle of the throat (no rasp).",
+  "@elifbaSoundHa": {
+    "description": "Sound clue for Ha"
+  },
+  "elifbaSoundKha": "Heavy, slightly raspy 'kh' from the upper throat.",
+  "@elifbaSoundKha": {
+    "description": "Sound clue for Kha"
+  },
+  "elifbaSoundDal": "Light, clear 'd' from the tongue tip behind upper teeth.",
+  "@elifbaSoundDal": {
+    "description": "Sound clue for Dal"
+  },
+  "elifbaSoundDhal": "Soft 'th' as in 'this', tongue tip gently between the front teeth.",
+  "@elifbaSoundDhal": {
+    "description": "Sound clue for Dhal"
+  },
+  "elifbaSoundRa": "Clear rolled 'r'; sounds fuller with Fatha/Damma and lighter with Kasra.",
+  "@elifbaSoundRa": {
+    "description": "Sound clue for Ra"
+  },
+  "elifbaSoundZay": "Sharp, buzzing 'z' as in 'zoo'.",
+  "@elifbaSoundZay": {
+    "description": "Sound clue for Zay"
+  },
+  "elifbaSoundSin": "Light, crisp 's' as in 'sun'.",
+  "@elifbaSoundSin": {
+    "description": "Sound clue for Sin"
+  },
+  "elifbaSoundShin": "Soft 'sh' sound as in 'shine'.",
+  "@elifbaSoundShin": {
+    "description": "Sound clue for Shin"
+  },
+  "elifbaSoundSad": "Heavy, full-mouthed 's' with the back of the tongue raised.",
+  "@elifbaSoundSad": {
+    "description": "Sound clue for Sad"
+  },
+  "elifbaSoundDad": "Deep, heavy 'd' articulated from the side edge of the tongue.",
+  "@elifbaSoundDad": {
+    "description": "Sound clue for Dad"
+  },
+  "elifbaSoundTta": "Heavy, emphatic 't' with a full-mouth resonance.",
+  "@elifbaSoundTta": {
+    "description": "Sound clue for Tta"
+  },
+  "elifbaSoundZza": "Heavy, interdental 'z' with the tongue tip at the upper teeth.",
+  "@elifbaSoundZza": {
+    "description": "Sound clue for Zza"
+  },
+  "elifbaSoundAyn": "Deep voiced throat sound from the middle of the throat.",
+  "@elifbaSoundAyn": {
+    "description": "Sound clue for Ayn"
+  },
+  "elifbaSoundGhayn": "Heavy voiced throat sound similar to a gentle French 'r'.",
+  "@elifbaSoundGhayn": {
+    "description": "Sound clue for Ghayn"
+  },
+  "elifbaSoundFa": "Clear 'f' from upper front teeth touching the lower lip.",
+  "@elifbaSoundFa": {
+    "description": "Sound clue for Fa"
+  },
+  "elifbaSoundQaf": "Deep, heavy 'q' from the very back of the tongue.",
+  "@elifbaSoundQaf": {
+    "description": "Sound clue for Qaf"
+  },
+  "elifbaSoundKaf": "Light, crisp 'k' as in 'key', forward of Qaf.",
+  "@elifbaSoundKaf": {
+    "description": "Sound clue for Kaf"
+  },
+  "elifbaSoundLam": "Clear 'l' sound from the front edge of the tongue.",
+  "@elifbaSoundLam": {
+    "description": "Sound clue for Lam"
+  },
+  "elifbaSoundMim": "Clear 'm' formed by gently closing both lips.",
+  "@elifbaSoundMim": {
+    "description": "Sound clue for Mim"
+  },
+  "elifbaSoundNun": "Clear 'n' from the tongue tip against the upper gum ridge.",
+  "@elifbaSoundNun": {
+    "description": "Sound clue for Nun"
+  },
+  "elifbaSoundHah": "Gentle, airy 'h' as in 'hello', from the lower throat.",
+  "@elifbaSoundHah": {
+    "description": "Sound clue for Hah"
+  },
+  "elifbaSoundWaw": "Rounded 'w' formed by rounding the lips forward.",
+  "@elifbaSoundWaw": {
+    "description": "Sound clue for Waw"
+  },
+  "elifbaSoundYa": "Clear 'y' as in 'yes' from the middle of the tongue.",
+  "@elifbaSoundYa": {
+    "description": "Sound clue for Ya"
+  },
+  "elifbaGroupBaTaTha": "Ba · Ta · Tha (ب ت ث)",
+  "@elifbaGroupBaTaTha": {
+    "description": "Comparison group title for ba/ta/tha"
+  },
+  "elifbaGroupBaTaThaDesc": "Same shallow bowl shape: 1 dot below (ب), 2 dots above (ت), 3 dots above (ث).",
+  "@elifbaGroupBaTaThaDesc": {
+    "description": "Comparison group description for ba/ta/tha"
+  },
+  "elifbaGroupJimHaKha": "Jim · Ha · Kha (ج ح خ)",
+  "@elifbaGroupJimHaKha": {
+    "description": "Comparison group title for jim/ha/kha"
+  },
+  "elifbaGroupJimHaKhaDesc": "Same curved hook: 1 dot inside (ج), no dot (ح), 1 dot above (خ).",
+  "@elifbaGroupJimHaKhaDesc": {
+    "description": "Comparison group description for jim/ha/kha"
+  },
+  "elifbaGroupDalDhal": "Dal · Dhal (د ذ)",
+  "@elifbaGroupDalDhal": {
+    "description": "Comparison group title for dal/dhal"
+  },
+  "elifbaGroupDalDhalDesc": "No dot is Dal (د); 1 dot above is soft interdental Dhal (ذ).",
+  "@elifbaGroupDalDhalDesc": {
+    "description": "Comparison group description for dal/dhal"
+  },
+  "elifbaGroupRaZay": "Ra · Zay (ر ز)",
+  "@elifbaGroupRaZay": {
+    "description": "Comparison group title for ra/zay"
+  },
+  "elifbaGroupRaZayDesc": "Longer descending curve: no dot is Ra (ر), 1 dot above is Zay (ز).",
+  "@elifbaGroupRaZayDesc": {
+    "description": "Comparison group description for ra/zay"
+  },
+  "elifbaGroupSinShin": "Sin · Shin (س ش)",
+  "@elifbaGroupSinShin": {
+    "description": "Comparison group title for sin/shin"
+  },
+  "elifbaGroupSinShinDesc": "Three teeth: plain is Sin (س); 3 dots above is Shin (ش).",
+  "@elifbaGroupSinShinDesc": {
+    "description": "Comparison group description for sin/shin"
+  },
+  "elifbaGroupSadDad": "Sad · Dad (ص ض)",
+  "@elifbaGroupSadDad": {
+    "description": "Comparison group title for sad/dad"
+  },
+  "elifbaGroupSadDadDesc": "Rounded loop with tail: plain is Sad (ص); 1 dot above is Dad (ض).",
+  "@elifbaGroupSadDadDesc": {
+    "description": "Comparison group description for sad/dad"
+  },
+  "elifbaGroupTtaZza": "Ta · Za (ط ظ)",
+  "@elifbaGroupTtaZza": {
+    "description": "Comparison group title for tta/zza"
+  },
+  "elifbaGroupTtaZzaDesc": "Loop with tall vertical stem: plain is heavy Ta (ط); 1 dot is heavy Za (ظ).",
+  "@elifbaGroupTtaZzaDesc": {
+    "description": "Comparison group description for tta/zza"
+  },
+  "elifbaGroupAynGhayn": "Ayn · Ghayn (ع غ)",
+  "@elifbaGroupAynGhayn": {
+    "description": "Comparison group title for ayn/ghayn"
+  },
+  "elifbaGroupAynGhaynDesc": "Open upper curve: plain is Ayn (ع); 1 dot above is Ghayn (غ).",
+  "@elifbaGroupAynGhaynDesc": {
+    "description": "Comparison group description for ayn/ghayn"
+  },
+  "elifbaGroupFaQaf": "Fa · Qaf (ف ق)",
+  "@elifbaGroupFaQaf": {
+    "description": "Comparison group title for fa/qaf"
+  },
+  "elifbaGroupFaQafDesc": "1 dot on a wide shallow line is Fa (ف); 2 dots on a deeper bowl is heavy Qaf (ق).",
+  "@elifbaGroupFaQafDesc": {
+    "description": "Comparison group description for fa/qaf"
+  },
+  "elifbaArticulationHeavyTitle": "Heavy (Full-Mouth) Letters",
+  "@elifbaArticulationHeavyTitle": {
+    "description": "Articulation group title for the 7 heavy letters"
+  },
+  "elifbaArticulationHeavyDesc": "These 7 letters (خ ص ض غ ط ق ظ) are pronounced with a fuller, resonant mouth posture even when carrying short vowels.",
+  "@elifbaArticulationHeavyDesc": {
+    "description": "Articulation group description for heavy letters"
+  },
+  "elifbaArticulationInterdentalTitle": "Interdental (Soft Tongue-Tip) Letters",
+  "@elifbaArticulationInterdentalTitle": {
+    "description": "Articulation group title for interdental letters"
+  },
+  "elifbaArticulationInterdentalDesc": "For ث، ذ، ظ, the tip of the tongue gently touches the edge of the upper front teeth — distinct from sharp س، ز، ص.",
+  "@elifbaArticulationInterdentalDesc": {
+    "description": "Articulation group description for interdental letters"
+  },
+  "elifbaArticulationThroatTitle": "Throat Letters",
+  "@elifbaArticulationThroatTitle": {
+    "description": "Articulation group title for throat letters"
+  },
+  "elifbaArticulationThroatDesc": "ح، ع، ه، خ، غ originate from different depths of the throat. Listening closely helps distinguish soft ه from clean ح and raspy خ.",
+  "@elifbaArticulationThroatDesc": {
+    "description": "Articulation group description for throat letters"
+  },
+  "elifbaPracticeScreenTitle": "{module} · Practice",
+  "@elifbaPracticeScreenTitle": {
+    "description": "AppBar title on ElifBa practice screen",
+    "placeholders": {
+      "module": {
+        "type": "String"
+      }
+    }
+  },
+  "elifbaPracticeStepCount": "Question {current} of {total}",
+  "@elifbaPracticeStepCount": {
+    "description": "Progress counter in ElifBa practice screen",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "elifbaPracticePromptByName": "Which Arabic letter is '{letter}'?",
+  "@elifbaPracticePromptByName": {
+    "description": "Practice prompt asking user to pick a letter by name",
+    "placeholders": {
+      "letter": {
+        "type": "String"
+      }
+    }
+  },
+  "elifbaPracticePromptBySound": "Which letter matches this pronunciation clue: {sound}",
+  "@elifbaPracticePromptBySound": {
+    "description": "Practice prompt matching a sound description to a letter",
+    "placeholders": {
+      "sound": {
+        "type": "String"
+      }
+    }
+  },
+  "elifbaPracticePromptFromForm": "Which letter is written in this {position} shape?",
+  "@elifbaPracticePromptFromForm": {
+    "description": "Practice prompt identifying a letter from a contextual shape",
+    "placeholders": {
+      "position": {
+        "type": "String"
+      }
+    }
+  },
+  "elifbaPracticePromptNonConnector": "Which of these letters does NOT connect to the letter after it?",
+  "@elifbaPracticePromptNonConnector": {
+    "description": "Practice prompt asking to pick a non-connecting letter"
+  },
+  "elifbaPracticePromptReadArabic": "How is this Arabic syllable or word read?",
+  "@elifbaPracticePromptReadArabic": {
+    "description": "Practice prompt asking user to read a voweled Arabic item"
+  },
+  "elifbaPracticePromptIdentifyMark": "Which mark or lengthening letter appears in this word?",
+  "@elifbaPracticePromptIdentifyMark": {
+    "description": "Practice prompt asking user to identify a haraka/tanwin/sukun/shaddah/madd mark"
+  },
+  "elifbaPracticePromptBuildWord": "Which word is formed when you combine these parts?",
+  "@elifbaPracticePromptBuildWord": {
+    "description": "Practice prompt asking user to combine syllables into a word"
+  },
+  "elifbaPracticeCorrectFeedback": "Well done! That is the right match.",
+  "@elifbaPracticeCorrectFeedback": {
+    "description": "Gentle positive feedback on correct practice answer"
+  },
+  "elifbaPracticeTryAgainFeedback": "Not quite yet — take a calm look at the dots or vowel marks and try another option.",
+  "@elifbaPracticeTryAgainFeedback": {
+    "description": "Calm non-punitive retry feedback on incorrect practice answer"
+  },
+  "elifbaPracticeNextQuestion": "Next",
+  "@elifbaPracticeNextQuestion": {
+    "description": "Button to move to the next practice question"
+  },
+  "elifbaPracticeFinishButton": "Complete Practice",
+  "@elifbaPracticeFinishButton": {
+    "description": "Button after the final practice question"
+  },
+  "elifbaPracticeCompleteTitle": "Practice Completed",
+  "@elifbaPracticeCompleteTitle": {
+    "description": "Heading on practice completion summary card"
+  },
+  "elifbaPracticeCompleteDesc": "You answered {correct} of {total} items on the first try. Every repetition builds calm fluency — feel free to repeat anytime.",
+  "@elifbaPracticeCompleteDesc": {
+    "description": "Calm non-judgmental completion summary on practice screen",
+    "placeholders": {
+      "correct": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "elifbaPracticeRetryButton": "Practice Again",
+  "@elifbaPracticeRetryButton": {
+    "description": "Button to replay the current module's practice"
+  },
+  "elifbaNextModuleButton": "Next Module",
+  "@elifbaNextModuleButton": {
+    "description": "Button advancing from completed practice to the next module"
+  },
+  "elifbaSourcesTitle": "ElifBa Scope & Sources",
+  "@elifbaSourcesTitle": {
+    "description": "AppBar title on ElifBa sources screen"
+  },
+  "elifbaSourcesIntro": "IslamFull's ElifBa module is designed as a calm, step-by-step introductory guide from recognizing Arabic letters to reading short Qur'anic words.",
+  "@elifbaSourcesIntro": {
+    "description": "Introductory paragraph on ElifBa sources screen"
+  },
+  "elifbaSourcesOriginalTitle": "Original Authoring & Scope",
+  "@elifbaSourcesOriginalTitle": {
+    "description": "Card title explaining original authorship of ElifBa"
+  },
+  "elifbaSourcesOriginalDesc": "All lesson explanations, interactive practice items, layouts, and illustrations in this module were authored originally for IslamFull. No text, graphics, or recordings were copied from external publications. Advanced tajwid rules are intentionally outside this beginner module.",
+  "@elifbaSourcesOriginalDesc": {
+    "description": "Card body explaining original authoring and foundational scope"
+  },
+  "elifbaSourcesReferenceTitle": "Pedagogical References Consulted",
+  "@elifbaSourcesReferenceTitle": {
+    "description": "Card title listing official educational references"
+  },
+  "elifbaSourcesReferenceDesc": "The gradual lesson sequence (28 letters, Lam-Alif note, positional shapes, harakat, tanwin, sukun, shaddah, natural madd, and short word reading) was verified against publicly accessible Qur'an education curricula of the Presidency of Religious Affairs of Türkiye (Diyanet İşleri Başkanlığı).",
+  "@elifbaSourcesReferenceDesc": {
+    "description": "Description of verified educational references"
+  },
+  "elifbaSourcesDiyanetPortalLink": "Diyanet Elif-Ba Learning Portal",
+  "@elifbaSourcesDiyanetPortalLink": {
+    "description": "External link label to kuran.diyanet.gov.tr/elifba"
+  },
+  "elifbaSourcesDiyanetPdfLink": "Diyanet — Elif-Bâ Kur'an Öğreniyorum (PDF)",
+  "@elifbaSourcesDiyanetPdfLink": {
+    "description": "External link label to Diyanet Education Services ElifBa PDF"
+  },
+  "elifbaSourcesDiyanetDigitalLink": "Diyanet Dijital — Tecvidli Kur'an-ı Kerim Elif-Bâ'sı",
+  "@elifbaSourcesDiyanetDigitalLink": {
+    "description": "External link label to Diyanet Digital library ElifBa reference"
+  },
+  "elifbaSourcesAudioTitle": "Audio Policy (Audio-Ready Architecture)",
+  "@elifbaSourcesAudioTitle": {
+    "description": "Card title explaining audio policy in ElifBa v1"
+  },
+  "elifbaSourcesAudioDesc": "To uphold recitation accuracy and copyright compliance, this first version does not include synthetic TTS or unverified third-party recordings. The data model includes dedicated audio slots so licensed, verified studio recitations can be added cleanly in a future update.",
+  "@elifbaSourcesAudioDesc": {
+    "description": "Card body explaining audio policy and future-ready design"
   }
 }

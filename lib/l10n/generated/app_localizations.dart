@@ -4695,6 +4695,1476 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Some past records could not be loaded right now.'**
   String get activityErrorHistoryFailed;
+
+  /// Title of the ElifBa learning module
+  ///
+  /// In en, this message translates to:
+  /// **'ElifBa'**
+  String get elifbaTitle;
+
+  /// Subtitle for ElifBa inside Info Center
+  ///
+  /// In en, this message translates to:
+  /// **'Learn Arabic letters, vowels, and foundational Qur\'an reading step by step.'**
+  String get elifbaMenuDesc;
+
+  /// Compact card title on Quran home screen linking to ElifBa
+  ///
+  /// In en, this message translates to:
+  /// **'New to Arabic letters? Learn ElifBa'**
+  String get elifbaQuranEntryTitle;
+
+  /// Compact card subtitle on Quran home screen linking to ElifBa
+  ///
+  /// In en, this message translates to:
+  /// **'Step-by-step beginner guide from letters to short Qur\'anic words.'**
+  String get elifbaQuranEntrySubtitle;
+
+  /// Badge clarifying the beginner scope of ElifBa
+  ///
+  /// In en, this message translates to:
+  /// **'Beginner · Qur\'an Reading Readiness'**
+  String get elifbaScopeBadge;
+
+  /// Main headline on the ElifBa hub screen
+  ///
+  /// In en, this message translates to:
+  /// **'Learn to Read the Qur\'an Step by Step'**
+  String get elifbaHubHeadline;
+
+  /// Encouraging intro subtitle on the ElifBa hub screen
+  ///
+  /// In en, this message translates to:
+  /// **'Start from the 28 Arabic letters and move calmly through shapes, vowels, sukun, shaddah, madd, and short reading practice.'**
+  String get elifbaHubSubtitle;
+
+  /// Header for overall ElifBa progress card
+  ///
+  /// In en, this message translates to:
+  /// **'Your Learning Progress'**
+  String get elifbaOverallProgressTitle;
+
+  /// Completed lessons ratio
+  ///
+  /// In en, this message translates to:
+  /// **'{completed} / {total} lessons'**
+  String elifbaLessonsProgressCount(int completed, int total);
+
+  /// Continue prompt showing module and lesson names
+  ///
+  /// In en, this message translates to:
+  /// **'Continue: {module} · {lesson}'**
+  String elifbaContinueFrom(String module, String lesson);
+
+  /// Hint shown on ElifBa hub before any lesson is started
+  ///
+  /// In en, this message translates to:
+  /// **'Begin with Lesson 1 to meet the Arabic letters at your own pace.'**
+  String get elifbaStartFirstLessonHint;
+
+  /// Primary CTA to start ElifBa from the first lesson
+  ///
+  /// In en, this message translates to:
+  /// **'Start Learning'**
+  String get elifbaStartButton;
+
+  /// Primary CTA to resume ElifBa from the last lesson
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get elifbaContinueButton;
+
+  /// Section header above the 7 ElifBa modules
+  ///
+  /// In en, this message translates to:
+  /// **'Learning Modules'**
+  String get elifbaModulesHeader;
+
+  /// Numbered ElifBa module heading
+  ///
+  /// In en, this message translates to:
+  /// **'{number}. {title}'**
+  String elifbaModuleNumberedTitle(int number, String title);
+
+  /// Button label to open lessons of an ElifBa module
+  ///
+  /// In en, this message translates to:
+  /// **'Lessons'**
+  String get elifbaOpenLessonButton;
+
+  /// Button label to open interactive practice for a module
+  ///
+  /// In en, this message translates to:
+  /// **'Practice'**
+  String get elifbaPracticeButton;
+
+  /// Title of the pedagogical scope card on ElifBa hub
+  ///
+  /// In en, this message translates to:
+  /// **'Foundational Scope'**
+  String get elifbaScopeNoteTitle;
+
+  /// Body text explaining foundational scope of ElifBa
+  ///
+  /// In en, this message translates to:
+  /// **'This module focuses on foundational ElifBa and readiness for reading the Qur\'an. It does not replace full tajwid study or reading directly with a qualified teacher.'**
+  String get elifbaScopeNoteBody;
+
+  /// Link button opening the ElifBa sources screen
+  ///
+  /// In en, this message translates to:
+  /// **'Pedagogical sources & scope'**
+  String get elifbaViewSourcesButton;
+
+  /// Tooltip and button label to reset local ElifBa progress
+  ///
+  /// In en, this message translates to:
+  /// **'Reset progress'**
+  String get elifbaResetAction;
+
+  /// Confirmation dialog title before resetting ElifBa progress
+  ///
+  /// In en, this message translates to:
+  /// **'Reset ElifBa progress?'**
+  String get elifbaResetConfirmTitle;
+
+  /// Confirmation dialog message before resetting ElifBa progress
+  ///
+  /// In en, this message translates to:
+  /// **'This clears your completed ElifBa lessons and practice records on this device so you can start fresh.'**
+  String get elifbaResetConfirmDesc;
+
+  /// Module 1 title
+  ///
+  /// In en, this message translates to:
+  /// **'Arabic Letters'**
+  String get elifbaModuleLettersTitle;
+
+  /// Module 1 description
+  ///
+  /// In en, this message translates to:
+  /// **'Meet all 28 letters, their names, dot patterns, and core sound groups.'**
+  String get elifbaModuleLettersDesc;
+
+  /// Module 2 title
+  ///
+  /// In en, this message translates to:
+  /// **'Letter Shapes & Connections'**
+  String get elifbaModuleFormsTitle;
+
+  /// Module 2 description
+  ///
+  /// In en, this message translates to:
+  /// **'See how letters look alone and at the start, middle, and end of words.'**
+  String get elifbaModuleFormsDesc;
+
+  /// Module 3 title
+  ///
+  /// In en, this message translates to:
+  /// **'Short Vowels (Harakat)'**
+  String get elifbaModuleHarakatTitle;
+
+  /// Module 3 description
+  ///
+  /// In en, this message translates to:
+  /// **'Read consonants smoothly with Fatha, Kasra, and Damma in simple words.'**
+  String get elifbaModuleHarakatDesc;
+
+  /// Module 4 title
+  ///
+  /// In en, this message translates to:
+  /// **'Tanwin (Double Vowels)'**
+  String get elifbaModuleTanwinTitle;
+
+  /// Module 4 description
+  ///
+  /// In en, this message translates to:
+  /// **'Recognize double Fatha, double Kasra, and double Damma endings.'**
+  String get elifbaModuleTanwinDesc;
+
+  /// Module 5 title
+  ///
+  /// In en, this message translates to:
+  /// **'Sukun (Cezm) & Shaddah'**
+  String get elifbaModuleSukunShaddahTitle;
+
+  /// Module 5 description
+  ///
+  /// In en, this message translates to:
+  /// **'Join silent letters cleanly with Sukun and read doubled letters with Shaddah.'**
+  String get elifbaModuleSukunShaddahDesc;
+
+  /// Module 6 title
+  ///
+  /// In en, this message translates to:
+  /// **'Madd (Lengthening) Letters'**
+  String get elifbaModuleMaddTitle;
+
+  /// Module 6 description
+  ///
+  /// In en, this message translates to:
+  /// **'Distinguish short vowels from natural lengthening with Alif, Waw, and Ya.'**
+  String get elifbaModuleMaddDesc;
+
+  /// Module 7 title
+  ///
+  /// In en, this message translates to:
+  /// **'Word & Short Reading Practice'**
+  String get elifbaModuleReadingTitle;
+
+  /// Module 7 description
+  ///
+  /// In en, this message translates to:
+  /// **'Combine letters and syllables into whole words and short Qur\'anic expressions.'**
+  String get elifbaModuleReadingDesc;
+
+  /// Chip label in lesson stepper
+  ///
+  /// In en, this message translates to:
+  /// **'Lesson {number}'**
+  String elifbaLessonChipLabel(int number);
+
+  /// Helper text above the interactive 28-letter grid
+  ///
+  /// In en, this message translates to:
+  /// **'Tap any letter to inspect its sound clue, four written shapes, and vowels.'**
+  String get elifbaTapLetterHint;
+
+  /// Title of info card explaining the Lam-Alif ligature
+  ///
+  /// In en, this message translates to:
+  /// **'About Lamelif (لا)'**
+  String get elifbaLamelifNoteTitle;
+
+  /// Explanation of Lam-Alif ligature
+  ///
+  /// In en, this message translates to:
+  /// **'Although shown in some traditional charts, لا is not an independent 29th letter; it is the standard written combination of Lam (ل) followed by Alif (ا).'**
+  String get elifbaLamelifNoteBody;
+
+  /// Subheading inside letter detail sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Written Shapes by Position'**
+  String get elifbaLetterFormsHeader;
+
+  /// Subheading inside letter detail sheet for harakat
+  ///
+  /// In en, this message translates to:
+  /// **'With Short Vowels'**
+  String get elifbaLetterHarakatHeader;
+
+  /// Isolated letter position label
+  ///
+  /// In en, this message translates to:
+  /// **'Isolated'**
+  String get elifbaFormIsolated;
+
+  /// Initial letter position label
+  ///
+  /// In en, this message translates to:
+  /// **'Initial'**
+  String get elifbaFormInitial;
+
+  /// Medial letter position label
+  ///
+  /// In en, this message translates to:
+  /// **'Medial'**
+  String get elifbaFormMedial;
+
+  /// Final letter position label
+  ///
+  /// In en, this message translates to:
+  /// **'Final'**
+  String get elifbaFormFinal;
+
+  /// Badge for emphatic/heavy Arabic letters
+  ///
+  /// In en, this message translates to:
+  /// **'Heavy'**
+  String get elifbaTraitHeavy;
+
+  /// Badge for interdental letters (tha, dhal, zza)
+  ///
+  /// In en, this message translates to:
+  /// **'Interdental'**
+  String get elifbaTraitInterdental;
+
+  /// Badge for throat letters
+  ///
+  /// In en, this message translates to:
+  /// **'Throat'**
+  String get elifbaTraitThroat;
+
+  /// Badge for the 6 right-joining-only Arabic letters
+  ///
+  /// In en, this message translates to:
+  /// **'No left join'**
+  String get elifbaTraitNonConnector;
+
+  /// Tooltip for future verified letter audio playback button
+  ///
+  /// In en, this message translates to:
+  /// **'Listen'**
+  String get elifbaAudioPlay;
+
+  /// Transparent note inside letter detail sheet when audio is unavailable
+  ///
+  /// In en, this message translates to:
+  /// **'Verified studio audio recitations are not bundled in this initial version. Practice accurate pronunciation alongside a qualified teacher or trusted recitation.'**
+  String get elifbaAudioUpcomingNote;
+
+  /// Header above reading examples in a lesson
+  ///
+  /// In en, this message translates to:
+  /// **'Reading Examples'**
+  String get elifbaExamplesHeader;
+
+  /// Badge on short-vowel side of Madd contrast pair
+  ///
+  /// In en, this message translates to:
+  /// **'Short vowel'**
+  String get elifbaShortSoundLabel;
+
+  /// Badge on lengthened side of Madd contrast pair
+  ///
+  /// In en, this message translates to:
+  /// **'Lengthened (Madd)'**
+  String get elifbaLongSoundLabel;
+
+  /// Primary button to mark an ElifBa lesson completed
+  ///
+  /// In en, this message translates to:
+  /// **'Mark lesson as completed'**
+  String get elifbaMarkLessonCompleted;
+
+  /// State label when the current ElifBa lesson is already completed
+  ///
+  /// In en, this message translates to:
+  /// **'Lesson completed'**
+  String get elifbaLessonCompletedBadge;
+
+  /// Button to move to the previous lesson in the module
+  ///
+  /// In en, this message translates to:
+  /// **'Previous'**
+  String get elifbaPreviousLesson;
+
+  /// Button to move to the next lesson in the module
+  ///
+  /// In en, this message translates to:
+  /// **'Next Lesson'**
+  String get elifbaNextLesson;
+
+  /// Button at the end of a module's lessons to open its practice
+  ///
+  /// In en, this message translates to:
+  /// **'Module Practice'**
+  String get elifbaGoToPractice;
+
+  /// Readiness encouragement at the end of Module 7
+  ///
+  /// In en, this message translates to:
+  /// **'You have reviewed the core ElifBa building blocks. Open Surah Al-Fatihah whenever you feel ready to practice slow, attentive reading.'**
+  String get elifbaReadyForQuranDesc;
+
+  /// CTA button opening the Quran screen from ElifBa readiness lesson
+  ///
+  /// In en, this message translates to:
+  /// **'Open Qur\'an'**
+  String get elifbaOpenQuranButton;
+
+  /// Name of Fatha short vowel mark
+  ///
+  /// In en, this message translates to:
+  /// **'Fatha'**
+  String get elifbaMarkFatha;
+
+  /// Name of Kasra short vowel mark
+  ///
+  /// In en, this message translates to:
+  /// **'Kasra'**
+  String get elifbaMarkKasra;
+
+  /// Name of Damma short vowel mark
+  ///
+  /// In en, this message translates to:
+  /// **'Damma'**
+  String get elifbaMarkDamma;
+
+  /// Name of double Fatha tanwin
+  ///
+  /// In en, this message translates to:
+  /// **'Fathatan (Double Fatha)'**
+  String get elifbaMarkFathatan;
+
+  /// Name of double Kasra tanwin
+  ///
+  /// In en, this message translates to:
+  /// **'Kasratan (Double Kasra)'**
+  String get elifbaMarkKasratan;
+
+  /// Name of double Damma tanwin
+  ///
+  /// In en, this message translates to:
+  /// **'Dammatan (Double Damma)'**
+  String get elifbaMarkDammatan;
+
+  /// Name of Sukun mark
+  ///
+  /// In en, this message translates to:
+  /// **'Sukun (Cezm)'**
+  String get elifbaMarkSukun;
+
+  /// Name of Shaddah mark
+  ///
+  /// In en, this message translates to:
+  /// **'Shaddah'**
+  String get elifbaMarkShaddah;
+
+  /// Name of Alif lengthening letter
+  ///
+  /// In en, this message translates to:
+  /// **'Madd Alif (ا)'**
+  String get elifbaMarkMaddAlif;
+
+  /// Name of Waw lengthening letter
+  ///
+  /// In en, this message translates to:
+  /// **'Madd Waw (و)'**
+  String get elifbaMarkMaddWaw;
+
+  /// Name of Ya lengthening letter
+  ///
+  /// In en, this message translates to:
+  /// **'Madd Ya (ي)'**
+  String get elifbaMarkMaddYa;
+
+  /// Lesson 1.1 title
+  ///
+  /// In en, this message translates to:
+  /// **'The 28 Arabic Letters'**
+  String get elifbaLessonAlphabetTitle;
+
+  /// Lesson 1.1 body
+  ///
+  /// In en, this message translates to:
+  /// **'Arabic is written and read from right to left. The Qur\'anic alphabet consists of 28 consonant letters. Learning each letter\'s shape and name calmly is the foundation for every next step.'**
+  String get elifbaLessonAlphabetBody;
+
+  /// Lesson 1.1 tip
+  ///
+  /// In en, this message translates to:
+  /// **'Focus on 4 to 5 letters at a time rather than rushing all 28 in one sitting. Tap any tile to see its shapes and vowel syllables.'**
+  String get elifbaLessonAlphabetTip;
+
+  /// Lesson 1.2 title
+  ///
+  /// In en, this message translates to:
+  /// **'Distinguishing Similar Letters'**
+  String get elifbaLessonSimilarTitle;
+
+  /// Lesson 1.2 body
+  ///
+  /// In en, this message translates to:
+  /// **'Many Arabic letters share an identical base outline and are distinguished only by the number and placement of their dots (above, below, or inside).'**
+  String get elifbaLessonSimilarBody;
+
+  /// Lesson 1.2 tip
+  ///
+  /// In en, this message translates to:
+  /// **'Check the dot position first: below, inside, or above. Comparing sibling letters side by side prevents common reading mix-ups.'**
+  String get elifbaLessonSimilarTip;
+
+  /// Lesson 1.3 title
+  ///
+  /// In en, this message translates to:
+  /// **'Core Pronunciation Groups'**
+  String get elifbaLessonArticulationTitle;
+
+  /// Lesson 1.3 body
+  ///
+  /// In en, this message translates to:
+  /// **'Recognizing three broad families early—heavy letters, gentle interdental letters, and throat letters—helps you notice sound differences that do not exist in every language.'**
+  String get elifbaLessonArticulationBody;
+
+  /// Lesson 1.3 tip
+  ///
+  /// In en, this message translates to:
+  /// **'Do not stress over advanced tajwid yet. First learn which letters belong to each group, then refine exact articulation by listening to a teacher.'**
+  String get elifbaLessonArticulationTip;
+
+  /// Lesson 2.1 title
+  ///
+  /// In en, this message translates to:
+  /// **'Shapes in Start, Middle & End'**
+  String get elifbaLessonPositionsTitle;
+
+  /// Lesson 2.1 body
+  ///
+  /// In en, this message translates to:
+  /// **'Arabic is a connected script: letters adapt slightly depending on whether they appear alone, at the beginning, in the middle, or at the end of a word. Their defining dots never disappear.'**
+  String get elifbaLessonPositionsBody;
+
+  /// Lesson 2.1 tip
+  ///
+  /// In en, this message translates to:
+  /// **'Read every row from right to left: Isolated -> Initial -> Medial -> Final. Notice how the main head and dots of each letter stay recognizable.'**
+  String get elifbaLessonPositionsTip;
+
+  /// Lesson 2.2 title
+  ///
+  /// In en, this message translates to:
+  /// **'Letters That Do Not Connect Forward'**
+  String get elifbaLessonNonConnectorsTitle;
+
+  /// Lesson 2.2 body
+  ///
+  /// In en, this message translates to:
+  /// **'Six letters — ا، د، ذ، ر، ز، و — connect to the letter before them on the right, but always leave a small break before the next letter on the left.'**
+  String get elifbaLessonNonConnectorsBody;
+
+  /// Lesson 2.2 tip
+  ///
+  /// In en, this message translates to:
+  /// **'A visual gap inside an Arabic word does not always mean a new word started; check whether the letter before the gap is one of these six.'**
+  String get elifbaLessonNonConnectorsTip;
+
+  /// Lesson 2.3 title
+  ///
+  /// In en, this message translates to:
+  /// **'Shapes That Change Most'**
+  String get elifbaLessonTrickyShapesTitle;
+
+  /// Lesson 2.3 body
+  ///
+  /// In en, this message translates to:
+  /// **'A few letters — especially ه، ع، غ، ك، م، ي — look noticeably different inside a word compared to their isolated form. Also watch for Tâ Marbûtah (ة / ـة) at the end of words.'**
+  String get elifbaLessonTrickyShapesBody;
+
+  /// Lesson 2.3 tip
+  ///
+  /// In en, this message translates to:
+  /// **'Pay special attention to medial ه (ـهـ) and medial ع (ـعـ), as beginners most frequently pause on these two shapes.'**
+  String get elifbaLessonTrickyShapesTip;
+
+  /// Lesson 3.1 title
+  ///
+  /// In en, this message translates to:
+  /// **'Fatha (Üstün · ◌َ)'**
+  String get elifbaLessonFathaTitle;
+
+  /// Lesson 3.1 body
+  ///
+  /// In en, this message translates to:
+  /// **'Fatha is a small slanted stroke written above a letter. It gives a crisp, short open vowel: light letters sound like a clear \'e/a\', while heavy letters (خ ص ض غ ط ق ظ) take a fuller \'a\' sound.'**
+  String get elifbaLessonFathaBody;
+
+  /// Lesson 3.1 tip
+  ///
+  /// In en, this message translates to:
+  /// **'Keep every Fatha short and crisp — avoid stretching it into a long vowel.'**
+  String get elifbaLessonFathaTip;
+
+  /// Lesson 3.2 title
+  ///
+  /// In en, this message translates to:
+  /// **'Kasra (Esre · ◌ِ)'**
+  String get elifbaLessonKasraTitle;
+
+  /// Lesson 3.2 body
+  ///
+  /// In en, this message translates to:
+  /// **'Kasra is a small slanted stroke placed beneath a letter. It produces a clean, short \'i\' sound (with a slightly deeper resonance on heavy letters).'**
+  String get elifbaLessonKasraBody;
+
+  /// Lesson 3.2 tip
+  ///
+  /// In en, this message translates to:
+  /// **'Notice that Kasra is the only primary vowel written below the letter, making it quick to spot.'**
+  String get elifbaLessonKasraTip;
+
+  /// Lesson 3.3 title
+  ///
+  /// In en, this message translates to:
+  /// **'Damma (Ötre · ◌ُ)'**
+  String get elifbaLessonDammaTitle;
+
+  /// Lesson 3.3 body
+  ///
+  /// In en, this message translates to:
+  /// **'Damma looks like a tiny Waw placed above a letter. It rounds the lips briefly to give a short \'u\' sound.'**
+  String get elifbaLessonDammaBody;
+
+  /// Lesson 3.3 tip
+  ///
+  /// In en, this message translates to:
+  /// **'Round your lips briefly for Damma, then release cleanly before moving to the next letter.'**
+  String get elifbaLessonDammaTip;
+
+  /// Lesson 3.4 title
+  ///
+  /// In en, this message translates to:
+  /// **'Mixing All Three Harakat'**
+  String get elifbaLessonHarakatSyllablesTitle;
+
+  /// Lesson 3.4 body
+  ///
+  /// In en, this message translates to:
+  /// **'Now combine Fatha, Kasra, and Damma inside real three-letter words. Read one letter and its vowel at a time from right to left, then join them smoothly.'**
+  String get elifbaLessonHarakatSyllablesBody;
+
+  /// Lesson 3.4 tip
+  ///
+  /// In en, this message translates to:
+  /// **'Give each of the three short vowels equal, unhurried rhythm: none of them should be stretched.'**
+  String get elifbaLessonHarakatSyllablesTip;
+
+  /// Lesson 4.1 title
+  ///
+  /// In en, this message translates to:
+  /// **'Double Fatha (İki Üstün · ◌ً)'**
+  String get elifbaLessonFathatanTitle;
+
+  /// Lesson 4.1 body
+  ///
+  /// In en, this message translates to:
+  /// **'Tanwin means doubling a short vowel at the end of a noun to add a light \'-n\' sound. Double Fatha adds \'-an / -en\' and is usually accompanied by a silent supporting Alif (ا) or Alif Maqsurah (ى).'**
+  String get elifbaLessonFathatanBody;
+
+  /// Lesson 4.1 tip
+  ///
+  /// In en, this message translates to:
+  /// **'Do not read the trailing supporting Alif as a separate letter; focus on the \'-an / -en\' ending on the letter carrying the two strokes.'**
+  String get elifbaLessonFathatanTip;
+
+  /// Lesson 4.2 title
+  ///
+  /// In en, this message translates to:
+  /// **'Double Kasra (İki Esre · ◌ٍ)'**
+  String get elifbaLessonKasratanTitle;
+
+  /// Lesson 4.2 body
+  ///
+  /// In en, this message translates to:
+  /// **'Double Kasra consists of two small strokes beneath the final letter of a word, adding a clear \'-in\' ending sound.'**
+  String get elifbaLessonKasratanBody;
+
+  /// Lesson 4.2 tip
+  ///
+  /// In en, this message translates to:
+  /// **'Hear the clear difference between single Kasra (بِ = bi) and double Kasra (بٍ = bin).'**
+  String get elifbaLessonKasratanTip;
+
+  /// Lesson 4.3 title
+  ///
+  /// In en, this message translates to:
+  /// **'Double Damma (İki Ötre · ◌ٌ)'**
+  String get elifbaLessonDammatanTitle;
+
+  /// Lesson 4.3 body
+  ///
+  /// In en, this message translates to:
+  /// **'Double Damma appears above the final letter of a word and adds a clean \'-un / -ün\' ending sound.'**
+  String get elifbaLessonDammatanBody;
+
+  /// Lesson 4.3 tip
+  ///
+  /// In en, this message translates to:
+  /// **'In different Qur\'an print styles, double Damma can look like two tiny Waws or one Waw with a curved tail — both represent the exact same sound.'**
+  String get elifbaLessonDammatanTip;
+
+  /// Lesson 5.1 title
+  ///
+  /// In en, this message translates to:
+  /// **'Sukun / Cezm (◌ْ)'**
+  String get elifbaLessonSukunTitle;
+
+  /// Lesson 5.1 body
+  ///
+  /// In en, this message translates to:
+  /// **'Sukun (cezm) is a small circle or open semicircle above a letter showing it has no vowel of its own. You join it directly to the preceding voweled letter to form one closed syllable.'**
+  String get elifbaLessonSukunBody;
+
+  /// Lesson 5.1 tip
+  ///
+  /// In en, this message translates to:
+  /// **'Stop cleanly on the sakin letter without adding an accidental \'e\' or \'ı\' vowel after it (for example: \'min\', not \'mine\').'**
+  String get elifbaLessonSukunTip;
+
+  /// Lesson 5.2 title
+  ///
+  /// In en, this message translates to:
+  /// **'Shaddah (Şedde · ◌ّ)'**
+  String get elifbaLessonShaddahTitle;
+
+  /// Lesson 5.2 body
+  ///
+  /// In en, this message translates to:
+  /// **'Shaddah looks like a small \'w\' above a letter and means the letter is read twice in a row: first silently joined to the previous vowel, then immediately released with its own vowel.'**
+  String get elifbaLessonShaddahBody;
+
+  /// Lesson 5.2 tip
+  ///
+  /// In en, this message translates to:
+  /// **'Think of رَبَّ as رَبْ + بَ (rab-be). Watch whether the vowel sits above the Shaddah (Fatha/Damma) or below the Shaddah/letter (Kasra).'**
+  String get elifbaLessonShaddahTip;
+
+  /// Lesson 5.3 title
+  ///
+  /// In en, this message translates to:
+  /// **'Combining Cezm & Shaddah'**
+  String get elifbaLessonSukunShaddahComboTitle;
+
+  /// Lesson 5.3 body
+  ///
+  /// In en, this message translates to:
+  /// **'Many frequent Qur\'anic words combine Sukun and Shaddah in the same word. Break each word calmly into closed syllables, then connect them smoothly.'**
+  String get elifbaLessonSukunShaddahComboBody;
+
+  /// Lesson 5.3 tip
+  ///
+  /// In en, this message translates to:
+  /// **'Notice how the definite prefix الْـ (el-) forms a neat closed syllable right at the start of words like الْحَقُّ.'**
+  String get elifbaLessonSukunShaddahComboTip;
+
+  /// Lesson 6.1 title
+  ///
+  /// In en, this message translates to:
+  /// **'Madd with Alif (ا)'**
+  String get elifbaLessonMaddAlifTitle;
+
+  /// Lesson 6.1 body
+  ///
+  /// In en, this message translates to:
+  /// **'When an unvoweled Alif (ا) follows a letter with Fatha, it lengthens the Fatha sound smoothly by one natural count (two beats). A tiny vertical stroke (◌ٰ, dagger alif) works the same way in words like رَحْمٰنِ.'**
+  String get elifbaLessonMaddAlifBody;
+
+  /// Lesson 6.1 tip
+  ///
+  /// In en, this message translates to:
+  /// **'Remember the rule: Madd Alif itself has no haraka and always follows Fatha.'**
+  String get elifbaLessonMaddAlifTip;
+
+  /// Lesson 6.2 title
+  ///
+  /// In en, this message translates to:
+  /// **'Madd with Waw (و) & Ya (ي)'**
+  String get elifbaLessonMaddWawYaTitle;
+
+  /// Lesson 6.2 body
+  ///
+  /// In en, this message translates to:
+  /// **'Unvoweled Waw (و) after Damma smoothly lengthens the \'u\' sound (as in نُورٌ). Unvoweled Ya (ي) after Kasra smoothly lengthens the \'i\' sound (as in كَرِيمٌ).'**
+  String get elifbaLessonMaddWawYaBody;
+
+  /// Lesson 6.2 tip
+  ///
+  /// In en, this message translates to:
+  /// **'Match each vowel to its lengthening partner: Fatha -> ا, Damma -> و, Kasra -> ي.'**
+  String get elifbaLessonMaddWawYaTip;
+
+  /// Lesson 6.3 title
+  ///
+  /// In en, this message translates to:
+  /// **'Short vs Lengthened Sounds'**
+  String get elifbaLessonMaddContrastTitle;
+
+  /// Lesson 6.3 body
+  ///
+  /// In en, this message translates to:
+  /// **'In Arabic, stretching or shortening a vowel can change a word\'s meaning. Compare these word pairs side by side to train your eye and ear for natural Madd.'**
+  String get elifbaLessonMaddContrastBody;
+
+  /// Lesson 6.3 tip
+  ///
+  /// In en, this message translates to:
+  /// **'This lesson teaches natural Madd (two counts). Longer tajwid madd rules (such as Muttasil or Lazim) belong to intermediate tajwid study after ElifBa.'**
+  String get elifbaLessonMaddContrastTip;
+
+  /// Lesson 7.1 title
+  ///
+  /// In en, this message translates to:
+  /// **'Building Complete Words'**
+  String get elifbaLessonWordBuildingTitle;
+
+  /// Lesson 7.1 body
+  ///
+  /// In en, this message translates to:
+  /// **'You now know every core symbol needed to decode Arabic words: letters, shapes, harakat, tanwin, sukun, shaddah, and madd. Practice reading each syllable, then the whole word.'**
+  String get elifbaLessonWordBuildingBody;
+
+  /// Lesson 7.1 tip
+  ///
+  /// In en, this message translates to:
+  /// **'Read slowly and aloud. Accuracy always comes before speed when building Qur\'an reading confidence.'**
+  String get elifbaLessonWordBuildingTip;
+
+  /// Lesson 7.2 title
+  ///
+  /// In en, this message translates to:
+  /// **'Short Qur\'anic Expressions'**
+  String get elifbaLessonShortPhrasesTitle;
+
+  /// Lesson 7.2 body
+  ///
+  /// In en, this message translates to:
+  /// **'Apply everything you learned to familiar short phrases and brief verses. Notice how the pieces you practiced fit together naturally on the Qur\'an page.'**
+  String get elifbaLessonShortPhrasesBody;
+
+  /// Lesson 7.2 tip
+  ///
+  /// In en, this message translates to:
+  /// **'When reading the Qur\'an next, start with short surahs such as Al-Fatihah and Al-Ikhlas, and continue improving pronunciation with a qualified teacher.'**
+  String get elifbaLessonShortPhrasesTip;
+
+  /// Arabic letter Alif name
+  ///
+  /// In en, this message translates to:
+  /// **'Alif'**
+  String get elifbaLetterAlif;
+
+  /// Arabic letter Ba name
+  ///
+  /// In en, this message translates to:
+  /// **'Ba'**
+  String get elifbaLetterBa;
+
+  /// Arabic letter Ta name
+  ///
+  /// In en, this message translates to:
+  /// **'Ta'**
+  String get elifbaLetterTa;
+
+  /// Arabic letter Tha name
+  ///
+  /// In en, this message translates to:
+  /// **'Tha'**
+  String get elifbaLetterTha;
+
+  /// Arabic letter Jim name
+  ///
+  /// In en, this message translates to:
+  /// **'Jim'**
+  String get elifbaLetterJim;
+
+  /// Arabic letter Ha name
+  ///
+  /// In en, this message translates to:
+  /// **'Ha'**
+  String get elifbaLetterHa;
+
+  /// Arabic letter Kha name
+  ///
+  /// In en, this message translates to:
+  /// **'Kha'**
+  String get elifbaLetterKha;
+
+  /// Arabic letter Dal name
+  ///
+  /// In en, this message translates to:
+  /// **'Dal'**
+  String get elifbaLetterDal;
+
+  /// Arabic letter Dhal name
+  ///
+  /// In en, this message translates to:
+  /// **'Dhal'**
+  String get elifbaLetterDhal;
+
+  /// Arabic letter Ra name
+  ///
+  /// In en, this message translates to:
+  /// **'Ra'**
+  String get elifbaLetterRa;
+
+  /// Arabic letter Zay name
+  ///
+  /// In en, this message translates to:
+  /// **'Zay'**
+  String get elifbaLetterZay;
+
+  /// Arabic letter Sin name
+  ///
+  /// In en, this message translates to:
+  /// **'Sin'**
+  String get elifbaLetterSin;
+
+  /// Arabic letter Shin name
+  ///
+  /// In en, this message translates to:
+  /// **'Shin'**
+  String get elifbaLetterShin;
+
+  /// Arabic letter Sad name
+  ///
+  /// In en, this message translates to:
+  /// **'Sad'**
+  String get elifbaLetterSad;
+
+  /// Arabic letter Dad name
+  ///
+  /// In en, this message translates to:
+  /// **'Dad'**
+  String get elifbaLetterDad;
+
+  /// Arabic letter Tta name
+  ///
+  /// In en, this message translates to:
+  /// **'Ta (Heavy)'**
+  String get elifbaLetterTta;
+
+  /// Arabic letter Zza name
+  ///
+  /// In en, this message translates to:
+  /// **'Za (Heavy)'**
+  String get elifbaLetterZza;
+
+  /// Arabic letter Ayn name
+  ///
+  /// In en, this message translates to:
+  /// **'Ayn'**
+  String get elifbaLetterAyn;
+
+  /// Arabic letter Ghayn name
+  ///
+  /// In en, this message translates to:
+  /// **'Ghayn'**
+  String get elifbaLetterGhayn;
+
+  /// Arabic letter Fa name
+  ///
+  /// In en, this message translates to:
+  /// **'Fa'**
+  String get elifbaLetterFa;
+
+  /// Arabic letter Qaf name
+  ///
+  /// In en, this message translates to:
+  /// **'Qaf'**
+  String get elifbaLetterQaf;
+
+  /// Arabic letter Kaf name
+  ///
+  /// In en, this message translates to:
+  /// **'Kaf'**
+  String get elifbaLetterKaf;
+
+  /// Arabic letter Lam name
+  ///
+  /// In en, this message translates to:
+  /// **'Lam'**
+  String get elifbaLetterLam;
+
+  /// Arabic letter Mim name
+  ///
+  /// In en, this message translates to:
+  /// **'Mim'**
+  String get elifbaLetterMim;
+
+  /// Arabic letter Nun name
+  ///
+  /// In en, this message translates to:
+  /// **'Nun'**
+  String get elifbaLetterNun;
+
+  /// Arabic letter Hah name
+  ///
+  /// In en, this message translates to:
+  /// **'Ha (Soft)'**
+  String get elifbaLetterHah;
+
+  /// Arabic letter Waw name
+  ///
+  /// In en, this message translates to:
+  /// **'Waw'**
+  String get elifbaLetterWaw;
+
+  /// Arabic letter Ya name
+  ///
+  /// In en, this message translates to:
+  /// **'Ya'**
+  String get elifbaLetterYa;
+
+  /// Sound clue for Alif
+  ///
+  /// In en, this message translates to:
+  /// **'Long \'a\' carrier; with Hamza/haraka starts a crisp vowel.'**
+  String get elifbaSoundAlif;
+
+  /// Sound clue for Ba
+  ///
+  /// In en, this message translates to:
+  /// **'Clear \'b\' sound formed by closing both lips.'**
+  String get elifbaSoundBa;
+
+  /// Sound clue for Ta
+  ///
+  /// In en, this message translates to:
+  /// **'Light, crisp \'t\' from the tip of the tongue behind upper teeth.'**
+  String get elifbaSoundTa;
+
+  /// Sound clue for Tha
+  ///
+  /// In en, this message translates to:
+  /// **'Soft \'th\' as in \'think\', tongue tip gently at upper teeth.'**
+  String get elifbaSoundTha;
+
+  /// Sound clue for Jim
+  ///
+  /// In en, this message translates to:
+  /// **'Clear \'j\' sound as in \'jam\' from the middle of the tongue.'**
+  String get elifbaSoundJim;
+
+  /// Sound clue for Ha
+  ///
+  /// In en, this message translates to:
+  /// **'Clean, breathy \'h\' from the middle of the throat (no rasp).'**
+  String get elifbaSoundHa;
+
+  /// Sound clue for Kha
+  ///
+  /// In en, this message translates to:
+  /// **'Heavy, slightly raspy \'kh\' from the upper throat.'**
+  String get elifbaSoundKha;
+
+  /// Sound clue for Dal
+  ///
+  /// In en, this message translates to:
+  /// **'Light, clear \'d\' from the tongue tip behind upper teeth.'**
+  String get elifbaSoundDal;
+
+  /// Sound clue for Dhal
+  ///
+  /// In en, this message translates to:
+  /// **'Soft \'th\' as in \'this\', tongue tip gently between the front teeth.'**
+  String get elifbaSoundDhal;
+
+  /// Sound clue for Ra
+  ///
+  /// In en, this message translates to:
+  /// **'Clear rolled \'r\'; sounds fuller with Fatha/Damma and lighter with Kasra.'**
+  String get elifbaSoundRa;
+
+  /// Sound clue for Zay
+  ///
+  /// In en, this message translates to:
+  /// **'Sharp, buzzing \'z\' as in \'zoo\'.'**
+  String get elifbaSoundZay;
+
+  /// Sound clue for Sin
+  ///
+  /// In en, this message translates to:
+  /// **'Light, crisp \'s\' as in \'sun\'.'**
+  String get elifbaSoundSin;
+
+  /// Sound clue for Shin
+  ///
+  /// In en, this message translates to:
+  /// **'Soft \'sh\' sound as in \'shine\'.'**
+  String get elifbaSoundShin;
+
+  /// Sound clue for Sad
+  ///
+  /// In en, this message translates to:
+  /// **'Heavy, full-mouthed \'s\' with the back of the tongue raised.'**
+  String get elifbaSoundSad;
+
+  /// Sound clue for Dad
+  ///
+  /// In en, this message translates to:
+  /// **'Deep, heavy \'d\' articulated from the side edge of the tongue.'**
+  String get elifbaSoundDad;
+
+  /// Sound clue for Tta
+  ///
+  /// In en, this message translates to:
+  /// **'Heavy, emphatic \'t\' with a full-mouth resonance.'**
+  String get elifbaSoundTta;
+
+  /// Sound clue for Zza
+  ///
+  /// In en, this message translates to:
+  /// **'Heavy, interdental \'z\' with the tongue tip at the upper teeth.'**
+  String get elifbaSoundZza;
+
+  /// Sound clue for Ayn
+  ///
+  /// In en, this message translates to:
+  /// **'Deep voiced throat sound from the middle of the throat.'**
+  String get elifbaSoundAyn;
+
+  /// Sound clue for Ghayn
+  ///
+  /// In en, this message translates to:
+  /// **'Heavy voiced throat sound similar to a gentle French \'r\'.'**
+  String get elifbaSoundGhayn;
+
+  /// Sound clue for Fa
+  ///
+  /// In en, this message translates to:
+  /// **'Clear \'f\' from upper front teeth touching the lower lip.'**
+  String get elifbaSoundFa;
+
+  /// Sound clue for Qaf
+  ///
+  /// In en, this message translates to:
+  /// **'Deep, heavy \'q\' from the very back of the tongue.'**
+  String get elifbaSoundQaf;
+
+  /// Sound clue for Kaf
+  ///
+  /// In en, this message translates to:
+  /// **'Light, crisp \'k\' as in \'key\', forward of Qaf.'**
+  String get elifbaSoundKaf;
+
+  /// Sound clue for Lam
+  ///
+  /// In en, this message translates to:
+  /// **'Clear \'l\' sound from the front edge of the tongue.'**
+  String get elifbaSoundLam;
+
+  /// Sound clue for Mim
+  ///
+  /// In en, this message translates to:
+  /// **'Clear \'m\' formed by gently closing both lips.'**
+  String get elifbaSoundMim;
+
+  /// Sound clue for Nun
+  ///
+  /// In en, this message translates to:
+  /// **'Clear \'n\' from the tongue tip against the upper gum ridge.'**
+  String get elifbaSoundNun;
+
+  /// Sound clue for Hah
+  ///
+  /// In en, this message translates to:
+  /// **'Gentle, airy \'h\' as in \'hello\', from the lower throat.'**
+  String get elifbaSoundHah;
+
+  /// Sound clue for Waw
+  ///
+  /// In en, this message translates to:
+  /// **'Rounded \'w\' formed by rounding the lips forward.'**
+  String get elifbaSoundWaw;
+
+  /// Sound clue for Ya
+  ///
+  /// In en, this message translates to:
+  /// **'Clear \'y\' as in \'yes\' from the middle of the tongue.'**
+  String get elifbaSoundYa;
+
+  /// Comparison group title for ba/ta/tha
+  ///
+  /// In en, this message translates to:
+  /// **'Ba · Ta · Tha (ب ت ث)'**
+  String get elifbaGroupBaTaTha;
+
+  /// Comparison group description for ba/ta/tha
+  ///
+  /// In en, this message translates to:
+  /// **'Same shallow bowl shape: 1 dot below (ب), 2 dots above (ت), 3 dots above (ث).'**
+  String get elifbaGroupBaTaThaDesc;
+
+  /// Comparison group title for jim/ha/kha
+  ///
+  /// In en, this message translates to:
+  /// **'Jim · Ha · Kha (ج ح خ)'**
+  String get elifbaGroupJimHaKha;
+
+  /// Comparison group description for jim/ha/kha
+  ///
+  /// In en, this message translates to:
+  /// **'Same curved hook: 1 dot inside (ج), no dot (ح), 1 dot above (خ).'**
+  String get elifbaGroupJimHaKhaDesc;
+
+  /// Comparison group title for dal/dhal
+  ///
+  /// In en, this message translates to:
+  /// **'Dal · Dhal (د ذ)'**
+  String get elifbaGroupDalDhal;
+
+  /// Comparison group description for dal/dhal
+  ///
+  /// In en, this message translates to:
+  /// **'No dot is Dal (د); 1 dot above is soft interdental Dhal (ذ).'**
+  String get elifbaGroupDalDhalDesc;
+
+  /// Comparison group title for ra/zay
+  ///
+  /// In en, this message translates to:
+  /// **'Ra · Zay (ر ز)'**
+  String get elifbaGroupRaZay;
+
+  /// Comparison group description for ra/zay
+  ///
+  /// In en, this message translates to:
+  /// **'Longer descending curve: no dot is Ra (ر), 1 dot above is Zay (ز).'**
+  String get elifbaGroupRaZayDesc;
+
+  /// Comparison group title for sin/shin
+  ///
+  /// In en, this message translates to:
+  /// **'Sin · Shin (س ش)'**
+  String get elifbaGroupSinShin;
+
+  /// Comparison group description for sin/shin
+  ///
+  /// In en, this message translates to:
+  /// **'Three teeth: plain is Sin (س); 3 dots above is Shin (ش).'**
+  String get elifbaGroupSinShinDesc;
+
+  /// Comparison group title for sad/dad
+  ///
+  /// In en, this message translates to:
+  /// **'Sad · Dad (ص ض)'**
+  String get elifbaGroupSadDad;
+
+  /// Comparison group description for sad/dad
+  ///
+  /// In en, this message translates to:
+  /// **'Rounded loop with tail: plain is Sad (ص); 1 dot above is Dad (ض).'**
+  String get elifbaGroupSadDadDesc;
+
+  /// Comparison group title for tta/zza
+  ///
+  /// In en, this message translates to:
+  /// **'Ta · Za (ط ظ)'**
+  String get elifbaGroupTtaZza;
+
+  /// Comparison group description for tta/zza
+  ///
+  /// In en, this message translates to:
+  /// **'Loop with tall vertical stem: plain is heavy Ta (ط); 1 dot is heavy Za (ظ).'**
+  String get elifbaGroupTtaZzaDesc;
+
+  /// Comparison group title for ayn/ghayn
+  ///
+  /// In en, this message translates to:
+  /// **'Ayn · Ghayn (ع غ)'**
+  String get elifbaGroupAynGhayn;
+
+  /// Comparison group description for ayn/ghayn
+  ///
+  /// In en, this message translates to:
+  /// **'Open upper curve: plain is Ayn (ع); 1 dot above is Ghayn (غ).'**
+  String get elifbaGroupAynGhaynDesc;
+
+  /// Comparison group title for fa/qaf
+  ///
+  /// In en, this message translates to:
+  /// **'Fa · Qaf (ف ق)'**
+  String get elifbaGroupFaQaf;
+
+  /// Comparison group description for fa/qaf
+  ///
+  /// In en, this message translates to:
+  /// **'1 dot on a wide shallow line is Fa (ف); 2 dots on a deeper bowl is heavy Qaf (ق).'**
+  String get elifbaGroupFaQafDesc;
+
+  /// Articulation group title for the 7 heavy letters
+  ///
+  /// In en, this message translates to:
+  /// **'Heavy (Full-Mouth) Letters'**
+  String get elifbaArticulationHeavyTitle;
+
+  /// Articulation group description for heavy letters
+  ///
+  /// In en, this message translates to:
+  /// **'These 7 letters (خ ص ض غ ط ق ظ) are pronounced with a fuller, resonant mouth posture even when carrying short vowels.'**
+  String get elifbaArticulationHeavyDesc;
+
+  /// Articulation group title for interdental letters
+  ///
+  /// In en, this message translates to:
+  /// **'Interdental (Soft Tongue-Tip) Letters'**
+  String get elifbaArticulationInterdentalTitle;
+
+  /// Articulation group description for interdental letters
+  ///
+  /// In en, this message translates to:
+  /// **'For ث، ذ، ظ, the tip of the tongue gently touches the edge of the upper front teeth — distinct from sharp س، ز، ص.'**
+  String get elifbaArticulationInterdentalDesc;
+
+  /// Articulation group title for throat letters
+  ///
+  /// In en, this message translates to:
+  /// **'Throat Letters'**
+  String get elifbaArticulationThroatTitle;
+
+  /// Articulation group description for throat letters
+  ///
+  /// In en, this message translates to:
+  /// **'ح، ع، ه، خ، غ originate from different depths of the throat. Listening closely helps distinguish soft ه from clean ح and raspy خ.'**
+  String get elifbaArticulationThroatDesc;
+
+  /// AppBar title on ElifBa practice screen
+  ///
+  /// In en, this message translates to:
+  /// **'{module} · Practice'**
+  String elifbaPracticeScreenTitle(String module);
+
+  /// Progress counter in ElifBa practice screen
+  ///
+  /// In en, this message translates to:
+  /// **'Question {current} of {total}'**
+  String elifbaPracticeStepCount(int current, int total);
+
+  /// Practice prompt asking user to pick a letter by name
+  ///
+  /// In en, this message translates to:
+  /// **'Which Arabic letter is \'{letter}\'?'**
+  String elifbaPracticePromptByName(String letter);
+
+  /// Practice prompt matching a sound description to a letter
+  ///
+  /// In en, this message translates to:
+  /// **'Which letter matches this pronunciation clue: {sound}'**
+  String elifbaPracticePromptBySound(String sound);
+
+  /// Practice prompt identifying a letter from a contextual shape
+  ///
+  /// In en, this message translates to:
+  /// **'Which letter is written in this {position} shape?'**
+  String elifbaPracticePromptFromForm(String position);
+
+  /// Practice prompt asking to pick a non-connecting letter
+  ///
+  /// In en, this message translates to:
+  /// **'Which of these letters does NOT connect to the letter after it?'**
+  String get elifbaPracticePromptNonConnector;
+
+  /// Practice prompt asking user to read a voweled Arabic item
+  ///
+  /// In en, this message translates to:
+  /// **'How is this Arabic syllable or word read?'**
+  String get elifbaPracticePromptReadArabic;
+
+  /// Practice prompt asking user to identify a haraka/tanwin/sukun/shaddah/madd mark
+  ///
+  /// In en, this message translates to:
+  /// **'Which mark or lengthening letter appears in this word?'**
+  String get elifbaPracticePromptIdentifyMark;
+
+  /// Practice prompt asking user to combine syllables into a word
+  ///
+  /// In en, this message translates to:
+  /// **'Which word is formed when you combine these parts?'**
+  String get elifbaPracticePromptBuildWord;
+
+  /// Gentle positive feedback on correct practice answer
+  ///
+  /// In en, this message translates to:
+  /// **'Well done! That is the right match.'**
+  String get elifbaPracticeCorrectFeedback;
+
+  /// Calm non-punitive retry feedback on incorrect practice answer
+  ///
+  /// In en, this message translates to:
+  /// **'Not quite yet — take a calm look at the dots or vowel marks and try another option.'**
+  String get elifbaPracticeTryAgainFeedback;
+
+  /// Button to move to the next practice question
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get elifbaPracticeNextQuestion;
+
+  /// Button after the final practice question
+  ///
+  /// In en, this message translates to:
+  /// **'Complete Practice'**
+  String get elifbaPracticeFinishButton;
+
+  /// Heading on practice completion summary card
+  ///
+  /// In en, this message translates to:
+  /// **'Practice Completed'**
+  String get elifbaPracticeCompleteTitle;
+
+  /// Calm non-judgmental completion summary on practice screen
+  ///
+  /// In en, this message translates to:
+  /// **'You answered {correct} of {total} items on the first try. Every repetition builds calm fluency — feel free to repeat anytime.'**
+  String elifbaPracticeCompleteDesc(int correct, int total);
+
+  /// Button to replay the current module's practice
+  ///
+  /// In en, this message translates to:
+  /// **'Practice Again'**
+  String get elifbaPracticeRetryButton;
+
+  /// Button advancing from completed practice to the next module
+  ///
+  /// In en, this message translates to:
+  /// **'Next Module'**
+  String get elifbaNextModuleButton;
+
+  /// AppBar title on ElifBa sources screen
+  ///
+  /// In en, this message translates to:
+  /// **'ElifBa Scope & Sources'**
+  String get elifbaSourcesTitle;
+
+  /// Introductory paragraph on ElifBa sources screen
+  ///
+  /// In en, this message translates to:
+  /// **'IslamFull\'s ElifBa module is designed as a calm, step-by-step introductory guide from recognizing Arabic letters to reading short Qur\'anic words.'**
+  String get elifbaSourcesIntro;
+
+  /// Card title explaining original authorship of ElifBa
+  ///
+  /// In en, this message translates to:
+  /// **'Original Authoring & Scope'**
+  String get elifbaSourcesOriginalTitle;
+
+  /// Card body explaining original authoring and foundational scope
+  ///
+  /// In en, this message translates to:
+  /// **'All lesson explanations, interactive practice items, layouts, and illustrations in this module were authored originally for IslamFull. No text, graphics, or recordings were copied from external publications. Advanced tajwid rules are intentionally outside this beginner module.'**
+  String get elifbaSourcesOriginalDesc;
+
+  /// Card title listing official educational references
+  ///
+  /// In en, this message translates to:
+  /// **'Pedagogical References Consulted'**
+  String get elifbaSourcesReferenceTitle;
+
+  /// Description of verified educational references
+  ///
+  /// In en, this message translates to:
+  /// **'The gradual lesson sequence (28 letters, Lam-Alif note, positional shapes, harakat, tanwin, sukun, shaddah, natural madd, and short word reading) was verified against publicly accessible Qur\'an education curricula of the Presidency of Religious Affairs of Türkiye (Diyanet İşleri Başkanlığı).'**
+  String get elifbaSourcesReferenceDesc;
+
+  /// External link label to kuran.diyanet.gov.tr/elifba
+  ///
+  /// In en, this message translates to:
+  /// **'Diyanet Elif-Ba Learning Portal'**
+  String get elifbaSourcesDiyanetPortalLink;
+
+  /// External link label to Diyanet Education Services ElifBa PDF
+  ///
+  /// In en, this message translates to:
+  /// **'Diyanet — Elif-Bâ Kur\'an Öğreniyorum (PDF)'**
+  String get elifbaSourcesDiyanetPdfLink;
+
+  /// External link label to Diyanet Digital library ElifBa reference
+  ///
+  /// In en, this message translates to:
+  /// **'Diyanet Dijital — Tecvidli Kur\'an-ı Kerim Elif-Bâ\'sı'**
+  String get elifbaSourcesDiyanetDigitalLink;
+
+  /// Card title explaining audio policy in ElifBa v1
+  ///
+  /// In en, this message translates to:
+  /// **'Audio Policy (Audio-Ready Architecture)'**
+  String get elifbaSourcesAudioTitle;
+
+  /// Card body explaining audio policy and future-ready design
+  ///
+  /// In en, this message translates to:
+  /// **'To uphold recitation accuracy and copyright compliance, this first version does not include synthetic TTS or unverified third-party recordings. The data model includes dedicated audio slots so licensed, verified studio recitations can be added cleanly in a future update.'**
+  String get elifbaSourcesAudioDesc;
 }
 
 class _AppLocalizationsDelegate

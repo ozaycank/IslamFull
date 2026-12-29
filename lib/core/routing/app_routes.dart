@@ -1,3 +1,5 @@
+import '../../features/elifba/domain/elifba_models.dart';
+
 class AppRoutes {
   AppRoutes._();
 
@@ -31,6 +33,27 @@ class AppRoutes {
   static const String tasbih = '/tasbih';
   static const String infoCenter = '/info-center';
   static const String wuduGuide = '/wudu-guide';
+
+  // ElifBa learning module.
+  static const String elifba = '/elifba';
+  static const String elifbaSources = '/elifba/sources';
+  static const String elifbaLesson = '/elifba/lesson/:moduleId';
+  static const String elifbaPractice = '/elifba/practice/:moduleId';
+
+  static String elifbaLessonPath(
+    ElifbaModuleId moduleId, {
+    String? lessonId,
+  }) {
+    final base = '/elifba/lesson/${moduleId.name}';
+    if (lessonId != null && lessonId.trim().isNotEmpty) {
+      return '$base?lesson=${Uri.encodeQueryComponent(lessonId.trim())}';
+    }
+    return base;
+  }
+
+  static String elifbaPracticePath(ElifbaModuleId moduleId) {
+    return '/elifba/practice/${moduleId.name}';
+  }
 
   // Guidance.
   static const String newMuslimJourney = '/new-muslim-journey';

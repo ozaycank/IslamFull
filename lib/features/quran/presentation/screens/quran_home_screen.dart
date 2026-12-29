@@ -6,6 +6,7 @@ import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/privacy/religious_progress_consent_provider.dart';
 import '../../../../core/routing/app_routes.dart';
 import '../../../../shared/design_system/tokens/app_spacing.dart';
+import '../../../../shared/widgets/app_card.dart';
 import '../../../../shared/widgets/error_state_widget.dart';
 import '../../application/providers/quran_progress_provider.dart';
 import '../../application/providers/quran_provider.dart';
@@ -48,6 +49,12 @@ class QuranHomeScreen extends ConsumerWidget {
           l10n.quranTitle,
         ),
         actions: [
+          IconButton(
+            key: const ValueKey('quranElifbaAction'),
+            icon: const Icon(Icons.school_outlined),
+            tooltip: l10n.elifbaTitle,
+            onPressed: () => context.push(AppRoutes.elifba),
+          ),
           IconButton(
             icon: const Icon(
               Icons.bookmarks,
@@ -111,6 +118,61 @@ class QuranHomeScreen extends ConsumerWidget {
                     ),
                   ),
                 ),
+                if (!hasActiveSearch &&
+                    !state.isLoading &&
+                    state.failure == null &&
+                    state.surahs.isNotEmpty)
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(
+                      AppSpacing.lg,
+                      0,
+                      AppSpacing.lg,
+                      AppSpacing.md,
+                    ),
+                    child: AppCard(
+                      key: const ValueKey('quranElifbaEntryCard'),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: AppSpacing.md,
+                        vertical: AppSpacing.sm,
+                      ),
+                      backgroundColor:
+                          colorScheme.primaryContainer.withValues(alpha: 0.35),
+                      onTap: () => context.push(AppRoutes.elifba),
+                      child: Row(
+                        children: [
+                          Icon(
+                            Icons.school_outlined,
+                            color: colorScheme.primary,
+                            size: 22,
+                          ),
+                          const SizedBox(width: AppSpacing.md),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  l10n.elifbaQuranEntryTitle,
+                                  style: context.textTheme.titleSmall?.copyWith(
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                                Text(
+                                  l10n.elifbaQuranEntrySubtitle,
+                                  style: context.textTheme.bodySmall?.copyWith(
+                                    color: colorScheme.onSurfaceVariant,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          Icon(
+                            Icons.chevron_right,
+                            color: colorScheme.onSurfaceVariant,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
                 if (!hasActiveSearch &&
                     consentGranted &&
                     progressState.lastRead != null &&
