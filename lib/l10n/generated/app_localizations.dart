@@ -6159,6 +6159,493 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'To uphold recitation accuracy and copyright compliance, this first version does not include synthetic TTS or unverified third-party recordings. The data model includes dedicated audio slots so licensed, verified studio recitations can be added cleanly in a future update.'**
   String get elifbaSourcesAudioDesc;
+
+  /// Skip onboarding button
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get onboardingSkip;
+
+  /// Advance to the next onboarding step
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get onboardingNext;
+
+  /// Return to the previous onboarding step
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get onboardingBack;
+
+  /// Finish onboarding and open the home screen
+  ///
+  /// In en, this message translates to:
+  /// **'Start Using IslamFull'**
+  String get onboardingStart;
+
+  /// Current onboarding step progress indicator
+  ///
+  /// In en, this message translates to:
+  /// **'Step {current} of {total}'**
+  String onboardingStepProgress(int current, int total);
+
+  /// Welcome headline on the first onboarding step
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to IslamFull'**
+  String get onboardingWelcomeTitle;
+
+  /// Welcome summary on the first onboarding step
+  ///
+  /// In en, this message translates to:
+  /// **'Prayer times, the Quran, Qibla, worship tracking, and ElifBa — calm, ad-free, and offline-first.'**
+  String get onboardingWelcomeSubtitle;
+
+  /// Language picker prompt during onboarding
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your preferred language'**
+  String get onboardingLanguagePrompt;
+
+  /// Location step title during onboarding
+  ///
+  /// In en, this message translates to:
+  /// **'Set Your Prayer Location'**
+  String get onboardingLocationTitle;
+
+  /// Location step description during onboarding
+  ///
+  /// In en, this message translates to:
+  /// **'Used locally on your device to calculate accurate prayer times and Qibla direction. Use GPS, choose a city offline, or enter coordinates manually.'**
+  String get onboardingLocationDesc;
+
+  /// Button to request GPS device location during onboarding
+  ///
+  /// In en, this message translates to:
+  /// **'Use Device Location'**
+  String get onboardingUseDeviceLocation;
+
+  /// Label above offline preset city chips during onboarding
+  ///
+  /// In en, this message translates to:
+  /// **'Or pick a city offline'**
+  String get onboardingQuickCitiesLabel;
+
+  /// Confirmation badge showing the selected prayer location
+  ///
+  /// In en, this message translates to:
+  /// **'Selected: {location}'**
+  String onboardingLocationSelected(String location);
+
+  /// Preset city chip label for Istanbul
+  ///
+  /// In en, this message translates to:
+  /// **'Istanbul'**
+  String get onboardingCityIstanbul;
+
+  /// Preset city chip label for Ankara
+  ///
+  /// In en, this message translates to:
+  /// **'Ankara'**
+  String get onboardingCityAnkara;
+
+  /// Preset city chip label for Izmir
+  ///
+  /// In en, this message translates to:
+  /// **'Izmir'**
+  String get onboardingCityIzmir;
+
+  /// Preset city chip label for Makkah
+  ///
+  /// In en, this message translates to:
+  /// **'Makkah'**
+  String get onboardingCityMakkah;
+
+  /// Preset city chip label for Madinah
+  ///
+  /// In en, this message translates to:
+  /// **'Madinah'**
+  String get onboardingCityMadinah;
+
+  /// Preset city chip label for London
+  ///
+  /// In en, this message translates to:
+  /// **'London'**
+  String get onboardingCityLondon;
+
+  /// Privacy step title during onboarding
+  ///
+  /// In en, this message translates to:
+  /// **'Your Privacy Comes First'**
+  String get onboardingPrivacyTitle;
+
+  /// Privacy step description during onboarding
+  ///
+  /// In en, this message translates to:
+  /// **'IslamFull requires no account, contains no ads or trackers, and keeps your records on your device. You may optionally allow local saving for worship tracking, Quran bookmarks, last-read position, and ElifBa progress.'**
+  String get onboardingPrivacyDesc;
+
+  /// Opt-in button to grant religious progress consent during onboarding
+  ///
+  /// In en, this message translates to:
+  /// **'Allow Optional Local Saving'**
+  String get onboardingPrivacyAllow;
+
+  /// Status message shown once consent is enabled during onboarding
+  ///
+  /// In en, this message translates to:
+  /// **'Local progress saving enabled'**
+  String get onboardingPrivacyAllowed;
+
+  /// Reassurance note that optional progress saving is never mandatory
+  ///
+  /// In en, this message translates to:
+  /// **'You can skip this and still read the Quran, study ElifBa, use Qibla, and view prayer times.'**
+  String get onboardingPrivacySkipNote;
+
+  /// Notifications step title during onboarding
+  ///
+  /// In en, this message translates to:
+  /// **'Gentle Local Reminders'**
+  String get onboardingNotificationsTitle;
+
+  /// Notifications step description during onboarding
+  ///
+  /// In en, this message translates to:
+  /// **'Optionally enable local notifications on your device for prayer times and the Verse of the Day. You can customize or turn them off anytime in Settings.'**
+  String get onboardingNotificationsDesc;
+
+  /// Button to opt in to local notifications during onboarding
+  ///
+  /// In en, this message translates to:
+  /// **'Enable Local Notifications'**
+  String get onboardingEnableNotifications;
+
+  /// Confirmation text once local notifications are enabled during onboarding
+  ///
+  /// In en, this message translates to:
+  /// **'Local notifications enabled'**
+  String get onboardingNotificationsEnabled;
+
+  /// Search filter tab for surahs
+  ///
+  /// In en, this message translates to:
+  /// **'Surahs'**
+  String get quranSearchTabSurahs;
+
+  /// Search filter tab for full-text Quran verses
+  ///
+  /// In en, this message translates to:
+  /// **'Verses'**
+  String get quranSearchTabVerses;
+
+  /// Hint displayed before searching Quran verses
+  ///
+  /// In en, this message translates to:
+  /// **'Type at least 2 characters to search across all 6,236 verses, or enter a reference like 2:255.'**
+  String get quranSearchVersesMinChars;
+
+  /// Empty state when verse search yields no matches
+  ///
+  /// In en, this message translates to:
+  /// **'No matching verses found.'**
+  String get quranSearchNoVersesFound;
+
+  /// Direct jump banner for a surah:ayah reference query
+  ///
+  /// In en, this message translates to:
+  /// **'Go to {surahName} ({surahNumber}:{ayahNumber})'**
+  String quranSearchJumpToReference(
+      String surahName, int surahNumber, int ayahNumber);
+
+  /// Number of matching Quran verses
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 matching verse} other{{count} matching verses}}'**
+  String quranSearchResultsCount(int count);
+
+  /// Caption when Quran verse search results are capped
+  ///
+  /// In en, this message translates to:
+  /// **'Showing top {shown} of {total} matches'**
+  String quranSearchShowingTop(int shown, int total);
+
+  /// Tooltip for clearing the search text field
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get quranClearSearch;
+
+  /// Tooltip for copying an ayah to clipboard
+  ///
+  /// In en, this message translates to:
+  /// **'Copy verse'**
+  String get quranCopyAyah;
+
+  /// SnackBar feedback when an ayah is copied
+  ///
+  /// In en, this message translates to:
+  /// **'Verse copied to clipboard'**
+  String get quranAyahCopied;
+
+  /// Tooltip and dialog title for jumping to a specific ayah
+  ///
+  /// In en, this message translates to:
+  /// **'Go to Ayah'**
+  String get quranJumpToAyah;
+
+  /// Text field hint inside the Go to Ayah dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Enter ayah number (1–{maxAyah})'**
+  String quranJumpToAyahHint(int maxAyah);
+
+  /// Validation error inside the Go to Ayah dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a number between 1 and {maxAyah}.'**
+  String quranJumpToAyahInvalid(int maxAyah);
+
+  /// Confirm button inside the Go to Ayah dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Go'**
+  String get quranJumpGo;
+
+  /// Footer button to open the previous surah
+  ///
+  /// In en, this message translates to:
+  /// **'Previous Surah'**
+  String get quranPreviousSurah;
+
+  /// Footer button to open the next surah
+  ///
+  /// In en, this message translates to:
+  /// **'Next Surah'**
+  String get quranNextSurah;
+
+  /// Label for adjusting Quran translation text size
+  ///
+  /// In en, this message translates to:
+  /// **'Translation Size'**
+  String get quranTranslationTextSize;
+
+  /// Search input hint on the Duas screen
+  ///
+  /// In en, this message translates to:
+  /// **'Search duas by title or meaning...'**
+  String get duasSearchHint;
+
+  /// Filter chip showing all dua categories
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get duasCategoryAll;
+
+  /// Section title and filter label for Quranic Rabbana duas
+  ///
+  /// In en, this message translates to:
+  /// **'Quranic Duas (Rabbana)'**
+  String get duasQuranicSection;
+
+  /// Empty state when dua search finds no matches
+  ///
+  /// In en, this message translates to:
+  /// **'No matching duas found.'**
+  String get duasNoResults;
+
+  /// Button label/tooltip to copy a dua
+  ///
+  /// In en, this message translates to:
+  /// **'Copy dua'**
+  String get duaCopyAction;
+
+  /// SnackBar feedback when a dua is copied
+  ///
+  /// In en, this message translates to:
+  /// **'Dua copied to clipboard'**
+  String get duaCopied;
+
+  /// Title for Rabbana dua from Al-Baqarah 2:201
+  ///
+  /// In en, this message translates to:
+  /// **'Goodness in Both Worlds'**
+  String get duaRabbanaGoodnessTitle;
+
+  /// Context for Al-Baqarah 2:201 Rabbana dua
+  ///
+  /// In en, this message translates to:
+  /// **'A comprehensive Quranic supplication for well-being in this world and the Hereafter.'**
+  String get duaRabbanaGoodnessWhen;
+
+  /// Arabic text of Al-Baqarah 2:201 Rabbana dua
+  ///
+  /// In en, this message translates to:
+  /// **'رَبَّنَآ ءَاتِنَا فِى ٱلدُّنْيَا حَسَنَةًۭ وَفِى ٱلْءَاخِرَةِ حَسَنَةًۭ وَقِنَا عَذَابَ ٱلنَّارِ'**
+  String get duaRabbanaGoodnessArabic;
+
+  /// Transliteration of Al-Baqarah 2:201 Rabbana dua
+  ///
+  /// In en, this message translates to:
+  /// **'Rabbana atina fid-dunya hasanatan wa fil-akhirati hasanatan wa qina \'adhaban-nar.'**
+  String get duaRabbanaGoodnessTransliteration;
+
+  /// Meaning of Al-Baqarah 2:201 Rabbana dua
+  ///
+  /// In en, this message translates to:
+  /// **'Our Lord, give us good in this world and good in the Hereafter, and protect us from the punishment of the Fire.'**
+  String get duaRabbanaGoodnessMeaning;
+
+  /// Source reference for Al-Baqarah 2:201
+  ///
+  /// In en, this message translates to:
+  /// **'Quran, Al-Baqarah 2:201'**
+  String get duaRabbanaGoodnessSource;
+
+  /// Title for Rabbana dua from Ali 'Imran 3:8
+  ///
+  /// In en, this message translates to:
+  /// **'Steadfastness of the Heart'**
+  String get duaRabbanaSteadfastTitle;
+
+  /// Context for Ali 'Imran 3:8 Rabbana dua
+  ///
+  /// In en, this message translates to:
+  /// **'Asking Allah to keep the heart firm upon guidance and grant mercy.'**
+  String get duaRabbanaSteadfastWhen;
+
+  /// Arabic text of Ali 'Imran 3:8 Rabbana dua
+  ///
+  /// In en, this message translates to:
+  /// **'رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِن لَّدُنكَ رَحْمَةً ۚ إِنَّكَ أَنتَ ٱلْوَهَّابُ'**
+  String get duaRabbanaSteadfastArabic;
+
+  /// Transliteration of Ali 'Imran 3:8 Rabbana dua
+  ///
+  /// In en, this message translates to:
+  /// **'Rabbana la tuzigh qulubana ba\'da idh hadaytana wa hab lana min ladunka rahmah, innaka antal-Wahhab.'**
+  String get duaRabbanaSteadfastTransliteration;
+
+  /// Meaning of Ali 'Imran 3:8 Rabbana dua
+  ///
+  /// In en, this message translates to:
+  /// **'Our Lord, do not let our hearts deviate after You have guided us, and grant us Your mercy; for You are the Munificent Bestower.'**
+  String get duaRabbanaSteadfastMeaning;
+
+  /// Source reference for Ali 'Imran 3:8
+  ///
+  /// In en, this message translates to:
+  /// **'Quran, Ali \'Imran 3:8'**
+  String get duaRabbanaSteadfastSource;
+
+  /// Title for Rabbana dua from Ibrahim 14:40
+  ///
+  /// In en, this message translates to:
+  /// **'Steadfastness in Prayer'**
+  String get duaRabbanaPrayerTitle;
+
+  /// Context for Ibrahim 14:40 Rabbana dua
+  ///
+  /// In en, this message translates to:
+  /// **'Prophet Ibrahim\'s supplication for steadfastness in prayer for oneself and one\'s family.'**
+  String get duaRabbanaPrayerWhen;
+
+  /// Arabic text of Ibrahim 14:40 Rabbana dua
+  ///
+  /// In en, this message translates to:
+  /// **'رَبِّ ٱجْعَلْنِى مُقِيمَ ٱلصَّلَوٰةِ وَمِن ذُرِّيَّتِى ۚ رَبَّنَا وَتَقَبَّلْ دُعَآءِ'**
+  String get duaRabbanaPrayerArabic;
+
+  /// Transliteration of Ibrahim 14:40 Rabbana dua
+  ///
+  /// In en, this message translates to:
+  /// **'Rabbij-\'alni muqimas-salati wa min dhurriyyati, rabbana wa taqabbal du\'a.'**
+  String get duaRabbanaPrayerTransliteration;
+
+  /// Meaning of Ibrahim 14:40 Rabbana dua
+  ///
+  /// In en, this message translates to:
+  /// **'My Lord, make me steadfast in prayer and likewise some of my offspring. Our Lord, accept my supplication.'**
+  String get duaRabbanaPrayerMeaning;
+
+  /// Source reference for Ibrahim 14:40
+  ///
+  /// In en, this message translates to:
+  /// **'Quran, Ibrahim 14:40'**
+  String get duaRabbanaPrayerSource;
+
+  /// Title for Quranic dua from Ta-Ha 20:114
+  ///
+  /// In en, this message translates to:
+  /// **'Seeking Beneficial Knowledge'**
+  String get duaRabbanaKnowledgeTitle;
+
+  /// Context for Ta-Ha 20:114 dua
+  ///
+  /// In en, this message translates to:
+  /// **'Before studying, reading the Quran, or seeking beneficial knowledge.'**
+  String get duaRabbanaKnowledgeWhen;
+
+  /// Arabic text of Ta-Ha 20:114 dua
+  ///
+  /// In en, this message translates to:
+  /// **'رَّبِّ زِدْنِى عِلْمًۭا'**
+  String get duaRabbanaKnowledgeArabic;
+
+  /// Transliteration of Ta-Ha 20:114 dua
+  ///
+  /// In en, this message translates to:
+  /// **'Rabbi zidni \'ilma.'**
+  String get duaRabbanaKnowledgeTransliteration;
+
+  /// Meaning of Ta-Ha 20:114 dua
+  ///
+  /// In en, this message translates to:
+  /// **'My Lord, increase me in knowledge.'**
+  String get duaRabbanaKnowledgeMeaning;
+
+  /// Source reference for Ta-Ha 20:114
+  ///
+  /// In en, this message translates to:
+  /// **'Quran, Ta-Ha 20:114'**
+  String get duaRabbanaKnowledgeSource;
+
+  /// Title for Rabbana dua from Al-Furqan 25:74
+  ///
+  /// In en, this message translates to:
+  /// **'Blessing for Family & Loved Ones'**
+  String get duaRabbanaFamilyTitle;
+
+  /// Context for Al-Furqan 25:74 Rabbana dua
+  ///
+  /// In en, this message translates to:
+  /// **'Praying for peace, joy, and righteousness in one\'s family.'**
+  String get duaRabbanaFamilyWhen;
+
+  /// Arabic text of Al-Furqan 25:74 Rabbana dua
+  ///
+  /// In en, this message translates to:
+  /// **'رَبَّنَا هَبْ لَنَا مِنْ أَزْوَٰجِنَا وَذُرِّيَّٰتِنَا قُرَّةَ أَعْيُنٍۢ وَٱجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا'**
+  String get duaRabbanaFamilyArabic;
+
+  /// Transliteration of Al-Furqan 25:74 Rabbana dua
+  ///
+  /// In en, this message translates to:
+  /// **'Rabbana hab lana min azwajina wa dhurriyyatina qurrata a\'yunin waj-\'alna lil-muttaqina imama.'**
+  String get duaRabbanaFamilyTransliteration;
+
+  /// Meaning of Al-Furqan 25:74 Rabbana dua
+  ///
+  /// In en, this message translates to:
+  /// **'Our Lord, let our spouses and children be a source of joy for us, and make us good examples for the righteous.'**
+  String get duaRabbanaFamilyMeaning;
+
+  /// Source reference for Al-Furqan 25:74
+  ///
+  /// In en, this message translates to:
+  /// **'Quran, Al-Furqan 25:74'**
+  String get duaRabbanaFamilySource;
 }
 
 class _AppLocalizationsDelegate

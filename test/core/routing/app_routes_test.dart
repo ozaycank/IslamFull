@@ -8,6 +8,7 @@ void main() {
     () {
       const routes = [
         AppRoutes.splash,
+        AppRoutes.onboarding,
         AppRoutes.home,
         AppRoutes.prayer,
         AppRoutes.quran,

@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:scrollable_positioned_list/scrollable_positioned_list.dart';
@@ -10,11 +11,15 @@ import '../../../../core/di/injection_container.dart';
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/privacy/religious_progress_consent_provider.dart';
 import '../../../../core/routing/app_routes.dart';
+import '../../../../shared/design_system/tokens/app_spacing.dart';
 import '../../../../shared/widgets/error_state_widget.dart';
 import '../../application/providers/quran_bookmark_provider.dart';
 import '../../application/providers/quran_progress_provider.dart';
+import '../../application/providers/quran_reader_settings_provider.dart';
 import '../../application/providers/quran_translation_provider.dart';
+import '../../domain/entities/ayah.dart';
 import '../../domain/entities/quran_reading_progress.dart';
+import '../../domain/entities/quran_translation.dart';
 import '../../domain/entities/surah.dart';
 import '../../domain/repositories/quran_repository.dart';
 import '../constants/quran_reader_typography.dart';
@@ -189,6 +194,7 @@ class _SurahDetailScreenState extends ConsumerState<SurahDetailScreen> {
     // index 0 = surah header
     // index 1 = bismillah when applicable
     // remaining indexes = ayahs
+    // last index = previous/next surah navigation footer
     //
     // Without Bismillah:
     // ayah 1 -> index 1
@@ -241,6 +247,85 @@ class _SurahDetailScreenState extends ConsumerState<SurahDetailScreen> {
     );
   }
 
+  static int? _parseAyahNumberInput(String raw) {
+    final buffer = StringBuffer();
+    for (final codeUnit in raw.trim().codeUnits) {
+      if (codeUnit >= 0x0660 && codeUnit <= 0x0669) {
+        buffer.writeCharCode(0x30 + (codeUnit - 0x0660));
+      } else if (codeUnit >= 0x06F0 && codeUnit <= 0x06F9) {
+        buffer.writeCharCode(0x30 + (codeUnit - 0x06F0));
+      } else {
+        buffer.writeCharCode(codeUnit);
+      }
+    }
+    return int.tryParse(buffer.toString());
+  }
+
+  Future<void> _showJumpToAyahDialog(int maxAyah) async {
+    final selectedAyah = await showDialog<int>(
+      context: context,
+      builder: (_) => _JumpToAyahDialog(
+        maxAyah: maxAyah,
+        parseInput: _parseAyahNumberInput,
+      ),
+    );
+
+    if (selectedAyah == null || !mounted) {
+      return;
+    }
+
+    final showBismillah = widget.surahNumber != 1 && widget.surahNumber != 9;
+    final targetIndex = selectedAyah + (showBismillah ? 1 : 0);
+    if (_itemScrollController.isAttached) {
+      unawaited(
+        _itemScrollController.scrollTo(
+          index: targetIndex,
+          duration: const Duration(milliseconds: 300),
+          curve: Curves.easeOutCubic,
+        ),
+      );
+    }
+  }
+
+  Future<void> _copyAyah({
+    required Ayah ayah,
+    required QuranTranslation? translation,
+    required String surahName,
+  }) async {
+    final l10n = context.l10n;
+    final showTranslation =
+        ref.read(quranReaderSettingsNotifierProvider).settings.showTranslation &&
+            Localizations.localeOf(context).languageCode != 'ar';
+
+    final buffer = StringBuffer(QuranAyahView.cleanAyahText(ayah));
+    if (showTranslation &&
+        translation != null &&
+        translation.text.trim().isNotEmpty) {
+      buffer
+        ..writeln()
+        ..writeln()
+        ..write(translation.text.trim());
+    }
+    buffer
+      ..writeln()
+      ..writeln()
+      ..write('— $surahName (${widget.surahNumber}:${ayah.numberInSurah})');
+
+    await Clipboard.setData(ClipboardData(text: buffer.toString()));
+
+    if (!mounted) {
+      return;
+    }
+
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Text(l10n.quranAyahCopied),
+        ),
+      );
+  }
+
   @override
   Widget build(
     BuildContext context,
@@ -281,8 +366,10 @@ class _SurahDetailScreenState extends ConsumerState<SurahDetailScreen> {
     final ayahs = _surah!.ayahs ?? [];
 
     final showBismillah = widget.surahNumber != 1 && widget.surahNumber != 9;
+    final hasFooter = ayahs.isNotEmpty;
 
-    final totalItems = 1 + (showBismillah ? 1 : 0) + ayahs.length;
+    final totalItems =
+        1 + (showBismillah ? 1 : 0) + ayahs.length + (hasFooter ? 1 : 0);
 
     final bookmarkState = ref.watch(
       quranBookmarkNotifierProvider,
@@ -301,17 +388,25 @@ class _SurahDetailScreenState extends ConsumerState<SurahDetailScreen> {
 
     final translationsMap = translationAsyncValue.valueOrNull ?? {};
     final translationIsLoading = translationAsyncValue.isLoading;
+
+    final surahDisplayName = l10n.localeName.startsWith('ar')
+        ? _surah!.nameArabic
+        : l10n.localeName == 'tr'
+            ? _surah!.nameTurkish
+            : _surah!.nameTransliteration;
+
     return Scaffold(
       appBar: AppBar(
-        title: Text(
-          l10n.localeName.startsWith('ar')
-              ? _surah!.nameArabic
-              : l10n.localeName == 'tr'
-                  ? _surah!.nameTurkish
-                  : _surah!.nameTransliteration,
-        ),
+        title: Text(surahDisplayName),
         centerTitle: true,
         actions: [
+          if (ayahs.isNotEmpty)
+            IconButton(
+              key: const ValueKey('quranJumpToAyahButton'),
+              icon: const Icon(Icons.format_list_numbered_rounded),
+              tooltip: l10n.quranJumpToAyah,
+              onPressed: () => _showJumpToAyahDialog(ayahs.length),
+            ),
           IconButton(
             icon: const Icon(
               Icons.format_size,
@@ -359,6 +454,17 @@ class _SurahDetailScreenState extends ConsumerState<SurahDetailScreen> {
                   );
                 }
 
+                if (hasFooter && index == totalItems - 1) {
+                  return _SurahNavigationFooter(
+                    surahNumber: widget.surahNumber,
+                    onNavigateToSurah: (targetSurah) {
+                      context.pushReplacement(
+                        '${AppRoutes.quran}/surah/$targetSurah',
+                      );
+                    },
+                  );
+                }
+
                 final ayahIndex = index - 1 - (showBismillah ? 1 : 0);
 
                 final ayah = ayahs[ayahIndex];
@@ -387,6 +493,11 @@ class _SurahDetailScreenState extends ConsumerState<SurahDetailScreen> {
                     isBookmarked: isBookmarked,
                     translation: ayahTranslation,
                     translationIsLoading: translationIsLoading,
+                    onCopy: () => _copyAyah(
+                      ayah: ayah,
+                      translation: ayahTranslation,
+                      surahName: surahDisplayName,
+                    ),
                     onBookmarkToggle: () {
                       if (!ref.read(religiousProgressConsentProvider).granted) {
                         // Capture the router while this ayah widget is active.
@@ -427,6 +538,124 @@ class _SurahDetailScreenState extends ConsumerState<SurahDetailScreen> {
           ),
         ),
       ),
+    );
+  }
+}
+
+class _SurahNavigationFooter extends StatelessWidget {
+  final int surahNumber;
+  final ValueChanged<int> onNavigateToSurah;
+
+  const _SurahNavigationFooter({
+    required this.surahNumber,
+    required this.onNavigateToSurah,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final hasPrevious = surahNumber > 1;
+    final hasNext = surahNumber < 114;
+
+    if (!hasPrevious && !hasNext) {
+      return const SizedBox.shrink();
+    }
+
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(
+        AppSpacing.lg,
+        AppSpacing.md,
+        AppSpacing.lg,
+        AppSpacing.xxl,
+      ),
+      child: Wrap(
+        alignment: WrapAlignment.spaceBetween,
+        runSpacing: AppSpacing.sm,
+        spacing: AppSpacing.sm,
+        children: [
+          if (hasPrevious)
+            OutlinedButton.icon(
+              key: const ValueKey('quranPreviousSurahButton'),
+              onPressed: () => onNavigateToSurah(surahNumber - 1),
+              icon: const Icon(Icons.arrow_back_rounded, size: 18),
+              label: Text(l10n.quranPreviousSurah),
+            ),
+          if (hasNext)
+            FilledButton.tonalIcon(
+              key: const ValueKey('quranNextSurahButton'),
+              onPressed: () => onNavigateToSurah(surahNumber + 1),
+              icon: const Icon(Icons.arrow_forward_rounded, size: 18),
+              label: Text(l10n.quranNextSurah),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _JumpToAyahDialog extends StatefulWidget {
+  final int maxAyah;
+  final int? Function(String raw) parseInput;
+
+  const _JumpToAyahDialog({
+    required this.maxAyah,
+    required this.parseInput,
+  });
+
+  @override
+  State<_JumpToAyahDialog> createState() => _JumpToAyahDialogState();
+}
+
+class _JumpToAyahDialogState extends State<_JumpToAyahDialog> {
+  final TextEditingController _controller = TextEditingController();
+  String? _errorText;
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  void _submit() {
+    final l10n = context.l10n;
+    final parsed = widget.parseInput(_controller.text);
+    if (parsed == null || parsed < 1 || parsed > widget.maxAyah) {
+      setState(() {
+        _errorText = l10n.quranJumpToAyahInvalid(widget.maxAyah);
+      });
+      return;
+    }
+    Navigator.of(context).pop(parsed);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return AlertDialog(
+      title: Text(l10n.quranJumpToAyah),
+      content: TextField(
+        key: const ValueKey('quranJumpToAyahField'),
+        controller: _controller,
+        autofocus: true,
+        keyboardType: TextInputType.number,
+        textInputAction: TextInputAction.go,
+        onSubmitted: (_) => _submit(),
+        decoration: InputDecoration(
+          hintText: l10n.quranJumpToAyahHint(widget.maxAyah),
+          errorText: _errorText,
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: Text(l10n.activityCancel),
+        ),
+        FilledButton(
+          key: const ValueKey('quranJumpConfirmButton'),
+          onPressed: _submit,
+          child: Text(l10n.quranJumpGo),
+        ),
+      ],
     );
   }
 }

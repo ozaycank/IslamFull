@@ -1,18 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/constants/app_assets.dart';
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../shared/design_system/tokens/app_spacing.dart';
 import '../../application/providers/quran_reader_settings_provider.dart';
 import '../../domain/entities/ayah.dart';
 import '../../domain/entities/quran_translation.dart';
 import '../constants/quran_reader_typography.dart';
-import '../../../../core/constants/app_assets.dart';
 
 class QuranAyahView extends ConsumerWidget {
   final Ayah ayah;
   final bool isBookmarked;
   final VoidCallback onBookmarkToggle;
+  final VoidCallback? onCopy;
   final QuranTranslation? translation;
   final bool translationIsLoading;
 
@@ -21,13 +22,14 @@ class QuranAyahView extends ConsumerWidget {
     required this.ayah,
     required this.isBookmarked,
     required this.onBookmarkToggle,
+    this.onCopy,
     this.translation,
     this.translationIsLoading = false,
   });
 
   /// Cleans repetitive Bismillah text from the first Ayah
   /// for Surahs other than Al-Fatihah and At-Tawbah.
-  String _getCleanedAyahText() {
+  static String cleanAyahText(Ayah ayah) {
     final text = ayah.text;
 
     if (ayah.numberInSurah != 1) {
@@ -61,13 +63,14 @@ class QuranAyahView extends ConsumerWidget {
     );
 
     final currentFontSize = settingsState.settings.arabicFontSize;
+    final translationFontSize = settingsState.settings.translationFontSize;
 
     // Arabic readers already see the original Quran text.
     // An Arabic translation file does not exist.
     final showTranslation = settingsState.settings.showTranslation &&
         Localizations.localeOf(context).languageCode != 'ar';
 
-    final cleanedText = _getCleanedAyahText();
+    final cleanedText = cleanAyahText(ayah);
 
     return Padding(
       padding: const EdgeInsets.symmetric(
@@ -108,24 +111,41 @@ class QuranAyahView extends ConsumerWidget {
                   textDirection: TextDirection.rtl,
                 ),
               ),
-              IconButton(
-                icon: isBookmarked
-                    ? Icon(
-                        Icons.bookmark,
-                        color: colorScheme.primary,
-                        size: 32,
-                      )
-                    : Image.asset(
-                        AppAssets.bookmarkOutline,
-                        width: 32,
-                        height: 32,
-                        fit: BoxFit.contain,
-                        excludeFromSemantics: true,
+              Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  IconButton(
+                    icon: isBookmarked
+                        ? Icon(
+                            Icons.bookmark,
+                            color: colorScheme.primary,
+                            size: 32,
+                          )
+                        : Image.asset(
+                            AppAssets.bookmarkOutline,
+                            width: 32,
+                            height: 32,
+                            fit: BoxFit.contain,
+                            excludeFromSemantics: true,
+                          ),
+                    onPressed: onBookmarkToggle,
+                    tooltip: isBookmarked
+                        ? context.l10n.quranBookmarkRemove
+                        : context.l10n.quranBookmarkAdd,
+                  ),
+                  if (onCopy != null)
+                    IconButton(
+                      key: ValueKey('copyAyah_${ayah.numberInSurah}'),
+                      icon: Icon(
+                        Icons.copy_rounded,
+                        size: 20,
+                        color: colorScheme.onSurfaceVariant,
                       ),
-                onPressed: onBookmarkToggle,
-                tooltip: isBookmarked
-                    ? context.l10n.quranBookmarkRemove
-                    : context.l10n.quranBookmarkAdd,
+                      visualDensity: VisualDensity.compact,
+                      onPressed: onCopy,
+                      tooltip: context.l10n.quranCopyAyah,
+                    ),
+                ],
               ),
             ],
           ),
@@ -138,8 +158,9 @@ class QuranAyahView extends ConsumerWidget {
               Text(
                 translation!.text,
                 style: textTheme.bodyLarge?.copyWith(
+                  fontSize: translationFontSize,
                   color: colorScheme.onSurfaceVariant,
-                  height: 1.5,
+                  height: 1.55,
                 ),
                 textAlign: TextAlign.left,
                 textDirection: TextDirection.ltr,

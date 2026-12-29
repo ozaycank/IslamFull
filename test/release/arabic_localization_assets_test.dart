@@ -130,6 +130,11 @@ void main() {
         'duaAfterMealTransliteration',
         'duaTravelTransliteration',
         'duaAfterPrayerDhikrTransliteration',
+        'duaRabbanaGoodnessTransliteration',
+        'duaRabbanaSteadfastTransliteration',
+        'duaRabbanaPrayerTransliteration',
+        'duaRabbanaKnowledgeTransliteration',
+        'duaRabbanaFamilyTransliteration',
         'homeShahadaTransliteration',
       };
 
@@ -208,6 +213,15 @@ void main() {
       expect(en.homeRemaining('01:20:00'), '01:20:00 remaining');
       expect(tr.homeRemaining('01:20:00'), '01:20:00 kaldı');
       expect(ar.homeRemaining('01:20:00'), 'تبقّى 01:20:00');
+
+      expect(en.quranSearchResultsCount(1), '1 matching verse');
+      expect(en.quranSearchResultsCount(12), '12 matching verses');
+      expect(tr.quranSearchResultsCount(4), '4 eşleşen ayet');
+      expect(ar.quranSearchResultsCount(0), 'لا توجد آيات مطابقة');
+      expect(ar.quranSearchResultsCount(1), 'آية واحدة مطابقة');
+      expect(ar.quranSearchResultsCount(2), 'آيتان مطابقتان');
+      expect(ar.quranSearchResultsCount(5), '5 آيات مطابقة');
+      expect(ar.quranSearchResultsCount(15), '15 آية مطابقة');
     },
   );
 

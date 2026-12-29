@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:islamfull/core/extensions/context_extensions.dart';
 import 'package:islamfull/core/routing/app_routes.dart';
+import 'package:islamfull/features/onboarding/application/onboarding_coordinator.dart';
 import 'package:islamfull/shared/design_system/tokens/app_spacing.dart';
 import 'package:islamfull/shared/widgets/app_logo.dart';
 import 'package:islamfull/shared/widgets/loading_indicator.dart';
@@ -19,25 +20,41 @@ class SplashScreen extends StatefulWidget {
 class _SplashScreenState extends State<SplashScreen> {
   Timer? _navigationTimer;
   String? _appVersion;
+  String _postSplashRoute = AppRoutes.home;
+  Future<String>? _routeResolution;
+  bool _routeResolved = false;
 
   @override
   void initState() {
     super.initState();
 
     unawaited(_loadAppVersion());
+    _routeResolution = OnboardingCoordinator.resolvePostSplashRoute().then(
+      (route) {
+        _postSplashRoute = route;
+        _routeResolved = true;
+        return route;
+      },
+    );
 
     _navigationTimer = Timer(
       const Duration(
         milliseconds: 1200,
       ),
       () {
-        if (mounted) {
-          context.go(
-            AppRoutes.home,
-          );
-        }
+        unawaited(_navigateAfterSplash());
       },
     );
+  }
+
+  Future<void> _navigateAfterSplash() async {
+    final targetRoute = _routeResolved
+        ? _postSplashRoute
+        : await (_routeResolution ?? Future<String>.value(AppRoutes.home));
+    if (!mounted) {
+      return;
+    }
+    context.go(targetRoute);
   }
 
   Future<void> _loadAppVersion() async {

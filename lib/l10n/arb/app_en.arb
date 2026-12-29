@@ -4274,5 +4274,376 @@
   "elifbaSourcesAudioDesc": "To uphold recitation accuracy and copyright compliance, this first version does not include synthetic TTS or unverified third-party recordings. The data model includes dedicated audio slots so licensed, verified studio recitations can be added cleanly in a future update.",
   "@elifbaSourcesAudioDesc": {
     "description": "Card body explaining audio policy and future-ready design"
+  },
+  "onboardingSkip": "Skip",
+  "@onboardingSkip": {
+    "description": "Skip onboarding button"
+  },
+  "onboardingNext": "Continue",
+  "@onboardingNext": {
+    "description": "Advance to the next onboarding step"
+  },
+  "onboardingBack": "Back",
+  "@onboardingBack": {
+    "description": "Return to the previous onboarding step"
+  },
+  "onboardingStart": "Start Using IslamFull",
+  "@onboardingStart": {
+    "description": "Finish onboarding and open the home screen"
+  },
+  "onboardingStepProgress": "Step {current} of {total}",
+  "@onboardingStepProgress": {
+    "description": "Current onboarding step progress indicator",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "onboardingWelcomeTitle": "Welcome to IslamFull",
+  "@onboardingWelcomeTitle": {
+    "description": "Welcome headline on the first onboarding step"
+  },
+  "onboardingWelcomeSubtitle": "Prayer times, the Quran, Qibla, worship tracking, and ElifBa — calm, ad-free, and offline-first.",
+  "@onboardingWelcomeSubtitle": {
+    "description": "Welcome summary on the first onboarding step"
+  },
+  "onboardingLanguagePrompt": "Choose your preferred language",
+  "@onboardingLanguagePrompt": {
+    "description": "Language picker prompt during onboarding"
+  },
+  "onboardingLocationTitle": "Set Your Prayer Location",
+  "@onboardingLocationTitle": {
+    "description": "Location step title during onboarding"
+  },
+  "onboardingLocationDesc": "Used locally on your device to calculate accurate prayer times and Qibla direction. Use GPS, choose a city offline, or enter coordinates manually.",
+  "@onboardingLocationDesc": {
+    "description": "Location step description during onboarding"
+  },
+  "onboardingUseDeviceLocation": "Use Device Location",
+  "@onboardingUseDeviceLocation": {
+    "description": "Button to request GPS device location during onboarding"
+  },
+  "onboardingQuickCitiesLabel": "Or pick a city offline",
+  "@onboardingQuickCitiesLabel": {
+    "description": "Label above offline preset city chips during onboarding"
+  },
+  "onboardingLocationSelected": "Selected: {location}",
+  "@onboardingLocationSelected": {
+    "description": "Confirmation badge showing the selected prayer location",
+    "placeholders": {
+      "location": {
+        "type": "String"
+      }
+    }
+  },
+  "onboardingCityIstanbul": "Istanbul",
+  "@onboardingCityIstanbul": {
+    "description": "Preset city chip label for Istanbul"
+  },
+  "onboardingCityAnkara": "Ankara",
+  "@onboardingCityAnkara": {
+    "description": "Preset city chip label for Ankara"
+  },
+  "onboardingCityIzmir": "Izmir",
+  "@onboardingCityIzmir": {
+    "description": "Preset city chip label for Izmir"
+  },
+  "onboardingCityMakkah": "Makkah",
+  "@onboardingCityMakkah": {
+    "description": "Preset city chip label for Makkah"
+  },
+  "onboardingCityMadinah": "Madinah",
+  "@onboardingCityMadinah": {
+    "description": "Preset city chip label for Madinah"
+  },
+  "onboardingCityLondon": "London",
+  "@onboardingCityLondon": {
+    "description": "Preset city chip label for London"
+  },
+  "onboardingPrivacyTitle": "Your Privacy Comes First",
+  "@onboardingPrivacyTitle": {
+    "description": "Privacy step title during onboarding"
+  },
+  "onboardingPrivacyDesc": "IslamFull requires no account, contains no ads or trackers, and keeps your records on your device. You may optionally allow local saving for worship tracking, Quran bookmarks, last-read position, and ElifBa progress.",
+  "@onboardingPrivacyDesc": {
+    "description": "Privacy step description during onboarding"
+  },
+  "onboardingPrivacyAllow": "Allow Optional Local Saving",
+  "@onboardingPrivacyAllow": {
+    "description": "Opt-in button to grant religious progress consent during onboarding"
+  },
+  "onboardingPrivacyAllowed": "Local progress saving enabled",
+  "@onboardingPrivacyAllowed": {
+    "description": "Status message shown once consent is enabled during onboarding"
+  },
+  "onboardingPrivacySkipNote": "You can skip this and still read the Quran, study ElifBa, use Qibla, and view prayer times.",
+  "@onboardingPrivacySkipNote": {
+    "description": "Reassurance note that optional progress saving is never mandatory"
+  },
+  "onboardingNotificationsTitle": "Gentle Local Reminders",
+  "@onboardingNotificationsTitle": {
+    "description": "Notifications step title during onboarding"
+  },
+  "onboardingNotificationsDesc": "Optionally enable local notifications on your device for prayer times and the Verse of the Day. You can customize or turn them off anytime in Settings.",
+  "@onboardingNotificationsDesc": {
+    "description": "Notifications step description during onboarding"
+  },
+  "onboardingEnableNotifications": "Enable Local Notifications",
+  "@onboardingEnableNotifications": {
+    "description": "Button to opt in to local notifications during onboarding"
+  },
+  "onboardingNotificationsEnabled": "Local notifications enabled",
+  "@onboardingNotificationsEnabled": {
+    "description": "Confirmation text once local notifications are enabled during onboarding"
+  },
+  "quranSearchTabSurahs": "Surahs",
+  "@quranSearchTabSurahs": {
+    "description": "Search filter tab for surahs"
+  },
+  "quranSearchTabVerses": "Verses",
+  "@quranSearchTabVerses": {
+    "description": "Search filter tab for full-text Quran verses"
+  },
+  "quranSearchVersesMinChars": "Type at least 2 characters to search across all 6,236 verses, or enter a reference like 2:255.",
+  "@quranSearchVersesMinChars": {
+    "description": "Hint displayed before searching Quran verses"
+  },
+  "quranSearchNoVersesFound": "No matching verses found.",
+  "@quranSearchNoVersesFound": {
+    "description": "Empty state when verse search yields no matches"
+  },
+  "quranSearchJumpToReference": "Go to {surahName} ({surahNumber}:{ayahNumber})",
+  "@quranSearchJumpToReference": {
+    "description": "Direct jump banner for a surah:ayah reference query",
+    "placeholders": {
+      "surahName": {
+        "type": "String"
+      },
+      "surahNumber": {
+        "type": "int"
+      },
+      "ayahNumber": {
+        "type": "int"
+      }
+    }
+  },
+  "quranSearchResultsCount": "{count, plural, =1{1 matching verse} other{{count} matching verses}}",
+  "@quranSearchResultsCount": {
+    "description": "Number of matching Quran verses",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "quranSearchShowingTop": "Showing top {shown} of {total} matches",
+  "@quranSearchShowingTop": {
+    "description": "Caption when Quran verse search results are capped",
+    "placeholders": {
+      "shown": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "quranClearSearch": "Clear search",
+  "@quranClearSearch": {
+    "description": "Tooltip for clearing the search text field"
+  },
+  "quranCopyAyah": "Copy verse",
+  "@quranCopyAyah": {
+    "description": "Tooltip for copying an ayah to clipboard"
+  },
+  "quranAyahCopied": "Verse copied to clipboard",
+  "@quranAyahCopied": {
+    "description": "SnackBar feedback when an ayah is copied"
+  },
+  "quranJumpToAyah": "Go to Ayah",
+  "@quranJumpToAyah": {
+    "description": "Tooltip and dialog title for jumping to a specific ayah"
+  },
+  "quranJumpToAyahHint": "Enter ayah number (1–{maxAyah})",
+  "@quranJumpToAyahHint": {
+    "description": "Text field hint inside the Go to Ayah dialog",
+    "placeholders": {
+      "maxAyah": {
+        "type": "int"
+      }
+    }
+  },
+  "quranJumpToAyahInvalid": "Please enter a number between 1 and {maxAyah}.",
+  "@quranJumpToAyahInvalid": {
+    "description": "Validation error inside the Go to Ayah dialog",
+    "placeholders": {
+      "maxAyah": {
+        "type": "int"
+      }
+    }
+  },
+  "quranJumpGo": "Go",
+  "@quranJumpGo": {
+    "description": "Confirm button inside the Go to Ayah dialog"
+  },
+  "quranPreviousSurah": "Previous Surah",
+  "@quranPreviousSurah": {
+    "description": "Footer button to open the previous surah"
+  },
+  "quranNextSurah": "Next Surah",
+  "@quranNextSurah": {
+    "description": "Footer button to open the next surah"
+  },
+  "quranTranslationTextSize": "Translation Size",
+  "@quranTranslationTextSize": {
+    "description": "Label for adjusting Quran translation text size"
+  },
+  "duasSearchHint": "Search duas by title or meaning...",
+  "@duasSearchHint": {
+    "description": "Search input hint on the Duas screen"
+  },
+  "duasCategoryAll": "All",
+  "@duasCategoryAll": {
+    "description": "Filter chip showing all dua categories"
+  },
+  "duasQuranicSection": "Quranic Duas (Rabbana)",
+  "@duasQuranicSection": {
+    "description": "Section title and filter label for Quranic Rabbana duas"
+  },
+  "duasNoResults": "No matching duas found.",
+  "@duasNoResults": {
+    "description": "Empty state when dua search finds no matches"
+  },
+  "duaCopyAction": "Copy dua",
+  "@duaCopyAction": {
+    "description": "Button label/tooltip to copy a dua"
+  },
+  "duaCopied": "Dua copied to clipboard",
+  "@duaCopied": {
+    "description": "SnackBar feedback when a dua is copied"
+  },
+  "duaRabbanaGoodnessTitle": "Goodness in Both Worlds",
+  "@duaRabbanaGoodnessTitle": {
+    "description": "Title for Rabbana dua from Al-Baqarah 2:201"
+  },
+  "duaRabbanaGoodnessWhen": "A comprehensive Quranic supplication for well-being in this world and the Hereafter.",
+  "@duaRabbanaGoodnessWhen": {
+    "description": "Context for Al-Baqarah 2:201 Rabbana dua"
+  },
+  "duaRabbanaGoodnessArabic": "رَبَّنَآ ءَاتِنَا فِى ٱلدُّنْيَا حَسَنَةًۭ وَفِى ٱلْءَاخِرَةِ حَسَنَةًۭ وَقِنَا عَذَابَ ٱلنَّارِ",
+  "@duaRabbanaGoodnessArabic": {
+    "description": "Arabic text of Al-Baqarah 2:201 Rabbana dua"
+  },
+  "duaRabbanaGoodnessTransliteration": "Rabbana atina fid-dunya hasanatan wa fil-akhirati hasanatan wa qina 'adhaban-nar.",
+  "@duaRabbanaGoodnessTransliteration": {
+    "description": "Transliteration of Al-Baqarah 2:201 Rabbana dua"
+  },
+  "duaRabbanaGoodnessMeaning": "Our Lord, give us good in this world and good in the Hereafter, and protect us from the punishment of the Fire.",
+  "@duaRabbanaGoodnessMeaning": {
+    "description": "Meaning of Al-Baqarah 2:201 Rabbana dua"
+  },
+  "duaRabbanaGoodnessSource": "Quran, Al-Baqarah 2:201",
+  "@duaRabbanaGoodnessSource": {
+    "description": "Source reference for Al-Baqarah 2:201"
+  },
+  "duaRabbanaSteadfastTitle": "Steadfastness of the Heart",
+  "@duaRabbanaSteadfastTitle": {
+    "description": "Title for Rabbana dua from Ali 'Imran 3:8"
+  },
+  "duaRabbanaSteadfastWhen": "Asking Allah to keep the heart firm upon guidance and grant mercy.",
+  "@duaRabbanaSteadfastWhen": {
+    "description": "Context for Ali 'Imran 3:8 Rabbana dua"
+  },
+  "duaRabbanaSteadfastArabic": "رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِن لَّدُنكَ رَحْمَةً ۚ إِنَّكَ أَنتَ ٱلْوَهَّابُ",
+  "@duaRabbanaSteadfastArabic": {
+    "description": "Arabic text of Ali 'Imran 3:8 Rabbana dua"
+  },
+  "duaRabbanaSteadfastTransliteration": "Rabbana la tuzigh qulubana ba'da idh hadaytana wa hab lana min ladunka rahmah, innaka antal-Wahhab.",
+  "@duaRabbanaSteadfastTransliteration": {
+    "description": "Transliteration of Ali 'Imran 3:8 Rabbana dua"
+  },
+  "duaRabbanaSteadfastMeaning": "Our Lord, do not let our hearts deviate after You have guided us, and grant us Your mercy; for You are the Munificent Bestower.",
+  "@duaRabbanaSteadfastMeaning": {
+    "description": "Meaning of Ali 'Imran 3:8 Rabbana dua"
+  },
+  "duaRabbanaSteadfastSource": "Quran, Ali 'Imran 3:8",
+  "@duaRabbanaSteadfastSource": {
+    "description": "Source reference for Ali 'Imran 3:8"
+  },
+  "duaRabbanaPrayerTitle": "Steadfastness in Prayer",
+  "@duaRabbanaPrayerTitle": {
+    "description": "Title for Rabbana dua from Ibrahim 14:40"
+  },
+  "duaRabbanaPrayerWhen": "Prophet Ibrahim's supplication for steadfastness in prayer for oneself and one's family.",
+  "@duaRabbanaPrayerWhen": {
+    "description": "Context for Ibrahim 14:40 Rabbana dua"
+  },
+  "duaRabbanaPrayerArabic": "رَبِّ ٱجْعَلْنِى مُقِيمَ ٱلصَّلَوٰةِ وَمِن ذُرِّيَّتِى ۚ رَبَّنَا وَتَقَبَّلْ دُعَآءِ",
+  "@duaRabbanaPrayerArabic": {
+    "description": "Arabic text of Ibrahim 14:40 Rabbana dua"
+  },
+  "duaRabbanaPrayerTransliteration": "Rabbij-'alni muqimas-salati wa min dhurriyyati, rabbana wa taqabbal du'a.",
+  "@duaRabbanaPrayerTransliteration": {
+    "description": "Transliteration of Ibrahim 14:40 Rabbana dua"
+  },
+  "duaRabbanaPrayerMeaning": "My Lord, make me steadfast in prayer and likewise some of my offspring. Our Lord, accept my supplication.",
+  "@duaRabbanaPrayerMeaning": {
+    "description": "Meaning of Ibrahim 14:40 Rabbana dua"
+  },
+  "duaRabbanaPrayerSource": "Quran, Ibrahim 14:40",
+  "@duaRabbanaPrayerSource": {
+    "description": "Source reference for Ibrahim 14:40"
+  },
+  "duaRabbanaKnowledgeTitle": "Seeking Beneficial Knowledge",
+  "@duaRabbanaKnowledgeTitle": {
+    "description": "Title for Quranic dua from Ta-Ha 20:114"
+  },
+  "duaRabbanaKnowledgeWhen": "Before studying, reading the Quran, or seeking beneficial knowledge.",
+  "@duaRabbanaKnowledgeWhen": {
+    "description": "Context for Ta-Ha 20:114 dua"
+  },
+  "duaRabbanaKnowledgeArabic": "رَّبِّ زِدْنِى عِلْمًۭا",
+  "@duaRabbanaKnowledgeArabic": {
+    "description": "Arabic text of Ta-Ha 20:114 dua"
+  },
+  "duaRabbanaKnowledgeTransliteration": "Rabbi zidni 'ilma.",
+  "@duaRabbanaKnowledgeTransliteration": {
+    "description": "Transliteration of Ta-Ha 20:114 dua"
+  },
+  "duaRabbanaKnowledgeMeaning": "My Lord, increase me in knowledge.",
+  "@duaRabbanaKnowledgeMeaning": {
+    "description": "Meaning of Ta-Ha 20:114 dua"
+  },
+  "duaRabbanaKnowledgeSource": "Quran, Ta-Ha 20:114",
+  "@duaRabbanaKnowledgeSource": {
+    "description": "Source reference for Ta-Ha 20:114"
+  },
+  "duaRabbanaFamilyTitle": "Blessing for Family & Loved Ones",
+  "@duaRabbanaFamilyTitle": {
+    "description": "Title for Rabbana dua from Al-Furqan 25:74"
+  },
+  "duaRabbanaFamilyWhen": "Praying for peace, joy, and righteousness in one's family.",
+  "@duaRabbanaFamilyWhen": {
+    "description": "Context for Al-Furqan 25:74 Rabbana dua"
+  },
+  "duaRabbanaFamilyArabic": "رَبَّنَا هَبْ لَنَا مِنْ أَزْوَٰجِنَا وَذُرِّيَّٰتِنَا قُرَّةَ أَعْيُنٍۢ وَٱجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا",
+  "@duaRabbanaFamilyArabic": {
+    "description": "Arabic text of Al-Furqan 25:74 Rabbana dua"
+  },
+  "duaRabbanaFamilyTransliteration": "Rabbana hab lana min azwajina wa dhurriyyatina qurrata a'yunin waj-'alna lil-muttaqina imama.",
+  "@duaRabbanaFamilyTransliteration": {
+    "description": "Transliteration of Al-Furqan 25:74 Rabbana dua"
+  },
+  "duaRabbanaFamilyMeaning": "Our Lord, let our spouses and children be a source of joy for us, and make us good examples for the righteous.",
+  "@duaRabbanaFamilyMeaning": {
+    "description": "Meaning of Al-Furqan 25:74 Rabbana dua"
+  },
+  "duaRabbanaFamilySource": "Quran, Al-Furqan 25:74",
+  "@duaRabbanaFamilySource": {
+    "description": "Source reference for Al-Furqan 25:74"
   }
 }

@@ -8,5 +8,10 @@ class QuranReaderConfig {
   static const double maxArabicFontSize = 36.0;
   static const double arabicFontSizeStep = 2.0;
 
+  static const double defaultTranslationFontSize = 16.0;
+  static const double minTranslationFontSize = 13.0;
+  static const double maxTranslationFontSize = 24.0;
+  static const double translationFontSizeStep = 1.0;
+
   static const bool defaultShowTranslation = false;
 }

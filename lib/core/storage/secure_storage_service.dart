@@ -73,6 +73,8 @@ class SecureStorageService {
   static const String keyJourneyLastVisitedStep =
       'sec_key_journey_last_visited_step_v1';
   static const String keyElifbaProgress = 'sec_key_elifba_progress_v1';
+  static const String keyOnboardingCompleted =
+      'sec_key_onboarding_completed_v1';
   static const String keyNotificationPromptDismissed =
       'sec_key_notif_prompt_dismissed_v1';
   Future<void> write({
@@ -216,6 +218,23 @@ class SecureStorageService {
   ) async {
     await write(
       key: keyNotificationPromptDismissed,
+      value: value.toString(),
+    );
+  }
+
+  Future<bool> getOnboardingCompleted() async {
+    final value = await read(
+      key: keyOnboardingCompleted,
+    );
+
+    return value == 'true';
+  }
+
+  Future<void> setOnboardingCompleted(
+    bool value,
+  ) async {
+    await write(
+      key: keyOnboardingCompleted,
       value: value.toString(),
     );
   }

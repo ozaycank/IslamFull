@@ -26,6 +26,7 @@ import '../../features/menu/presentation/screens/about_screen.dart';
 import '../../features/menu/presentation/screens/menu_screen.dart';
 import '../../features/menu/presentation/screens/preferences_screen.dart';
 import '../../features/menu/presentation/screens/privacy_screen.dart';
+import '../../features/onboarding/presentation/screens/onboarding_screen.dart';
 import '../../features/prayer/qibla/presentation/qibla_screen.dart';
 import '../../features/prayer/shared/presentation/screens/prayer_home_screen.dart';
 import '../../features/quran/presentation/screens/quran_bookmarks_screen.dart';
@@ -87,6 +88,14 @@ class AppRouter {
             state,
           ) =>
               const SplashScreen(),
+        ),
+        GoRoute(
+          path: AppRoutes.onboarding,
+          builder: (
+            context,
+            state,
+          ) =>
+              const OnboardingScreen(),
         ),
 
         // Full-screen routes.

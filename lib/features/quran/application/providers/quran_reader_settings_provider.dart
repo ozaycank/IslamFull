@@ -74,6 +74,28 @@ class QuranReaderSettingsNotifier extends Notifier<QuranReaderSettingsState> {
     _persistSettingsDebounced(newSettings);
   }
 
+  Future<void> increaseTranslationFontSize() async {
+    final newSize = state.settings.translationFontSize +
+        QuranReaderConfig.translationFontSizeStep;
+    if (newSize > QuranReaderConfig.maxTranslationFontSize) return;
+
+    final newSettings = state.settings.copyWith(translationFontSize: newSize);
+    state = state.copyWith(settings: newSettings, failure: null);
+
+    _persistSettingsDebounced(newSettings);
+  }
+
+  Future<void> decreaseTranslationFontSize() async {
+    final newSize = state.settings.translationFontSize -
+        QuranReaderConfig.translationFontSizeStep;
+    if (newSize < QuranReaderConfig.minTranslationFontSize) return;
+
+    final newSettings = state.settings.copyWith(translationFontSize: newSize);
+    state = state.copyWith(settings: newSettings, failure: null);
+
+    _persistSettingsDebounced(newSettings);
+  }
+
   Future<void> toggleTranslation(bool value) async {
     final newSettings = state.settings.copyWith(showTranslation: value);
     state = state.copyWith(settings: newSettings, failure: null);

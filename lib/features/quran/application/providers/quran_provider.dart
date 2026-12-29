@@ -3,6 +3,7 @@ import '../../../../core/di/injection_container.dart';
 import '../../domain/entities/surah.dart';
 import '../../domain/errors/quran_failure.dart';
 import '../../domain/repositories/quran_repository.dart';
+import '../../domain/services/quran_search_service.dart';
 import '../states/quran_state.dart';
 
 final quranNotifierProvider =
@@ -12,6 +13,9 @@ class QuranNotifier extends Notifier<QuranState> {
   QuranRepository get _repository => getIt<QuranRepository>();
   List<Surah> _allSurahs = [];
   bool _disposed = false;
+
+  List<Surah> get allSurahs =>
+      List<Surah>.unmodifiable(_allSurahs.isEmpty ? state.surahs : _allSurahs);
 
   @override
   QuranState build() {
@@ -54,18 +58,31 @@ class QuranNotifier extends Notifier<QuranState> {
   }
 
   void searchSurahs(String query) {
-    final queryLower = query.toLowerCase().trim();
-    if (queryLower.isEmpty) {
+    final trimmed = query.trim();
+    if (trimmed.isEmpty) {
       state = state.copyWith(surahs: _allSurahs, searchQuery: query);
       return;
     }
 
+    final queryLatin = QuranSearchService.normalizeLatin(trimmed);
+    final queryArabic = QuranSearchService.containsArabicScript(trimmed)
+        ? QuranSearchService.normalizeArabic(trimmed)
+        : '';
+
     final filtered = _allSurahs.where((surah) {
-      return surah.number.toString() == queryLower ||
-          surah.nameTransliteration.toLowerCase().contains(queryLower) ||
-          surah.nameEnglish.toLowerCase().contains(queryLower) ||
-          surah.nameTurkish.toLowerCase().contains(queryLower) ||
-          surah.nameArabic.contains(queryLower);
+      if (surah.number.toString() == trimmed) {
+        return true;
+      }
+      if (queryArabic.isNotEmpty) {
+        return QuranSearchService.normalizeArabic(surah.nameArabic)
+            .contains(queryArabic);
+      }
+      return QuranSearchService.normalizeLatin(surah.nameTransliteration)
+              .contains(queryLatin) ||
+          QuranSearchService.normalizeLatin(surah.nameEnglish)
+              .contains(queryLatin) ||
+          QuranSearchService.normalizeLatin(surah.nameTurkish)
+              .contains(queryLatin);
     }).toList();
 
     state = state.copyWith(surahs: filtered, searchQuery: query);

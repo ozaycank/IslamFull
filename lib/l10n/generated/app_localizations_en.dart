@@ -3539,4 +3539,291 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get elifbaSourcesAudioDesc =>
       'To uphold recitation accuracy and copyright compliance, this first version does not include synthetic TTS or unverified third-party recordings. The data model includes dedicated audio slots so licensed, verified studio recitations can be added cleanly in a future update.';
+
+  @override
+  String get onboardingSkip => 'Skip';
+
+  @override
+  String get onboardingNext => 'Continue';
+
+  @override
+  String get onboardingBack => 'Back';
+
+  @override
+  String get onboardingStart => 'Start Using IslamFull';
+
+  @override
+  String onboardingStepProgress(int current, int total) {
+    return 'Step $current of $total';
+  }
+
+  @override
+  String get onboardingWelcomeTitle => 'Welcome to IslamFull';
+
+  @override
+  String get onboardingWelcomeSubtitle =>
+      'Prayer times, the Quran, Qibla, worship tracking, and ElifBa — calm, ad-free, and offline-first.';
+
+  @override
+  String get onboardingLanguagePrompt => 'Choose your preferred language';
+
+  @override
+  String get onboardingLocationTitle => 'Set Your Prayer Location';
+
+  @override
+  String get onboardingLocationDesc =>
+      'Used locally on your device to calculate accurate prayer times and Qibla direction. Use GPS, choose a city offline, or enter coordinates manually.';
+
+  @override
+  String get onboardingUseDeviceLocation => 'Use Device Location';
+
+  @override
+  String get onboardingQuickCitiesLabel => 'Or pick a city offline';
+
+  @override
+  String onboardingLocationSelected(String location) {
+    return 'Selected: $location';
+  }
+
+  @override
+  String get onboardingCityIstanbul => 'Istanbul';
+
+  @override
+  String get onboardingCityAnkara => 'Ankara';
+
+  @override
+  String get onboardingCityIzmir => 'Izmir';
+
+  @override
+  String get onboardingCityMakkah => 'Makkah';
+
+  @override
+  String get onboardingCityMadinah => 'Madinah';
+
+  @override
+  String get onboardingCityLondon => 'London';
+
+  @override
+  String get onboardingPrivacyTitle => 'Your Privacy Comes First';
+
+  @override
+  String get onboardingPrivacyDesc =>
+      'IslamFull requires no account, contains no ads or trackers, and keeps your records on your device. You may optionally allow local saving for worship tracking, Quran bookmarks, last-read position, and ElifBa progress.';
+
+  @override
+  String get onboardingPrivacyAllow => 'Allow Optional Local Saving';
+
+  @override
+  String get onboardingPrivacyAllowed => 'Local progress saving enabled';
+
+  @override
+  String get onboardingPrivacySkipNote =>
+      'You can skip this and still read the Quran, study ElifBa, use Qibla, and view prayer times.';
+
+  @override
+  String get onboardingNotificationsTitle => 'Gentle Local Reminders';
+
+  @override
+  String get onboardingNotificationsDesc =>
+      'Optionally enable local notifications on your device for prayer times and the Verse of the Day. You can customize or turn them off anytime in Settings.';
+
+  @override
+  String get onboardingEnableNotifications => 'Enable Local Notifications';
+
+  @override
+  String get onboardingNotificationsEnabled => 'Local notifications enabled';
+
+  @override
+  String get quranSearchTabSurahs => 'Surahs';
+
+  @override
+  String get quranSearchTabVerses => 'Verses';
+
+  @override
+  String get quranSearchVersesMinChars =>
+      'Type at least 2 characters to search across all 6,236 verses, or enter a reference like 2:255.';
+
+  @override
+  String get quranSearchNoVersesFound => 'No matching verses found.';
+
+  @override
+  String quranSearchJumpToReference(
+      String surahName, int surahNumber, int ayahNumber) {
+    return 'Go to $surahName ($surahNumber:$ayahNumber)';
+  }
+
+  @override
+  String quranSearchResultsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count matching verses',
+      one: '1 matching verse',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String quranSearchShowingTop(int shown, int total) {
+    return 'Showing top $shown of $total matches';
+  }
+
+  @override
+  String get quranClearSearch => 'Clear search';
+
+  @override
+  String get quranCopyAyah => 'Copy verse';
+
+  @override
+  String get quranAyahCopied => 'Verse copied to clipboard';
+
+  @override
+  String get quranJumpToAyah => 'Go to Ayah';
+
+  @override
+  String quranJumpToAyahHint(int maxAyah) {
+    return 'Enter ayah number (1–$maxAyah)';
+  }
+
+  @override
+  String quranJumpToAyahInvalid(int maxAyah) {
+    return 'Please enter a number between 1 and $maxAyah.';
+  }
+
+  @override
+  String get quranJumpGo => 'Go';
+
+  @override
+  String get quranPreviousSurah => 'Previous Surah';
+
+  @override
+  String get quranNextSurah => 'Next Surah';
+
+  @override
+  String get quranTranslationTextSize => 'Translation Size';
+
+  @override
+  String get duasSearchHint => 'Search duas by title or meaning...';
+
+  @override
+  String get duasCategoryAll => 'All';
+
+  @override
+  String get duasQuranicSection => 'Quranic Duas (Rabbana)';
+
+  @override
+  String get duasNoResults => 'No matching duas found.';
+
+  @override
+  String get duaCopyAction => 'Copy dua';
+
+  @override
+  String get duaCopied => 'Dua copied to clipboard';
+
+  @override
+  String get duaRabbanaGoodnessTitle => 'Goodness in Both Worlds';
+
+  @override
+  String get duaRabbanaGoodnessWhen =>
+      'A comprehensive Quranic supplication for well-being in this world and the Hereafter.';
+
+  @override
+  String get duaRabbanaGoodnessArabic =>
+      'رَبَّنَآ ءَاتِنَا فِى ٱلدُّنْيَا حَسَنَةًۭ وَفِى ٱلْءَاخِرَةِ حَسَنَةًۭ وَقِنَا عَذَابَ ٱلنَّارِ';
+
+  @override
+  String get duaRabbanaGoodnessTransliteration =>
+      'Rabbana atina fid-dunya hasanatan wa fil-akhirati hasanatan wa qina \'adhaban-nar.';
+
+  @override
+  String get duaRabbanaGoodnessMeaning =>
+      'Our Lord, give us good in this world and good in the Hereafter, and protect us from the punishment of the Fire.';
+
+  @override
+  String get duaRabbanaGoodnessSource => 'Quran, Al-Baqarah 2:201';
+
+  @override
+  String get duaRabbanaSteadfastTitle => 'Steadfastness of the Heart';
+
+  @override
+  String get duaRabbanaSteadfastWhen =>
+      'Asking Allah to keep the heart firm upon guidance and grant mercy.';
+
+  @override
+  String get duaRabbanaSteadfastArabic =>
+      'رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِن لَّدُنكَ رَحْمَةً ۚ إِنَّكَ أَنتَ ٱلْوَهَّابُ';
+
+  @override
+  String get duaRabbanaSteadfastTransliteration =>
+      'Rabbana la tuzigh qulubana ba\'da idh hadaytana wa hab lana min ladunka rahmah, innaka antal-Wahhab.';
+
+  @override
+  String get duaRabbanaSteadfastMeaning =>
+      'Our Lord, do not let our hearts deviate after You have guided us, and grant us Your mercy; for You are the Munificent Bestower.';
+
+  @override
+  String get duaRabbanaSteadfastSource => 'Quran, Ali \'Imran 3:8';
+
+  @override
+  String get duaRabbanaPrayerTitle => 'Steadfastness in Prayer';
+
+  @override
+  String get duaRabbanaPrayerWhen =>
+      'Prophet Ibrahim\'s supplication for steadfastness in prayer for oneself and one\'s family.';
+
+  @override
+  String get duaRabbanaPrayerArabic =>
+      'رَبِّ ٱجْعَلْنِى مُقِيمَ ٱلصَّلَوٰةِ وَمِن ذُرِّيَّتِى ۚ رَبَّنَا وَتَقَبَّلْ دُعَآءِ';
+
+  @override
+  String get duaRabbanaPrayerTransliteration =>
+      'Rabbij-\'alni muqimas-salati wa min dhurriyyati, rabbana wa taqabbal du\'a.';
+
+  @override
+  String get duaRabbanaPrayerMeaning =>
+      'My Lord, make me steadfast in prayer and likewise some of my offspring. Our Lord, accept my supplication.';
+
+  @override
+  String get duaRabbanaPrayerSource => 'Quran, Ibrahim 14:40';
+
+  @override
+  String get duaRabbanaKnowledgeTitle => 'Seeking Beneficial Knowledge';
+
+  @override
+  String get duaRabbanaKnowledgeWhen =>
+      'Before studying, reading the Quran, or seeking beneficial knowledge.';
+
+  @override
+  String get duaRabbanaKnowledgeArabic => 'رَّبِّ زِدْنِى عِلْمًۭا';
+
+  @override
+  String get duaRabbanaKnowledgeTransliteration => 'Rabbi zidni \'ilma.';
+
+  @override
+  String get duaRabbanaKnowledgeMeaning => 'My Lord, increase me in knowledge.';
+
+  @override
+  String get duaRabbanaKnowledgeSource => 'Quran, Ta-Ha 20:114';
+
+  @override
+  String get duaRabbanaFamilyTitle => 'Blessing for Family & Loved Ones';
+
+  @override
+  String get duaRabbanaFamilyWhen =>
+      'Praying for peace, joy, and righteousness in one\'s family.';
+
+  @override
+  String get duaRabbanaFamilyArabic =>
+      'رَبَّنَا هَبْ لَنَا مِنْ أَزْوَٰجِنَا وَذُرِّيَّٰتِنَا قُرَّةَ أَعْيُنٍۢ وَٱجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا';
+
+  @override
+  String get duaRabbanaFamilyTransliteration =>
+      'Rabbana hab lana min azwajina wa dhurriyyatina qurrata a\'yunin waj-\'alna lil-muttaqina imama.';
+
+  @override
+  String get duaRabbanaFamilyMeaning =>
+      'Our Lord, let our spouses and children be a source of joy for us, and make us good examples for the righteous.';
+
+  @override
+  String get duaRabbanaFamilySource => 'Quran, Al-Furqan 25:74';
 }

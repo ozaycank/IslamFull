@@ -12,12 +12,13 @@ class QuranReaderSettingsSheet extends ConsumerWidget {
     final l10n = context.l10n;
     final colorScheme = context.colorScheme;
     final textTheme = context.textTheme;
+    final isArabicLocale = Localizations.localeOf(context).languageCode == 'ar';
 
     final state = ref.watch(quranReaderSettingsNotifierProvider);
     final notifier = ref.read(quranReaderSettingsNotifierProvider.notifier);
 
     return SafeArea(
-      child: Padding(
+      child: SingleChildScrollView(
         padding: const EdgeInsets.all(AppSpacing.xl),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -37,38 +38,25 @@ class QuranReaderSettingsSheet extends ConsumerWidget {
                   textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: AppSpacing.xxl),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  l10n.quranTextSize,
-                  style: textTheme.titleMedium,
-                ),
-                Row(
-                  children: [
-                    IconButton(
-                      icon: const Icon(Icons.remove_circle_outline),
-                      color: colorScheme.primary,
-                      onPressed: notifier.decreaseFontSize,
-                    ),
-                    Container(
-                      width: 48,
-                      alignment: Alignment.center,
-                      child: Text(
-                        state.settings.arabicFontSize.toInt().toString(),
-                        style: textTheme.titleLarge
-                            ?.copyWith(fontWeight: FontWeight.bold),
-                      ),
-                    ),
-                    IconButton(
-                      icon: const Icon(Icons.add_circle_outline),
-                      color: colorScheme.primary,
-                      onPressed: notifier.increaseFontSize,
-                    ),
-                  ],
-                ),
-              ],
+            _FontSizeRow(
+              label: l10n.quranTextSize,
+              value: state.settings.arabicFontSize.toInt(),
+              decreaseKey: const ValueKey('decreaseArabicFontSize'),
+              increaseKey: const ValueKey('increaseArabicFontSize'),
+              onDecrease: notifier.decreaseFontSize,
+              onIncrease: notifier.increaseFontSize,
             ),
+            if (!isArabicLocale) ...[
+              const SizedBox(height: AppSpacing.md),
+              _FontSizeRow(
+                label: l10n.quranTranslationTextSize,
+                value: state.settings.translationFontSize.toInt(),
+                decreaseKey: const ValueKey('decreaseTranslationFontSize'),
+                increaseKey: const ValueKey('increaseTranslationFontSize'),
+                onDecrease: notifier.decreaseTranslationFontSize,
+                onIncrease: notifier.increaseTranslationFontSize,
+              ),
+            ],
             const SizedBox(height: AppSpacing.md),
             SwitchListTile(
               title: Text(
@@ -93,6 +81,68 @@ class QuranReaderSettingsSheet extends ConsumerWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+class _FontSizeRow extends StatelessWidget {
+  final String label;
+  final int value;
+  final Key decreaseKey;
+  final Key increaseKey;
+  final VoidCallback onDecrease;
+  final VoidCallback onIncrease;
+
+  const _FontSizeRow({
+    required this.label,
+    required this.value,
+    required this.decreaseKey,
+    required this.increaseKey,
+    required this.onDecrease,
+    required this.onIncrease,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final colorScheme = context.colorScheme;
+    final textTheme = context.textTheme;
+
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Expanded(
+          child: Text(
+            label,
+            style: textTheme.titleMedium,
+          ),
+        ),
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            IconButton(
+              key: decreaseKey,
+              icon: const Icon(Icons.remove_circle_outline),
+              color: colorScheme.primary,
+              onPressed: onDecrease,
+            ),
+            Container(
+              width: 48,
+              alignment: Alignment.center,
+              child: Text(
+                value.toString(),
+                style:
+                    textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
+              ),
+            ),
+            IconButton(
+              key: increaseKey,
+              icon: const Icon(Icons.add_circle_outline),
+              color: colorScheme.primary,
+              onPressed: onIncrease,
+            ),
+          ],
+        ),
+      ],
     );
   }
 }

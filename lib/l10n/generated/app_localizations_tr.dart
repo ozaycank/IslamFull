@@ -3499,4 +3499,286 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get elifbaSourcesAudioDesc =>
       'Telaffuz doğruluğunu ve telif kurallarını korumak amacıyla ilk sürümde sentetik seslendirme veya kaynağı doğrulanmamış ses kayıtları kullanılmamıştır. Veri modeli, ileride lisanslı ve doğrulanmış stüdyo kayıtlarının eklenebilmesi için hazır yapıdadır.';
+
+  @override
+  String get onboardingSkip => 'Atla';
+
+  @override
+  String get onboardingNext => 'Devam Et';
+
+  @override
+  String get onboardingBack => 'Geri';
+
+  @override
+  String get onboardingStart => 'Uygulamaya Başla';
+
+  @override
+  String onboardingStepProgress(int current, int total) {
+    return 'Adım $current / $total';
+  }
+
+  @override
+  String get onboardingWelcomeTitle => 'IslamFull\'a Hoş Geldiniz';
+
+  @override
+  String get onboardingWelcomeSubtitle =>
+      'Namaz vakitleri, Kur\'an-ı Kerim, kıble, ibadet takibi ve ElifBa — sade, reklamsız ve çevrimdışı öncelikli.';
+
+  @override
+  String get onboardingLanguagePrompt => 'Uygulama dilinizi seçin';
+
+  @override
+  String get onboardingLocationTitle => 'Namaz Konumunuzu Belirleyin';
+
+  @override
+  String get onboardingLocationDesc =>
+      'Doğru namaz vakitleri ve kıble yönü için cihazınızda yerel olarak kullanılır. GPS kullanabilir, çevrimdışı bir şehir seçebilir veya koordinatları elle girebilirsiniz.';
+
+  @override
+  String get onboardingUseDeviceLocation => 'Cihaz Konumunu Kullan';
+
+  @override
+  String get onboardingQuickCitiesLabel => 'Veya çevrimdışı bir şehir seçin';
+
+  @override
+  String onboardingLocationSelected(String location) {
+    return 'Seçilen konum: $location';
+  }
+
+  @override
+  String get onboardingCityIstanbul => 'İstanbul';
+
+  @override
+  String get onboardingCityAnkara => 'Ankara';
+
+  @override
+  String get onboardingCityIzmir => 'İzmir';
+
+  @override
+  String get onboardingCityMakkah => 'Mekke';
+
+  @override
+  String get onboardingCityMadinah => 'Medine';
+
+  @override
+  String get onboardingCityLondon => 'Londra';
+
+  @override
+  String get onboardingPrivacyTitle => 'Gizliliğiniz Önceliğimizdir';
+
+  @override
+  String get onboardingPrivacyDesc =>
+      'IslamFull hesap gerektirmez, reklam veya takipçi içermez ve kayıtlarınızı cihazınızda tutar. İsterseniz ibadet takibi, Kur\'an yer imleri, son okunan ayet ve ElifBa ilerlemesi için yerel kayda izin verebilirsiniz.';
+
+  @override
+  String get onboardingPrivacyAllow => 'İsteğe Bağlı Yerel Kayda İzin Ver';
+
+  @override
+  String get onboardingPrivacyAllowed => 'Yerel ilerleme kaydı etkinleştirildi';
+
+  @override
+  String get onboardingPrivacySkipNote =>
+      'Bunu atlayarak da Kur\'an okuyabilir, ElifBa çalışabilir, kıbleyi ve namaz vakitlerini kullanabilirsiniz.';
+
+  @override
+  String get onboardingNotificationsTitle => 'Nazik Yerel Hatırlatıcılar';
+
+  @override
+  String get onboardingNotificationsDesc =>
+      'Namaz vakitleri ve Günün Ayeti için cihazınızda isteğe bağlı yerel bildirimleri açabilirsiniz. Ayarlar\'dan dilediğiniz zaman özelleştirebilir veya kapatabilirsiniz.';
+
+  @override
+  String get onboardingEnableNotifications => 'Yerel Bildirimleri Aç';
+
+  @override
+  String get onboardingNotificationsEnabled =>
+      'Yerel bildirimler etkinleştirildi';
+
+  @override
+  String get quranSearchTabSurahs => 'Sureler';
+
+  @override
+  String get quranSearchTabVerses => 'Ayetler';
+
+  @override
+  String get quranSearchVersesMinChars =>
+      '6.236 ayetin tamamında aramak için en az 2 karakter yazın veya 2:255 gibi bir ayet referansı girin.';
+
+  @override
+  String get quranSearchNoVersesFound => 'Eşleşen ayet bulunamadı.';
+
+  @override
+  String quranSearchJumpToReference(
+      String surahName, int surahNumber, int ayahNumber) {
+    return '$surahName suresine git ($surahNumber:$ayahNumber)';
+  }
+
+  @override
+  String quranSearchResultsCount(int count) {
+    return '$count eşleşen ayet';
+  }
+
+  @override
+  String quranSearchShowingTop(int shown, int total) {
+    return 'Toplam $total sonuçtan ilk $shown tanesi gösteriliyor';
+  }
+
+  @override
+  String get quranClearSearch => 'Aramayı temizle';
+
+  @override
+  String get quranCopyAyah => 'Ayeti kopyala';
+
+  @override
+  String get quranAyahCopied => 'Ayet panoya kopyalandı';
+
+  @override
+  String get quranJumpToAyah => 'Ayete Git';
+
+  @override
+  String quranJumpToAyahHint(int maxAyah) {
+    return 'Ayet numarası girin (1–$maxAyah)';
+  }
+
+  @override
+  String quranJumpToAyahInvalid(int maxAyah) {
+    return 'Lütfen 1 ile $maxAyah arasında bir sayı girin.';
+  }
+
+  @override
+  String get quranJumpGo => 'Git';
+
+  @override
+  String get quranPreviousSurah => 'Önceki Sure';
+
+  @override
+  String get quranNextSurah => 'Sonraki Sure';
+
+  @override
+  String get quranTranslationTextSize => 'Meal Boyutu';
+
+  @override
+  String get duasSearchHint => 'Dua başlığı veya anlamına göre ara...';
+
+  @override
+  String get duasCategoryAll => 'Tümü';
+
+  @override
+  String get duasQuranicSection => 'Kur\'an Duaları (Rabbenâ)';
+
+  @override
+  String get duasNoResults => 'Eşleşen dua bulunamadı.';
+
+  @override
+  String get duaCopyAction => 'Duayı kopyala';
+
+  @override
+  String get duaCopied => 'Dua panoya kopyalandı';
+
+  @override
+  String get duaRabbanaGoodnessTitle => 'Dünya ve Ahiret İyiliği';
+
+  @override
+  String get duaRabbanaGoodnessWhen =>
+      'Dünya ve ahiret iyiliği ile ateşten korunma için Kur\'an\'da geçen kapsamlı dua.';
+
+  @override
+  String get duaRabbanaGoodnessArabic =>
+      'رَبَّنَآ ءَاتِنَا فِى ٱلدُّنْيَا حَسَنَةًۭ وَفِى ٱلْءَاخِرَةِ حَسَنَةًۭ وَقِنَا عَذَابَ ٱلنَّارِ';
+
+  @override
+  String get duaRabbanaGoodnessTransliteration =>
+      'Rabbenâ âtinâ fi\'d-dünyâ haseneten ve fi\'l-âhireti haseneten ve kınâ azâbe\'n-nâr.';
+
+  @override
+  String get duaRabbanaGoodnessMeaning =>
+      'Rabbimiz! Bize bu dünyada da iyilik ver, ahirette de iyilik ver ve bizi ateşin azabından koru!';
+
+  @override
+  String get duaRabbanaGoodnessSource => 'Kur\'an-ı Kerim, Bakara 2:201';
+
+  @override
+  String get duaRabbanaSteadfastTitle => 'Kalbin Hidayet Üzere Sabit Kalması';
+
+  @override
+  String get duaRabbanaSteadfastWhen =>
+      'Doğru yola iletildikten sonra kalbin sapmaması ve rahmet için okunan dua.';
+
+  @override
+  String get duaRabbanaSteadfastArabic =>
+      'رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِن لَّدُنكَ رَحْمَةً ۚ إِنَّكَ أَنتَ ٱلْوَهَّابُ';
+
+  @override
+  String get duaRabbanaSteadfastTransliteration =>
+      'Rabbenâ lâ tüziğ kulûbenâ ba\'de iz hedeytenâ ve heb lenâ min ledünke rahmeh, inneke ente\'l-Vehhâb.';
+
+  @override
+  String get duaRabbanaSteadfastMeaning =>
+      'Rabbimiz! Bizi doğru yola ilettikten sonra, kalplerimizi eğriltme. Bize katından rahmet bahşet! Şüphesiz sen, bol bol bahşedensin.';
+
+  @override
+  String get duaRabbanaSteadfastSource => 'Kur\'an-ı Kerim, Âl-i İmrân 3:8';
+
+  @override
+  String get duaRabbanaPrayerTitle => 'Namazda Devamlılık Duası';
+
+  @override
+  String get duaRabbanaPrayerWhen =>
+      'Hz. İbrahim\'in kendisi ve nesli için namazı dosdoğru kılma duası.';
+
+  @override
+  String get duaRabbanaPrayerArabic =>
+      'رَبِّ ٱجْعَلْنِى مُقِيمَ ٱلصَّلَوٰةِ وَمِن ذُرِّيَّتِى ۚ رَبَّنَا وَتَقَبَّلْ دُعَآءِ';
+
+  @override
+  String get duaRabbanaPrayerTransliteration =>
+      'Rabbic\'alnî mukîme\'s-salâti ve min zürriyyetî, rabbenâ ve tekabbel duâ.';
+
+  @override
+  String get duaRabbanaPrayerMeaning =>
+      'Rabbim! Beni ve soyumu namazı ikame edenlerden eyle. Rabbimiz! Duamı kabul buyur.';
+
+  @override
+  String get duaRabbanaPrayerSource => 'Kur\'an-ı Kerim, İbrâhîm 14:40';
+
+  @override
+  String get duaRabbanaKnowledgeTitle => 'İlim ve Anlayış İsteme Duası';
+
+  @override
+  String get duaRabbanaKnowledgeWhen =>
+      'Kur\'an okurken, ders çalışırken veya faydalı ilim öğrenmeden önce.';
+
+  @override
+  String get duaRabbanaKnowledgeArabic => 'رَّبِّ زِدْنِى عِلْمًۭا';
+
+  @override
+  String get duaRabbanaKnowledgeTransliteration => 'Rabbi zidnî ilmâ.';
+
+  @override
+  String get duaRabbanaKnowledgeMeaning => 'Rabbim! İlmimi artır.';
+
+  @override
+  String get duaRabbanaKnowledgeSource => 'Kur\'an-ı Kerim, Tâhâ 20:114';
+
+  @override
+  String get duaRabbanaFamilyTitle => 'Aile ve Nesil İçin Dua';
+
+  @override
+  String get duaRabbanaFamilyWhen =>
+      'Eş, çocuklar ve ailenin huzur ve takva üzere olması için okunan dua.';
+
+  @override
+  String get duaRabbanaFamilyArabic =>
+      'رَبَّنَا هَبْ لَنَا مِنْ أَزْوَٰجِنَا وَذُرِّيَّٰتِنَا قُرَّةَ أَعْيُنٍۢ وَٱجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا';
+
+  @override
+  String get duaRabbanaFamilyTransliteration =>
+      'Rabbenâ heb lenâ min ezvâcinâ ve zürriyyâtinâ kurrate a\'yünin vec\'alnâ li\'l-müttekîne imâmâ.';
+
+  @override
+  String get duaRabbanaFamilyMeaning =>
+      'Ey Rabbimiz! Eşlerimizi ve çocuklarımızı bize göz aydınlığı kıl ve bizi Allah\'a karşı gelmekten sakınanlara önder eyle!';
+
+  @override
+  String get duaRabbanaFamilySource => 'Kur\'an-ı Kerim, Furkân 25:74';
 }
