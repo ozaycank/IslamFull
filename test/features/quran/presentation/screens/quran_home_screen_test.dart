@@ -136,11 +136,24 @@ void main() {
 
       await tester.pumpAndSettle();
 
+      final l10n = AppLocalizations.of(
+        tester.element(
+          find.byType(QuranHomeScreen),
+        ),
+      )!;
+
+      expect(
+        find.text(
+          l10n.generalError,
+        ),
+        findsOneWidget,
+      );
+
       expect(
         find.text(
           'Network error',
         ),
-        findsOneWidget,
+        findsNothing,
       );
 
       expect(

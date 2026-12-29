@@ -184,11 +184,19 @@ class ActivityNotifier extends StateNotifier<ActivityState> {
     );
 
     try {
-      final activityResult = await _repository.getDailyActivity(date);
-      final historyResult = await _repository.getAllActivities();
-      final habitsResult = await _repository.getCustomHabits();
+      final results = await Future.wait<Object>([
+        _repository.getDailyActivity(date),
+        _repository.getAllActivities(),
+        _repository.getCustomHabits(),
+      ]);
 
-      if (requestGeneration != _loadGeneration) {
+      final activityResult = results[0] as Result<DailyActivity, ActivityFailure>;
+      final historyResult =
+          results[1] as Result<List<DailyActivity>, ActivityFailure>;
+      final habitsResult =
+          results[2] as Result<List<CustomWorshipHabit>, ActivityFailure>;
+
+      if (!mounted || requestGeneration != _loadGeneration) {
         return;
       }
 
@@ -245,7 +253,7 @@ class ActivityNotifier extends StateNotifier<ActivityState> {
           );
       }
     } catch (_) {
-      if (requestGeneration != _loadGeneration) {
+      if (!mounted || requestGeneration != _loadGeneration) {
         return;
       }
 
@@ -364,7 +372,7 @@ class ActivityNotifier extends StateNotifier<ActivityState> {
     }
 
     final todayResult = await _repository.getDailyActivity(_todayDate);
-    if (todayResult is! Success<DailyActivity, ActivityFailure>) {
+    if (!mounted || todayResult is! Success<DailyActivity, ActivityFailure>) {
       return;
     }
 
@@ -375,6 +383,9 @@ class ActivityNotifier extends StateNotifier<ActivityState> {
 
     final updatedToday = todayActivity.copyWith(quranReadingOccurred: true);
     final saveResult = await _repository.saveDailyActivity(updatedToday);
+    if (!mounted) {
+      return;
+    }
     if (saveResult is Success<void, ActivityFailure>) {
       final updatedHistory = _upsertHistory(state.history, updatedToday);
       final analytics = _computeAnalytics(
@@ -497,6 +508,10 @@ class ActivityNotifier extends StateNotifier<ActivityState> {
         currentActivity.date,
       );
 
+      if (!mounted) {
+        return result is Success<void, ActivityFailure>;
+      }
+
       switch (result) {
         case Success():
           final updatedHistory = _upsertHistory(state.history, emptyDay);
@@ -527,6 +542,10 @@ class ActivityNotifier extends StateNotifier<ActivityState> {
           return false;
       }
     } catch (_) {
+      if (!mounted) {
+        return false;
+      }
+
       state = state.copyWith(
         isSaving: false,
         dailyActivity: () => currentActivity,
@@ -553,10 +572,13 @@ class ActivityNotifier extends StateNotifier<ActivityState> {
         updatedActivity: cleared,
         clearUndoSnapshot: true,
       );
-      return state.failure == null;
+      return mounted && state.failure == null;
     }
 
     final result = await _repository.saveDailyActivity(cleared);
+    if (!mounted) {
+      return result is Success<void, ActivityFailure>;
+    }
     if (result is Success<void, ActivityFailure>) {
       final updatedHistory = _upsertHistory(state.history, cleared);
       final analytics = _computeAnalytics(
@@ -663,6 +685,10 @@ class ActivityNotifier extends StateNotifier<ActivityState> {
     try {
       final result = await _repository.saveCustomHabits(nextHabits);
 
+      if (!mounted) {
+        return result is Success<void, ActivityFailure>;
+      }
+
       switch (result) {
         case Success():
           final analytics = _computeAnalytics(
@@ -689,6 +715,10 @@ class ActivityNotifier extends StateNotifier<ActivityState> {
           return false;
       }
     } catch (_) {
+      if (!mounted) {
+        return false;
+      }
+
       state = state.copyWith(
         isSaving: false,
         customHabits: previousHabits,
@@ -718,6 +748,10 @@ class ActivityNotifier extends StateNotifier<ActivityState> {
       final result = await _repository.saveDailyActivity(
         updatedActivity,
       );
+
+      if (!mounted) {
+        return;
+      }
 
       switch (result) {
         case Success():
@@ -751,6 +785,10 @@ class ActivityNotifier extends StateNotifier<ActivityState> {
           );
       }
     } catch (_) {
+      if (!mounted) {
+        return;
+      }
+
       state = state.copyWith(
         isSaving: false,
         dailyActivity: () => previousActivity,
@@ -835,17 +873,23 @@ final activityNotifierProvider =
       ),
     );
 
+    var disposed = false;
+    ref.onDispose(() {
+      disposed = true;
+    });
+
     final initialToday = ref.read(activityTodayDateProvider);
 
     final notifier = ActivityNotifier(
       getIt<ActivityRepository>(),
-      todayProvider: () => ref.read(activityTodayDateProvider),
+      todayProvider: () =>
+          disposed ? ActivityDateUtils.today() : ref.read(activityTodayDateProvider),
     );
 
     ref.listen<String>(
       activityTodayDateProvider,
       (previous, next) {
-        if (previous != next) {
+        if (!disposed && previous != next) {
           unawaited(notifier.syncTodayDate(next));
         }
       },

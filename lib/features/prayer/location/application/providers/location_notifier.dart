@@ -15,8 +15,8 @@ final locationNotifierProvider =
 );
 
 class LocationNotifier extends Notifier<LocationState> {
-  late final LocationService _locationService;
-  late final PrayerLocalDataSource _localDataSource;
+  LocationService get _locationService => getIt<LocationService>();
+  PrayerLocalDataSource get _localDataSource => getIt<PrayerLocalDataSource>();
 
   Future<void> _saveTail = Future<void>.value();
   int _selectionGeneration = 0;
@@ -24,9 +24,7 @@ class LocationNotifier extends Notifier<LocationState> {
 
   @override
   LocationState build() {
-    _locationService = getIt<LocationService>();
-    _localDataSource = getIt<PrayerLocalDataSource>();
-
+    _disposed = false;
     ref.onDispose(() {
       _disposed = true;
     });

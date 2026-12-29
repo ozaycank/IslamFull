@@ -106,7 +106,7 @@ class _SourceCard extends StatelessWidget {
               Align(
                 alignment: AlignmentDirectional.centerStart,
                 child: TextButton.icon(
-                  onPressed: () => _openUrl(url!),
+                  onPressed: () => _openUrl(context, url!),
                   icon: const Icon(Icons.open_in_new),
                   label: Text(linkLabel!),
                 ),
@@ -115,7 +115,7 @@ class _SourceCard extends StatelessWidget {
               Align(
                 alignment: AlignmentDirectional.centerStart,
                 child: TextButton.icon(
-                  onPressed: () => _openUrl(secondaryUrl!),
+                  onPressed: () => _openUrl(context, secondaryUrl!),
                   icon: const Icon(Icons.open_in_new),
                   label: Text(secondaryLinkLabel!),
                 ),
@@ -126,7 +126,29 @@ class _SourceCard extends StatelessWidget {
     );
   }
 
-  Future<void> _openUrl(String value) async {
-    await launchUrl(Uri.parse(value), mode: LaunchMode.externalApplication);
+  Future<void> _openUrl(BuildContext context, String value) async {
+    try {
+      final launched = await launchUrl(
+        Uri.parse(value),
+        mode: LaunchMode.externalApplication,
+      );
+      if (launched) {
+        return;
+      }
+    } catch (_) {
+      // User receives a localized fallback SnackBar below.
+    }
+
+    if (!context.mounted) {
+      return;
+    }
+
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Text(context.l10n.privacyLinkOpenFailed),
+        ),
+      );
   }
 }

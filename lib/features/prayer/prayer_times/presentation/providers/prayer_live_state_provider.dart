@@ -56,6 +56,18 @@ class PrayerLiveState {
     this.nextPrayer,
     this.timeRemaining = Duration.zero,
   });
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    return other is PrayerLiveState &&
+        other.currentPrayer == currentPrayer &&
+        other.nextPrayer == nextPrayer &&
+        other.timeRemaining == timeRemaining;
+  }
+
+  @override
+  int get hashCode => Object.hash(currentPrayer, nextPrayer, timeRemaining);
 }
 
 final prayerLiveStateProvider = Provider<PrayerLiveState>((ref) {

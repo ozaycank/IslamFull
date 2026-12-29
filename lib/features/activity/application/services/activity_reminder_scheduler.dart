@@ -28,11 +28,12 @@ class ActivityReminderScheduler {
     final location = _resolveLocation(timezoneId);
 
     if (location == null) {
-      developer.log(
-        'Activity reminder scheduling skipped because timezone could not be resolved: '
-        '$timezoneId',
-        name: 'ActivityReminderScheduler',
-      );
+      if (kDebugMode) {
+        developer.log(
+          'Activity reminder scheduling skipped because timezone could not be resolved.',
+          name: 'ActivityReminderScheduler',
+        );
+      }
       return 0;
     }
 
@@ -64,12 +65,14 @@ class ActivityReminderScheduler {
           scheduledCount++;
         }
       } catch (error, stackTrace) {
-        developer.log(
-          'Failed to schedule Activity reminder for $date.',
-          name: 'ActivityReminderScheduler',
-          error: error,
-          stackTrace: stackTrace,
-        );
+        if (kDebugMode) {
+          developer.log(
+            'Failed to schedule Activity reminder for $date.',
+            name: 'ActivityReminderScheduler',
+            error: error,
+            stackTrace: stackTrace,
+          );
+        }
       }
     }
 

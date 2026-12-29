@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:intl/intl.dart';
+import 'package:intl/intl.dart' hide TextDirection;
 
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/routing/app_routes.dart';
@@ -111,13 +111,15 @@ class _HomeHeader extends ConsumerWidget {
 
     // Use the selected prayer location's timezone rather than the device
     // timezone so the displayed civil date stays aligned with the schedule.
-    final targetNow = ref.watch(
-      prayerTargetTimeProvider,
+    final targetDate = ref.watch(
+      prayerTargetTimeProvider.select(
+        (dt) => DateTime(dt.year, dt.month, dt.day),
+      ),
     );
 
     final gregorianDate = DateFormat.yMMMMd(
       l10n.localeName,
-    ).format(targetNow);
+    ).format(targetDate);
 
     final rawHijriDate = prayerState.schedule?.today.hijriDateString;
 
@@ -539,8 +541,8 @@ class _PrayerSummary extends ConsumerWidget {
       prayerTimesNotifierProvider,
     );
 
-    final liveState = ref.watch(
-      prayerLiveStateProvider,
+    final nextPrayerName = ref.watch(
+      prayerLiveStateProvider.select((state) => state.nextPrayer?.name),
     );
 
     if (prayerState.isLoading) {
@@ -586,8 +588,7 @@ class _PrayerSummary extends ConsumerWidget {
                   return Row(
                     children: prayers.map(
                       (prayer) {
-                        final isNext =
-                            liveState.nextPrayer?.name == prayer.name;
+                        final isNext = nextPrayerName == prayer.name;
 
                         return Expanded(
                           child: _PrayerTimeItem(
@@ -613,7 +614,7 @@ class _PrayerSummary extends ConsumerWidget {
                   runSpacing: AppSpacing.md,
                   children: prayers.map(
                     (prayer) {
-                      final isNext = liveState.nextPrayer?.name == prayer.name;
+                      final isNext = nextPrayerName == prayer.name;
 
                       return SizedBox(
                         width: itemWidth,
@@ -911,22 +912,12 @@ class _DailyVerseCard extends ConsumerWidget {
                     return Column(
                       children: [
                         Text(
-                          'بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ',
-                          style: textTheme.titleMedium?.copyWith(
-                            color: colorScheme.primary,
-                            fontWeight: FontWeight.bold,
-                          ),
-                          textAlign: TextAlign.center,
-                        ),
-                        const SizedBox(
-                          height: AppSpacing.md,
-                        ),
-                        Text(
                           content.arabicText,
                           style: textTheme.headlineSmall?.copyWith(
                             color: colorScheme.onSurface,
-                            height: 1.8,
+                            height: 2.0,
                           ),
+                          textDirection: TextDirection.rtl,
                           textAlign: TextAlign.center,
                         ),
                         const SizedBox(
@@ -1030,8 +1021,9 @@ class _ShahadaCard extends ConsumerWidget {
             style: textTheme.headlineSmall?.copyWith(
               color: colorScheme.primary,
               fontWeight: FontWeight.bold,
-              height: 1.6,
+              height: 1.8,
             ),
+            textDirection: TextDirection.rtl,
             textAlign: TextAlign.center,
           ),
           const SizedBox(

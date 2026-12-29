@@ -52,10 +52,13 @@ class _ZakatCalculatorScreenState extends State<ZakatCalculatorScreen> {
   }
 
   double _parseAmount(TextEditingController controller) {
-    return double.tryParse(
-          controller.text.trim().replaceAll(',', '.'),
-        ) ??
-        0.0;
+    final parsed = double.tryParse(
+      controller.text.trim().replaceAll(',', '.'),
+    );
+    if (parsed == null || !parsed.isFinite || parsed < 0) {
+      return 0.0;
+    }
+    return parsed;
   }
 
   void _calculateZakat() {
@@ -78,11 +81,15 @@ class _ZakatCalculatorScreenState extends State<ZakatCalculatorScreen> {
 
     final calculatedNetWealth = totalGrossWealth - deductions;
 
-    // A negative zakatable balance does not produce negative wealth.
-    _totalNetWealth = calculatedNetWealth > 0 ? calculatedNetWealth : 0;
+    // A negative or non-finite balance does not produce invalid wealth.
+    _totalNetWealth =
+        calculatedNetWealth.isFinite && calculatedNetWealth > 0
+            ? calculatedNetWealth
+            : 0;
 
     // Gold nisab reference used by the Presidency of Religious Affairs.
-    _nisabThreshold = 80.18 * goldPrice;
+    final computedNisab = 80.18 * goldPrice;
+    _nisabThreshold = computedNisab.isFinite ? computedNisab : 0;
 
     // An estimated payable amount is shown only when both the current nisab
     // comparison and the lunar-year condition are confirmed.
@@ -115,6 +122,7 @@ class _ZakatCalculatorScreenState extends State<ZakatCalculatorScreen> {
           decimal: true,
         ),
         inputFormatters: [
+          LengthLimitingTextInputFormatter(15),
           FilteringTextInputFormatter.allow(
             RegExp(r'^\d+[\.,]?\d*'),
           ),
@@ -142,7 +150,7 @@ class _ZakatCalculatorScreenState extends State<ZakatCalculatorScreen> {
             value.trim().replaceAll(',', '.'),
           );
 
-          if (parsed == null || parsed <= 0) {
+          if (parsed == null || !parsed.isFinite || parsed <= 0) {
             return l10n.zakatGoldPricePositive;
           }
 

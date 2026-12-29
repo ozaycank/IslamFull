@@ -15,13 +15,17 @@ final prayerSettingsNotifierProvider =
 );
 
 class PrayerSettingsNotifier extends Notifier<PrayerSettingsState> {
-  late final CalculationMethodRepository _repository;
-  late final PrayerLocalDataSource _localDataSource;
+  CalculationMethodRepository get _repository =>
+      getIt<CalculationMethodRepository>();
+  PrayerLocalDataSource get _localDataSource => getIt<PrayerLocalDataSource>();
+  bool _disposed = false;
 
   @override
   PrayerSettingsState build() {
-    _repository = getIt<CalculationMethodRepository>();
-    _localDataSource = getIt<PrayerLocalDataSource>();
+    _disposed = false;
+    ref.onDispose(() {
+      _disposed = true;
+    });
 
     Future.microtask(
       () => loadSettings(),
@@ -31,44 +35,67 @@ class PrayerSettingsNotifier extends Notifier<PrayerSettingsState> {
   }
 
   Future<void> loadSettings() async {
+    if (_disposed) {
+      return;
+    }
+
     state = state.copyWith(
       isLoading: true,
       failure: () => null,
     );
 
-    final methodsResult = await _repository.getCalculationMethods();
+    try {
+      final methodsResult = await _repository.getCalculationMethods();
+      final asrConventionsResult = await _repository.getAsrConventions();
 
-    final asrConventionsResult = await _repository.getAsrConventions();
+      final selectedMethodId =
+          await _localDataSource.getSelectedCalculationMethodId() ??
+              'diyar_turk';
 
-    final selectedMethodId =
-        await _localDataSource.getSelectedCalculationMethodId() ?? 'diyar_turk';
+      final selectedAsrConventionId =
+          await _localDataSource.getSelectedAsrConventionId() ??
+              AsrConvention.singleShadowId;
 
-    final selectedAsrConventionId =
-        await _localDataSource.getSelectedAsrConventionId() ??
-            AsrConvention.singleShadowId;
+      final selectedHighLat =
+          await _localDataSource.getSelectedHighLatitudeStrategy();
 
-    final selectedHighLat =
-        await _localDataSource.getSelectedHighLatitudeStrategy();
+      if (_disposed) {
+        return;
+      }
 
-    if (methodsResult is Success && asrConventionsResult is Success) {
+      if (methodsResult case Success(value: final methods)) {
+        if (asrConventionsResult case Success(value: final asrConventions)) {
+          state = state.copyWith(
+            isLoading: false,
+            availableMethods: methods,
+            availableAsrConventions: asrConventions,
+            selectedMethodId: selectedMethodId,
+            selectedAsrConventionId: selectedAsrConventionId,
+            selectedHighLatStrategy: selectedHighLat,
+          );
+
+          return;
+        }
+      }
+
       state = state.copyWith(
         isLoading: false,
-        availableMethods: (methodsResult as Success).value,
-        availableAsrConventions: (asrConventionsResult as Success).value,
-        selectedMethodId: selectedMethodId,
-        selectedAsrConventionId: selectedAsrConventionId,
-        selectedHighLatStrategy: selectedHighLat,
+        failure: () => const PrayerCalculationFailure(
+          'Failed to load settings',
+        ),
       );
+    } catch (_) {
+      if (_disposed) {
+        return;
+      }
 
-      return;
+      state = state.copyWith(
+        isLoading: false,
+        failure: () => const PrayerCalculationFailure(
+          'Failed to load settings',
+        ),
+      );
     }
-
-    state = state.copyWith(
-      isLoading: false,
-      failure: () => const PrayerCalculationFailure(
-        'Failed to load settings',
-      ),
-    );
   }
 
   Future<bool> updateMethod(
@@ -79,25 +106,40 @@ class PrayerSettingsNotifier extends Notifier<PrayerSettingsState> {
       failure: () => null,
     );
 
-    final result = await _repository.updateCalculationMethod(
-      id,
-    );
-
-    if (result is Success) {
-      state = state.copyWith(
-        isSaving: false,
-        selectedMethodId: id,
+    try {
+      final result = await _repository.updateCalculationMethod(
+        id,
       );
 
-      return true;
+      if (_disposed) {
+        return false;
+      }
+
+      switch (result) {
+        case Success():
+          state = state.copyWith(
+            isSaving: false,
+            selectedMethodId: id,
+          );
+          return true;
+        case ResultFailure(failure: final failure):
+          state = state.copyWith(
+            isSaving: false,
+            failure: () => failure,
+          );
+          return false;
+      }
+    } catch (_) {
+      if (!_disposed) {
+        state = state.copyWith(
+          isSaving: false,
+          failure: () => const PrayerCalculationFailure(
+            'Failed to save calculation method',
+          ),
+        );
+      }
+      return false;
     }
-
-    state = state.copyWith(
-      isSaving: false,
-      failure: () => (result as ResultFailure).failure as PrayerFailure,
-    );
-
-    return false;
   }
 
   Future<bool> updateAsrConvention(
@@ -108,25 +150,40 @@ class PrayerSettingsNotifier extends Notifier<PrayerSettingsState> {
       failure: () => null,
     );
 
-    final result = await _repository.updateAsrConvention(
-      id,
-    );
-
-    if (result is Success) {
-      state = state.copyWith(
-        isSaving: false,
-        selectedAsrConventionId: id,
+    try {
+      final result = await _repository.updateAsrConvention(
+        id,
       );
 
-      return true;
+      if (_disposed) {
+        return false;
+      }
+
+      switch (result) {
+        case Success():
+          state = state.copyWith(
+            isSaving: false,
+            selectedAsrConventionId: id,
+          );
+          return true;
+        case ResultFailure(failure: final failure):
+          state = state.copyWith(
+            isSaving: false,
+            failure: () => failure,
+          );
+          return false;
+      }
+    } catch (_) {
+      if (!_disposed) {
+        state = state.copyWith(
+          isSaving: false,
+          failure: () => const PrayerCalculationFailure(
+            'Failed to save Asr convention',
+          ),
+        );
+      }
+      return false;
     }
-
-    state = state.copyWith(
-      isSaving: false,
-      failure: () => (result as ResultFailure).failure as PrayerFailure,
-    );
-
-    return false;
   }
 
   Future<bool> updateHighLatitudeStrategy(
@@ -142,19 +199,25 @@ class PrayerSettingsNotifier extends Notifier<PrayerSettingsState> {
         strategy,
       );
 
+      if (_disposed) {
+        return false;
+      }
+
       state = state.copyWith(
         isSaving: false,
         selectedHighLatStrategy: strategy,
       );
 
       return true;
-    } catch (e) {
-      state = state.copyWith(
-        isSaving: false,
-        failure: () => PrayerCalculationFailure(
-          'Failed to save strategy: $e',
-        ),
-      );
+    } catch (_) {
+      if (!_disposed) {
+        state = state.copyWith(
+          isSaving: false,
+          failure: () => const PrayerCalculationFailure(
+            'Failed to save strategy',
+          ),
+        );
+      }
 
       return false;
     }

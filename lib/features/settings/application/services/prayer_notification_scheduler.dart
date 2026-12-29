@@ -41,10 +41,12 @@ class PrayerNotificationScheduler {
     final timezone = _resolveLocation(location.timezoneIdentifier);
 
     if (timezone == null) {
-      developer.log(
-        'Prayer notification scheduling skipped because timezone could not be resolved.',
-        name: 'PrayerNotificationScheduler',
-      );
+      if (kDebugMode) {
+        developer.log(
+          'Prayer notification scheduling skipped because timezone could not be resolved.',
+          name: 'PrayerNotificationScheduler',
+        );
+      }
       return;
     }
 
@@ -82,20 +84,24 @@ class PrayerNotificationScheduler {
           case Success(value: final day):
             prayerDay = day;
           case ResultFailure(failure: final failure):
-            developer.log(
-              'Prayer notification calculation failed for $targetDate.',
-              name: 'PrayerNotificationScheduler',
-              error: failure,
-            );
+            if (kDebugMode) {
+              developer.log(
+                'Prayer notification calculation failed for $targetDate.',
+                name: 'PrayerNotificationScheduler',
+                error: failure,
+              );
+            }
             continue;
         }
       } catch (error, stackTrace) {
-        developer.log(
-          'Prayer notification preparation failed for $targetDate.',
-          name: 'PrayerNotificationScheduler',
-          error: error,
-          stackTrace: stackTrace,
-        );
+        if (kDebugMode) {
+          developer.log(
+            'Prayer notification preparation failed for $targetDate.',
+            name: 'PrayerNotificationScheduler',
+            error: error,
+            stackTrace: stackTrace,
+          );
+        }
         continue;
       }
 
@@ -128,13 +134,15 @@ class PrayerNotificationScheduler {
               location.timezoneIdentifier,
             );
           } catch (error, stackTrace) {
-            developer.log(
-              'Failed to schedule the ${prayer.name.name} reminder '
-              'on $targetDate.',
-              name: 'PrayerNotificationScheduler',
-              error: error,
-              stackTrace: stackTrace,
-            );
+            if (kDebugMode) {
+              developer.log(
+                'Failed to schedule the ${prayer.name.name} reminder '
+                'on $targetDate.',
+                name: 'PrayerNotificationScheduler',
+                error: error,
+                stackTrace: stackTrace,
+              );
+            }
           }
         }
 
@@ -148,13 +156,15 @@ class PrayerNotificationScheduler {
             location.timezoneIdentifier,
           );
         } catch (error, stackTrace) {
-          developer.log(
-            'Failed to schedule the exact-time ${prayer.name.name} '
-            'notification on $targetDate.',
-            name: 'PrayerNotificationScheduler',
-            error: error,
-            stackTrace: stackTrace,
-          );
+          if (kDebugMode) {
+            developer.log(
+              'Failed to schedule the exact-time ${prayer.name.name} '
+              'notification on $targetDate.',
+              name: 'PrayerNotificationScheduler',
+              error: error,
+              stackTrace: stackTrace,
+            );
+          }
         }
       }
     }

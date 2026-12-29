@@ -7,7 +7,7 @@ class SecureStorageService {
 
   // Serialize sensitive writes with withdrawal cleanup. A consent epoch
   // prevents an old queued operation from writing after fresh consent.
-  Future<void> _religiousProgressWriteTail = Future<void>.value();
+  Future<void>? _religiousProgressWriteTail;
   int _religiousProgressConsentEpoch = 0;
 
   SecureStorageService()
@@ -51,9 +51,10 @@ class SecureStorageService {
 
   // Bump this whenever the scope or purposes of the consent change.
   // The current version covers worship activity, New Muslim Journey progress,
-  // last-read Quran verse, and Quran bookmarks, all saved locally.
+  // last-read Quran verse, Quran bookmarks, and ElifBa learning progress, all
+  // saved locally.
   static const String currentReligiousProgressConsentVersion =
-      'religious-progress-v2';
+      'religious-progress-v3';
 
   static const String _currentConsentGrantValue =
       'granted:$currentReligiousProgressConsentVersion';
@@ -294,7 +295,7 @@ class SecureStorageService {
   }) {
     final writeEpoch = _religiousProgressConsentEpoch;
 
-    final operation = _religiousProgressWriteTail.then<void>((_) async {
+    Future<void> performWrite() async {
       if (writeEpoch != _religiousProgressConsentEpoch ||
           !await getReligiousProgressConsent()) {
         return;
@@ -312,14 +313,25 @@ class SecureStorageService {
           }
         }
       }
-    });
+    }
+
+    final previous = _religiousProgressWriteTail;
+    final operation = previous == null
+        ? performWrite()
+        : previous.then<void>((_) => performWrite());
 
     // Keep the queue usable after a failed platform write, while propagating
     // that failure to the original caller.
-    _religiousProgressWriteTail = operation.then<void>(
+    final tail = operation.then<void>(
       (_) {},
       onError: (Object _, StackTrace __) {},
     );
+    _religiousProgressWriteTail = tail;
+    tail.whenComplete(() {
+      if (identical(_religiousProgressWriteTail, tail)) {
+        _religiousProgressWriteTail = null;
+      }
+    });
     return operation;
   }
 
@@ -354,8 +366,29 @@ class SecureStorageService {
     );
   }
 
+  Future<void> _enqueueReligiousProgressDelete(String key) {
+    final previous = _religiousProgressWriteTail;
+    final operation = previous == null
+        ? delete(key: key)
+        : previous.then<void>((_) => delete(key: key));
+    final tail = operation.then<void>(
+      (_) {},
+      onError: (Object _, StackTrace __) {},
+    );
+    _religiousProgressWriteTail = tail;
+    tail.whenComplete(() {
+      if (identical(_religiousProgressWriteTail, tail)) {
+        _religiousProgressWriteTail = null;
+      }
+    });
+    return operation;
+  }
+
   Future<void> clearReligiousProgressData() async {
-    await _religiousProgressWriteTail;
+    final pendingWrite = _religiousProgressWriteTail;
+    if (pendingWrite != null) {
+      await pendingWrite;
+    }
 
     await delete(
       key: keyActivityRecords,
@@ -376,10 +409,14 @@ class SecureStorageService {
     await delete(
       key: keyQuranBookmarks,
     );
+
+    await delete(
+      key: keyElifbaProgress,
+    );
   }
 
   Future<String?> getJourneyReviewedSteps() {
-    return read(
+    return readReligiousProgressData(
       key: keyJourneyReviewedSteps,
     );
   }
@@ -394,7 +431,7 @@ class SecureStorageService {
   }
 
   Future<String?> getJourneyLastVisitedStep() {
-    return read(
+    return readReligiousProgressData(
       key: keyJourneyLastVisitedStep,
     );
   }
@@ -403,10 +440,7 @@ class SecureStorageService {
     String? value,
   ) async {
     if (value == null) {
-      await delete(
-        key: keyJourneyLastVisitedStep,
-      );
-
+      await _enqueueReligiousProgressDelete(keyJourneyLastVisitedStep);
       return;
     }
 
@@ -417,7 +451,7 @@ class SecureStorageService {
   }
 
   Future<String?> getElifbaProgress() {
-    return read(
+    return readReligiousProgressData(
       key: keyElifbaProgress,
     );
   }
@@ -425,16 +459,14 @@ class SecureStorageService {
   Future<void> setElifbaProgress(
     String value,
   ) async {
-    await write(
+    await writeReligiousProgressData(
       key: keyElifbaProgress,
       value: value,
     );
   }
 
   Future<void> deleteElifbaProgress() async {
-    await delete(
-      key: keyElifbaProgress,
-    );
+    await _enqueueReligiousProgressDelete(keyElifbaProgress);
   }
 
   Future<void> clearAll() async {

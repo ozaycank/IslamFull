@@ -109,6 +109,7 @@ void main() {
         SecureStorageService.keyJourneyLastVisitedStep: 'visited',
         SecureStorageService.keyQuranLastRead: 'verse',
         SecureStorageService.keyQuranBookmarks: 'bookmarks',
+        SecureStorageService.keyElifbaProgress: 'elifba',
         SecureStorageService.keyThemeMode: 'dark',
       });
 
@@ -129,6 +130,7 @@ void main() {
         SecureStorageService.keyJourneyLastVisitedStep,
         SecureStorageService.keyQuranLastRead,
         SecureStorageService.keyQuranBookmarks,
+        SecureStorageService.keyElifbaProgress,
       ]) {
         expect(storage.values.containsKey(key), isFalse);
       }
@@ -169,8 +171,9 @@ void main() {
       );
       expect(policy, contains('Quran bookmarks'));
       expect(policy, contains('New Muslim Journey'));
+      expect(policy, contains('ElifBa'));
       expect(policy, contains('withdraw'));
-      expect(policy, contains('October 13, 2026'));
+      expect(policy, contains('December 29, 2026'));
       expect(
         policy,
         isNot(contains('Geocoding fallback powered by')),

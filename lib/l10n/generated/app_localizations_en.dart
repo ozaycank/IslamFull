@@ -30,9 +30,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get navActivity => 'Activity';
 
   @override
-  String get navProfile => 'Profile';
-
-  @override
   String get prayerTitle => 'Prayer Times';
 
   @override
@@ -620,7 +617,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyDataDesc =>
-      'Feature settings and personal-use records may be stored locally on your device. This can include prayer settings and selected location, notification and appearance preferences, New Muslim Journey progress, Quran reading progress and bookmarks, reader settings and worship activity records. IslamFull does not sell personal data, and the current app does not require an IslamFull account.';
+      'Feature settings and personal-use records may be stored locally on your device. This can include prayer settings and selected location, notification and appearance preferences, New Muslim Journey progress, Quran reading progress and bookmarks, ElifBa learning progress, reader settings, and worship activity records. IslamFull does not sell personal data, and the current app does not require an IslamFull account.';
 
   @override
   String get privacyLocationTitle => 'Location';
@@ -634,7 +631,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyNotificationsDesc =>
-      'If you enable reminders, IslamFull schedules prayer and Daily Verse notifications locally on your device. Notification permission is controlled by the operating system. On supported Android versions, precise scheduling may also depend on the system\'s exact-alarm access.';
+      'If you enable reminders, IslamFull schedules prayer, Daily Verse, and optional daily worship log reminder notifications locally on your device. Notification permission is controlled by the operating system. On supported Android versions, precise scheduling may also depend on the system\'s exact-alarm access.';
 
   @override
   String get privacyStorageTitle => 'Local storage and security';
@@ -648,7 +645,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyExternalDesc =>
-      'IslamFull may use operating-system services such as geocoding to obtain a readable place name. The relevant platform provider may process that request according to its own privacy practices. External links you choose to open, including official Diyanet pages, are governed by the destination service\'s own terms and privacy practices.';
+      'IslamFull may use operating-system services such as geocoding to obtain a readable place name. The relevant platform provider may process that request according to its own privacy practices. External links you choose to open, including Diyanet, QuranEnc.com, Tanzil.net, and GitHub (IslamHouse-API) source pages, are governed by the destination service\'s own terms and privacy practices.';
 
   @override
   String get privacyRetentionTitle => 'Retention and deletion';
@@ -680,7 +677,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'IslamFull is an informational and personal-use assistant. Calculations and guidance should not be treated as a guarantee, an individual fatwa, medical advice, financial advice or an official administrative decision. You remain responsible for decisions made using the application.';
 
   @override
-  String get privacyUpdated => 'Last updated: October 13, 2026';
+  String get privacyUpdated => 'Last updated: December 29, 2026';
 
   @override
   String get preferencesTitle => 'Preferences';
@@ -2111,7 +2108,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyReligiousProgressDesc =>
-      'Optional local religious progress saving covers worship activity, New Muslim Journey reviewed/visited steps, the last-read Quran verse and Quran bookmarks on this device. You can decline and continue reading the Quran and using the rest of IslamFull. These records are not sent to an IslamFull account or analytics service. You can withdraw permission and delete these records at any time. When this consent scope changes, an earlier permission is not reused; previously saved local religious progress is deleted before a new opt-in.';
+      'Optional local religious progress saving covers worship activity (including custom goals and reflection notes), New Muslim Journey reviewed/visited steps, the last-read Quran verse, Quran bookmarks, and ElifBa learning progress on this device. You can decline and continue reading the Quran, studying ElifBa, and using the rest of IslamFull. These records are not sent to an IslamFull account or analytics service. You can withdraw permission and delete these records at any time. When this consent scope changes, an earlier permission is not reused; previously saved local religious progress is deleted before a new opt-in.';
 
   @override
   String get privacyReligiousProgressAllow => 'Allow Local Progress Saving';
@@ -2125,7 +2122,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyReligiousProgressWithdrawConfirmDesc =>
-      'This will stop optional local progress saving and delete worship activity, New Muslim Journey progress, your last-read Quran verse, and Quran bookmarks from this device. Quran reading, learning guides, and prayer calculations remain available.';
+      'This will stop optional local progress saving, disable the optional worship log reminder, and delete worship activity, New Muslim Journey progress, your last-read Quran verse, Quran bookmarks, and ElifBa learning progress from this device. Quran reading, ElifBa lessons, learning guides, and prayer calculations remain available.';
 
   @override
   String get privacyReligiousProgressActionFailed =>

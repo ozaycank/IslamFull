@@ -38,6 +38,14 @@ void main() {
         LegalLinks.privacyPolicyUriForLanguage('en').toString(),
         LegalLinks.privacyPolicyUrl,
       );
+      expect(
+        LegalLinks.privacyPolicyUriForLanguage('ar').toString(),
+        'https://ozaycank.github.io/IslamFull/privacy-ar.html',
+      );
+      expect(
+        LegalLinks.privacyPolicyUriForLanguage('ar-SA').scheme,
+        'https',
+      );
     },
   );
 

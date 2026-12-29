@@ -171,7 +171,7 @@ void main() {
   );
 
   test(
-    'iOS location permission has English and Turkish purpose strings',
+    'iOS location permission has English, Turkish, and Arabic purpose strings and export compliance declaration',
     () {
       final en = File(
         'ios/Runner/en.lproj/InfoPlist.strings',
@@ -179,23 +179,54 @@ void main() {
       final tr = File(
         'ios/Runner/tr.lproj/InfoPlist.strings',
       ).readAsStringSync();
+      final ar = File(
+        'ios/Runner/ar.lproj/InfoPlist.strings',
+      ).readAsStringSync();
+      final infoPlist = File(
+        'ios/Runner/Info.plist',
+      ).readAsStringSync();
       final project = File(
         'ios/Runner.xcodeproj/project.pbxproj',
       ).readAsStringSync();
       expect(en, contains('NSLocationWhenInUseUsageDescription'));
       expect(tr, contains('NSLocationWhenInUseUsageDescription'));
+      expect(ar, contains('NSLocationWhenInUseUsageDescription'));
+      expect(infoPlist, contains('ITSAppUsesNonExemptEncryption'));
       expect(project, contains('InfoPlist.strings in Resources'));
+      expect(project, contains('ar.lproj/InfoPlist.strings'));
     },
   );
 
   test(
-    'published Turkish notice covers local religious progress and contact',
+    'Android declares https/mailto queries and configures ProGuard rules for release builds',
     () {
-      final notice = File('docs/privacy-tr.html').readAsStringSync();
-      expect(notice, contains('religious-progress-v2'));
-      expect(notice, contains('islamfull.app@gmail.com'));
-      expect(notice, contains('Yeni Müslüman Yolculuğu'));
-      expect(notice, contains('OpenStreetMap Nominatim'));
+      final manifest = File(
+        'android/app/src/main/AndroidManifest.xml',
+      ).readAsStringSync();
+      final gradle = File('android/app/build.gradle.kts').readAsStringSync();
+      final proguard = File('android/app/proguard-rules.pro');
+
+      expect(manifest, contains('android:scheme="https"'));
+      expect(manifest, contains('android:scheme="mailto"'));
+      expect(proguard.existsSync(), isTrue);
+      expect(gradle, contains('proguard-rules.pro'));
+    },
+  );
+
+  test(
+    'published Turkish and Arabic notices cover local religious progress and contact',
+    () {
+      final trNotice = File('docs/privacy-tr.html').readAsStringSync();
+      expect(trNotice, contains('religious-progress-v3'));
+      expect(trNotice, contains('islamfull.app@gmail.com'));
+      expect(trNotice, contains('Yeni Müslüman Yolculuğu'));
+      expect(trNotice, contains('ElifBa'));
+      expect(trNotice, contains('OpenStreetMap Nominatim'));
+
+      final arNotice = File('docs/privacy-ar.html').readAsStringSync();
+      expect(arNotice, contains('religious-progress-v3'));
+      expect(arNotice, contains('islamfull.app@gmail.com'));
+      expect(arNotice, contains('OpenStreetMap Nominatim'));
     },
   );
 }

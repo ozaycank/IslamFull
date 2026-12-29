@@ -12,6 +12,7 @@ import '../../../location/application/states/location_state.dart';
 import '../../../location/presentation/utils/location_failure_localizer.dart';
 import '../../../location/presentation/widgets/location_resume_recovery_listener.dart';
 import '../../../prayer_times/application/providers/prayer_times_notifier.dart';
+import '../../../prayer_times/domain/entities/prayer_time.dart';
 import '../../../prayer_times/presentation/providers/prayer_live_state_provider.dart';
 import '../../../prayer_times/presentation/widgets/prayer_card.dart';
 import '../utils/presentation_localizer.dart';
@@ -39,10 +40,6 @@ class PrayerHomeScreen extends ConsumerWidget {
   ) {
     final state = ref.watch(
       prayerTimesNotifierProvider,
-    );
-
-    final liveState = ref.watch(
-      prayerLiveStateProvider,
     );
 
     final locationState = ref.watch(
@@ -101,15 +98,6 @@ class PrayerHomeScreen extends ConsumerWidget {
     final today = state.schedule?.today;
     final location = state.location;
 
-    final rawRemaining = liveState.timeRemaining;
-
-    final remaining = rawRemaining.isNegative ? Duration.zero : rawRemaining;
-
-    final timeRemainingString =
-        '${remaining.inHours.toString().padLeft(2, '0')}:'
-        '${(remaining.inMinutes % 60).toString().padLeft(2, '0')}:'
-        '${(remaining.inSeconds % 60).toString().padLeft(2, '0')}';
-
     return Scaffold(
       appBar: AppBar(
         title: Text(
@@ -154,21 +142,16 @@ class PrayerHomeScreen extends ConsumerWidget {
                 ),
                 children: [
                   if (today != null && location != null)
-                    PrayerHeader(
+                    _LivePrayerHeader(
                       cityName: location.cityName,
                       subAdministrativeArea: location.administrativeArea,
                       countryName: location.countryName,
                       latitude: location.latitude,
                       longitude: location.longitude,
-                      hijriYear: null,
-                      hijriMonthIndex: null,
-                      hijriDay: null,
                       customHijriString: PresentationLocalizer.formatSmartHijri(
                         context,
                         today.hijriDateString,
                       ),
-                      nextPrayerNameRaw: liveState.nextPrayer?.name.name,
-                      timeRemaining: timeRemainingString,
                     ),
                   const SizedBox(
                     height: AppSpacing.lg,
@@ -177,9 +160,8 @@ class PrayerHomeScreen extends ConsumerWidget {
                     title: l10n.prayerTitle,
                   ),
                   if (today != null)
-                    PrayerCard(
+                    _LivePrayerCard(
                       prayerTimes: today.prayerTimes,
-                      liveState: liveState,
                     ),
                   const SizedBox(
                     height: AppSpacing.lg,
@@ -217,6 +199,70 @@ class PrayerHomeScreen extends ConsumerWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+class _LivePrayerHeader extends ConsumerWidget {
+  final String? cityName;
+  final String? subAdministrativeArea;
+  final String? countryName;
+  final double latitude;
+  final double longitude;
+  final String? customHijriString;
+
+  const _LivePrayerHeader({
+    required this.cityName,
+    required this.subAdministrativeArea,
+    required this.countryName,
+    required this.latitude,
+    required this.longitude,
+    required this.customHijriString,
+  });
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final liveState = ref.watch(prayerLiveStateProvider);
+    final rawRemaining = liveState.timeRemaining;
+    final remaining = rawRemaining.isNegative ? Duration.zero : rawRemaining;
+
+    final timeRemainingString =
+        '${remaining.inHours.toString().padLeft(2, '0')}:'
+        '${(remaining.inMinutes % 60).toString().padLeft(2, '0')}:'
+        '${(remaining.inSeconds % 60).toString().padLeft(2, '0')}';
+
+    return PrayerHeader(
+      cityName: cityName,
+      subAdministrativeArea: subAdministrativeArea,
+      countryName: countryName,
+      latitude: latitude,
+      longitude: longitude,
+      hijriYear: null,
+      hijriMonthIndex: null,
+      hijriDay: null,
+      customHijriString: customHijriString,
+      nextPrayerNameRaw: liveState.nextPrayer?.name.name,
+      timeRemaining: timeRemainingString,
+    );
+  }
+}
+
+class _LivePrayerCard extends ConsumerWidget {
+  final List<PrayerTime> prayerTimes;
+
+  const _LivePrayerCard({
+    required this.prayerTimes,
+  });
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final nextPrayer = ref.watch(
+      prayerLiveStateProvider.select((state) => state.nextPrayer),
+    );
+
+    return PrayerCard(
+      prayerTimes: prayerTimes,
+      liveState: PrayerLiveState(nextPrayer: nextPrayer),
     );
   }
 }

@@ -135,17 +135,38 @@ class _ReferenceLinkButton extends StatelessWidget {
     required this.url,
   });
 
+  Future<void> _openUrl(BuildContext context) async {
+    try {
+      final launched = await launchUrl(
+        Uri.parse(url),
+        mode: LaunchMode.externalApplication,
+      );
+      if (launched) {
+        return;
+      }
+    } catch (_) {
+      // User receives a localized fallback SnackBar below.
+    }
+
+    if (!context.mounted) {
+      return;
+    }
+
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Text(context.l10n.privacyLinkOpenFailed),
+        ),
+      );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Align(
       alignment: AlignmentDirectional.centerStart,
       child: TextButton.icon(
-        onPressed: () async {
-          await launchUrl(
-            Uri.parse(url),
-            mode: LaunchMode.externalApplication,
-          );
-        },
+        onPressed: () => _openUrl(context),
         icon: const Icon(Icons.open_in_new, size: 18),
         label: Text(label),
       ),

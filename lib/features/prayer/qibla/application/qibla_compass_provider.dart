@@ -79,14 +79,12 @@ final qiblaCompassProvider =
 class QiblaCompassNotifier extends AutoDisposeNotifier<QiblaCompassState> {
   StreamSubscription<Result<DeviceHeading?, CompassFailure>>? _subscription;
 
-  late final DeviceHeadingService _headingService;
+  DeviceHeadingService get _headingService => getIt<DeviceHeadingService>();
 
-  late final CircularSmoothingFilter _smoothingFilter;
+  CircularSmoothingFilter _smoothingFilter = CircularSmoothingFilter();
 
   @override
   QiblaCompassState build() {
-    _headingService = getIt<DeviceHeadingService>();
-
     _smoothingFilter = CircularSmoothingFilter();
 
     ref.listen(

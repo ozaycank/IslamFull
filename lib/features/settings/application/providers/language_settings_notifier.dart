@@ -23,15 +23,19 @@ final languageSettingsNotifierProvider =
 class LanguageSettingsNotifier extends Notifier<LanguageState> {
   static const String _languageKey = 'app_language_preference';
 
-  late final SecureStorageService _storage;
+  SecureStorageService get _storage => getIt<SecureStorageService>();
 
   // A saved preference must not overwrite a newer manual selection
   // if the secure-storage read finishes after the user changes language.
   bool _changedLocally = false;
+  bool _disposed = false;
 
   @override
   LanguageState build() {
-    _storage = getIt<SecureStorageService>();
+    _disposed = false;
+    ref.onDispose(() {
+      _disposed = true;
+    });
 
     final deviceLocale = WidgetsBinding.instance.platformDispatcher.locale;
 
@@ -54,7 +58,7 @@ class LanguageSettingsNotifier extends Notifier<LanguageState> {
         key: _languageKey,
       );
 
-      if (_changedLocally) {
+      if (_disposed || _changedLocally) {
         return;
       }
 

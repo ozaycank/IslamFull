@@ -156,12 +156,15 @@ void main() {
       await getIt.reset();
     });
 
-    test('persists completed lessons, last visit, practice score across restarts and resets cleanly',
+    test(
+        'persists completed lessons, last visit, practice score across restarts and resets cleanly when consent is granted',
         () async {
+      await storage.setReligiousProgressConsent(true);
+
       final container1 = ProviderContainer();
       addTearDown(container1.dispose);
 
-      container1.read(elifbaProgressProvider);
+      container1.listen(elifbaProgressProvider, (_, __) {});
       await pumpEventQueue();
 
       final notifier1 = container1.read(elifbaProgressProvider.notifier);
@@ -188,7 +191,7 @@ void main() {
       final container2 = ProviderContainer();
       addTearDown(container2.dispose);
 
-      container2.read(elifbaProgressProvider);
+      container2.listen(elifbaProgressProvider, (_, __) {});
       await pumpEventQueue();
 
       final restored = container2.read(elifbaProgressProvider);
@@ -210,13 +213,40 @@ void main() {
       expect(storage.values[SecureStorageService.keyElifbaProgress], isNull);
     });
 
+    test(
+        'keeps ElifBa usable in session without writing to disk when consent is not granted',
+        () async {
+      final container = ProviderContainer();
+      addTearDown(container.dispose);
+
+      container.listen(elifbaProgressProvider, (_, __) {});
+      await pumpEventQueue();
+
+      final notifier = container.read(elifbaProgressProvider.notifier);
+      await notifier.setLessonCompleted(
+        moduleId: ElifbaModuleId.letters,
+        lessonId: 'letters_alphabet',
+        completed: true,
+      );
+
+      expect(
+        container
+            .read(elifbaProgressProvider)
+            .progress
+            .isLessonCompleted('letters_alphabet'),
+        isTrue,
+      );
+      expect(storage.values[SecureStorageService.keyElifbaProgress], isNull);
+    });
+
     test('recovers safely when stored ElifBa JSON is corrupted', () async {
+      await storage.setReligiousProgressConsent(true);
       storage.values[SecureStorageService.keyElifbaProgress] = '{corrupted';
 
       final container = ProviderContainer();
       addTearDown(container.dispose);
 
-      container.read(elifbaProgressProvider);
+      container.listen(elifbaProgressProvider, (_, __) {});
       await pumpEventQueue();
 
       final state = container.read(elifbaProgressProvider);

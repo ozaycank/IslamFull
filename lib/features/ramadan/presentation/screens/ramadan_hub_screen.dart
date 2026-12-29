@@ -9,6 +9,7 @@ import '../../../../shared/design_system/tokens/app_spacing.dart';
 import '../../../../shared/widgets/app_card.dart';
 import '../../../../shared/widgets/guide_content_cards.dart';
 import '../../../../shared/widgets/section_header.dart';
+import '../../../prayer/location/application/providers/location_notifier.dart';
 import '../../../prayer/prayer_times/application/providers/prayer_times_notifier.dart';
 import '../../../prayer/shared/presentation/utils/presentation_localizer.dart';
 import '../../application/ramadan_day_provider.dart';
@@ -32,8 +33,17 @@ class RamadanHubScreen extends ConsumerWidget {
       prayerTimesNotifierProvider,
     );
 
-    final ramadanState = ref.watch(
-      ramadanDayProvider,
+    final ramadanSummary = ref.watch(
+      ramadanDayProvider.select(
+        (state) => (
+          phase: state.phase,
+          isRamadan: state.isRamadan,
+          hijriDateString: state.hijriDateString,
+          imsakTime: state.imsakTime,
+          iftarTime: state.iftarTime,
+          tomorrowImsakTime: state.tomorrowImsakTime,
+        ),
+      ),
     );
 
     if (prayerState.isLoading && prayerState.schedule == null) {
@@ -66,11 +76,11 @@ class RamadanHubScreen extends ConsumerWidget {
             lon: location.longitude,
           );
 
-    final hijriDate = ramadanState.hijriDateString == null
+    final hijriDate = ramadanSummary.hijriDateString == null
         ? null
         : PresentationLocalizer.formatSmartHijri(
             context,
-            ramadanState.hijriDateString,
+            ramadanSummary.hijriDateString,
           );
 
     return Scaffold(
@@ -91,7 +101,7 @@ class RamadanHubScreen extends ConsumerWidget {
                 AppSpacing.lg,
               ),
               children: [
-                if (ramadanState.isRamadan) ...[
+                if (ramadanSummary.isRamadan) ...[
                   ClipRRect(
                     borderRadius: BorderRadius.circular(20),
                     child: Image.asset(
@@ -113,22 +123,26 @@ class RamadanHubScreen extends ConsumerWidget {
                 const SizedBox(
                   height: AppSpacing.xl,
                 ),
-                if (ramadanState.phase == RamadanDayPhase.unavailable)
+                if (ramadanSummary.phase == RamadanDayPhase.unavailable)
                   _UnavailableCard(
                     onRetry: () {
-                      ref
-                          .read(
-                            prayerTimesNotifierProvider.notifier,
-                          )
-                          .refreshTimes();
+                      if (location == null) {
+                        ref
+                            .read(locationNotifierProvider.notifier)
+                            .acquireDeviceLocation();
+                      } else {
+                        ref
+                            .read(
+                              prayerTimesNotifierProvider.notifier,
+                            )
+                            .refreshTimes();
+                      }
                     },
                   )
-                else if (ramadanState.phase == RamadanDayPhase.outsideRamadan)
+                else if (ramadanSummary.phase == RamadanDayPhase.outsideRamadan)
                   const _OutsideRamadanCard()
                 else ...[
-                  _RamadanHero(
-                    state: ramadanState,
-                  ),
+                  const _RamadanHero(),
                   const SizedBox(
                     height: AppSpacing.xl,
                   ),
@@ -139,7 +153,10 @@ class RamadanHubScreen extends ConsumerWidget {
                     height: AppSpacing.sm,
                   ),
                   _DailyTimesCard(
-                    state: ramadanState,
+                    phase: ramadanSummary.phase,
+                    imsakTime: ramadanSummary.imsakTime,
+                    iftarTime: ramadanSummary.iftarTime,
+                    tomorrowImsakTime: ramadanSummary.tomorrowImsakTime,
                   ),
                 ],
                 const SizedBox(
@@ -290,22 +307,26 @@ class _RamadanHeader extends StatelessWidget {
   }
 }
 
-class _RamadanHero extends StatelessWidget {
-  final RamadanDayState state;
-
-  const _RamadanHero({
-    required this.state,
-  });
+class _RamadanHero extends ConsumerWidget {
+  const _RamadanHero();
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final colorScheme = context.colorScheme;
     final textTheme = context.textTheme;
+    final countdown = ref.watch(
+      ramadanDayProvider.select(
+        (state) => (
+          phase: state.phase,
+          timeRemaining: state.timeRemaining,
+        ),
+      ),
+    );
 
     late final String title;
 
-    switch (state.phase) {
+    switch (countdown.phase) {
       case RamadanDayPhase.beforeImsak:
         title = l10n.ramadanUntilImsak;
 
@@ -321,7 +342,7 @@ class _RamadanHero extends StatelessWidget {
     }
 
     final durationText = _formatDuration(
-      state.timeRemaining,
+      countdown.timeRemaining,
     );
 
     return Semantics(
@@ -341,7 +362,7 @@ class _RamadanHero extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              if (state.phase == RamadanDayPhase.afterIftar) ...[
+              if (countdown.phase == RamadanDayPhase.afterIftar) ...[
                 Row(
                   children: [
                     Icon(
@@ -423,24 +444,30 @@ class _RamadanHero extends StatelessWidget {
 }
 
 class _DailyTimesCard extends StatelessWidget {
-  final RamadanDayState state;
+  final RamadanDayPhase phase;
+  final DateTime? imsakTime;
+  final DateTime? iftarTime;
+  final DateTime? tomorrowImsakTime;
 
   const _DailyTimesCard({
-    required this.state,
+    required this.phase,
+    required this.imsakTime,
+    required this.iftarTime,
+    required this.tomorrowImsakTime,
   });
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
 
-    if (state.phase == RamadanDayPhase.afterIftar) {
+    if (phase == RamadanDayPhase.afterIftar) {
       return _ResponsiveTimeCards(
         first: _TimeItem(
           icon: Icons.nights_stay_outlined,
           label: l10n.ramadanTodayIftar,
           value: _formatTime(
             context,
-            state.iftarTime,
+            iftarTime,
           ),
         ),
         second: _TimeItem(
@@ -448,7 +475,7 @@ class _DailyTimesCard extends StatelessWidget {
           label: l10n.ramadanTomorrowImsak,
           value: _formatTime(
             context,
-            state.tomorrowImsakTime,
+            tomorrowImsakTime,
           ),
         ),
       );
@@ -460,7 +487,7 @@ class _DailyTimesCard extends StatelessWidget {
         label: l10n.ramadanImsak,
         value: _formatTime(
           context,
-          state.imsakTime,
+          imsakTime,
         ),
       ),
       second: _TimeItem(
@@ -468,7 +495,7 @@ class _DailyTimesCard extends StatelessWidget {
         label: l10n.ramadanIftar,
         value: _formatTime(
           context,
-          state.iftarTime,
+          iftarTime,
         ),
       ),
     );

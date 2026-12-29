@@ -12,17 +12,53 @@ class ActivityRepositoryImpl implements ActivityRepository {
   static const String _customHabitsStorageKey = '_custom_habits';
 
   final ActivityLocalDataSource _dataSource;
+  Future<void>? _writeTail;
+  Future<Map<String, dynamic>>? _inFlightLoad;
 
   ActivityRepositoryImpl(
     this._dataSource,
   );
+
+  Future<Map<String, dynamic>> _loadAllRecordsShared() {
+    final active = _inFlightLoad;
+    if (active != null) {
+      return active;
+    }
+
+    final future = _dataSource.loadAllRecords();
+    _inFlightLoad = future;
+    future.whenComplete(() {
+      if (identical(_inFlightLoad, future)) {
+        _inFlightLoad = null;
+      }
+    });
+    return future;
+  }
+
+  Future<T> _enqueueWrite<T>(Future<T> Function() action) {
+    Future<T> run() {
+      _inFlightLoad = null;
+      return action();
+    }
+
+    final previous = _writeTail;
+    final next = previous == null ? run() : previous.then((_) => run());
+    final tail = next.then<void>((_) {}, onError: (Object _, StackTrace __) {});
+    _writeTail = tail;
+    tail.whenComplete(() {
+      if (identical(_writeTail, tail)) {
+        _writeTail = null;
+      }
+    });
+    return next;
+  }
 
   @override
   Future<Result<DailyActivity, ActivityFailure>> getDailyActivity(
     String date,
   ) async {
     try {
-      final allRecords = await _dataSource.loadAllRecords();
+      final allRecords = await _loadAllRecordsShared();
 
       if (!allRecords.containsKey(date)) {
         return Success(
@@ -63,7 +99,7 @@ class ActivityRepositoryImpl implements ActivityRepository {
   Future<Result<List<DailyActivity>, ActivityFailure>>
       getAllActivities() async {
     try {
-      final allRecords = await _dataSource.loadAllRecords();
+      final allRecords = await _loadAllRecordsShared();
 
       final activities = <DailyActivity>[];
 
@@ -78,20 +114,25 @@ class ActivityRepositoryImpl implements ActivityRepository {
         final value = entry.value;
 
         if (value is! Map<String, dynamic>) {
-          throw const FormatException(
-            'Invalid activity record.',
-          );
+          // Isolate a single malformed day record instead of failing the
+          // entire worship history view.
+          continue;
         }
 
-        final parsed = DailyActivity.fromJson(
-          value,
-          fallbackDate: entry.key,
-        );
+        try {
+          final parsed = DailyActivity.fromJson(
+            value,
+            fallbackDate: entry.key,
+          );
 
-        // Only surface days that actually contain recorded worship data or a
-        // reflection note so unrecorded days are never confused with missed days.
-        if (parsed.hasAnyRecordedActivity) {
-          activities.add(parsed);
+          // Only surface days that actually contain recorded worship data or a
+          // reflection note so unrecorded days are never confused with missed
+          // days.
+          if (parsed.hasAnyRecordedActivity) {
+            activities.add(parsed);
+          }
+        } catch (_) {
+          continue;
         }
       }
 
@@ -117,82 +158,90 @@ class ActivityRepositoryImpl implements ActivityRepository {
   @override
   Future<Result<void, ActivityFailure>> saveDailyActivity(
     DailyActivity activity,
-  ) async {
+  ) {
     if (!ActivityDateUtils.isValidFormat(activity.date)) {
-      return const ResultFailure(
-        ActivityFailure(
-          'Invalid activity date.',
-          code: 'invalidActivityDate',
+      return Future.value(
+        const ResultFailure(
+          ActivityFailure(
+            'Invalid activity date.',
+            code: 'invalidActivityDate',
+          ),
         ),
       );
     }
 
-    try {
-      final allRecords = await _dataSource.loadAllRecords();
+    return _enqueueWrite(() async {
+      try {
+        final allRecords = await _dataSource.loadAllRecords();
 
-      if (activity.hasAnyRecordedActivity) {
-        allRecords[activity.date] = activity.toJson();
-      } else {
-        allRecords.remove(activity.date);
+        if (activity.hasAnyRecordedActivity) {
+          allRecords[activity.date] = activity.toJson();
+        } else {
+          allRecords.remove(activity.date);
+        }
+
+        await _dataSource.saveAllRecords(
+          allRecords,
+        );
+
+        return const Success(
+          null,
+        );
+      } catch (_) {
+        return const ResultFailure(
+          ActivityFailure(
+            'Failed to save activity',
+            code: 'activityWriteFailed',
+          ),
+        );
       }
-
-      await _dataSource.saveAllRecords(
-        allRecords,
-      );
-
-      return const Success(
-        null,
-      );
-    } catch (_) {
-      return const ResultFailure(
-        ActivityFailure(
-          'Failed to save activity',
-          code: 'activityWriteFailed',
-        ),
-      );
-    }
+    });
   }
 
   @override
   Future<Result<void, ActivityFailure>> deleteDailyActivity(
     String date,
-  ) async {
+  ) {
     if (!ActivityDateUtils.isValidFormat(date)) {
-      return const ResultFailure(
-        ActivityFailure(
-          'Invalid activity date.',
-          code: 'invalidActivityDate',
+      return Future.value(
+        const ResultFailure(
+          ActivityFailure(
+            'Invalid activity date.',
+            code: 'invalidActivityDate',
+          ),
         ),
       );
     }
 
-    try {
-      final allRecords = await _dataSource.loadAllRecords();
+    return _enqueueWrite(() async {
+      try {
+        final allRecords = await _dataSource.loadAllRecords();
 
-      if (!allRecords.containsKey(date)) {
+        if (!allRecords.containsKey(date)) {
+          return const Success(null);
+        }
+
+        allRecords.remove(date);
+
+        await _dataSource.saveAllRecords(allRecords);
+
         return const Success(null);
+      } catch (_) {
+        return const ResultFailure(
+          ActivityFailure(
+            'Failed to delete activity',
+            code: 'activityWriteFailed',
+          ),
+        );
       }
-
-      allRecords.remove(date);
-
-      await _dataSource.saveAllRecords(allRecords);
-
-      return const Success(null);
-    } catch (_) {
-      return const ResultFailure(
-        ActivityFailure(
-          'Failed to delete activity',
-          code: 'activityWriteFailed',
-        ),
-      );
-    }
+    });
   }
 
   @override
   Future<Result<List<CustomWorshipHabit>, ActivityFailure>>
       getCustomHabits() async {
     try {
-      final allRecords = await _dataSource.loadAllRecords();
+      final allRecords = await _loadAllRecordsShared();
       final rawHabits = allRecords[_customHabitsStorageKey];
 
       if (rawHabits == null) {
@@ -234,27 +283,29 @@ class ActivityRepositoryImpl implements ActivityRepository {
   @override
   Future<Result<void, ActivityFailure>> saveCustomHabits(
     List<CustomWorshipHabit> habits,
-  ) async {
-    try {
-      final allRecords = await _dataSource.loadAllRecords();
+  ) {
+    return _enqueueWrite(() async {
+      try {
+        final allRecords = await _dataSource.loadAllRecords();
 
-      if (habits.isEmpty) {
-        allRecords.remove(_customHabitsStorageKey);
-      } else {
-        allRecords[_customHabitsStorageKey] =
-            habits.map((habit) => habit.toJson()).toList();
+        if (habits.isEmpty) {
+          allRecords.remove(_customHabitsStorageKey);
+        } else {
+          allRecords[_customHabitsStorageKey] =
+              habits.map((habit) => habit.toJson()).toList();
+        }
+
+        await _dataSource.saveAllRecords(allRecords);
+
+        return const Success(null);
+      } catch (_) {
+        return const ResultFailure(
+          ActivityFailure(
+            'Failed to save custom habits',
+            code: 'activityWriteFailed',
+          ),
+        );
       }
-
-      await _dataSource.saveAllRecords(allRecords);
-
-      return const Success(null);
-    } catch (_) {
-      return const ResultFailure(
-        ActivityFailure(
-          'Failed to save custom habits',
-          code: 'activityWriteFailed',
-        ),
-      );
-    }
+    });
   }
 }

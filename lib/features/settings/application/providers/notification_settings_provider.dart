@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/di/injection_container.dart';
+import '../../../../core/privacy/religious_progress_consent_provider.dart';
 import '../../../../core/services/local_notification_service.dart';
 import '../../../../core/services/notification_schedule_policy.dart';
 import '../../../../core/storage/secure_storage_service.dart';
@@ -69,29 +70,33 @@ final notificationSettingsProvider =
 );
 
 class NotificationSettingsNotifier extends Notifier<NotificationSettingsState> {
-  late final SecureStorageService _storage;
-  late final LocalNotificationService _notificationService;
-  late final PrayerNotificationScheduler _prayerNotificationScheduler;
+  SecureStorageService get _storage => getIt<SecureStorageService>();
+  LocalNotificationService get _notificationService =>
+      getIt<LocalNotificationService>();
+  PrayerNotificationScheduler get _prayerNotificationScheduler =>
+      PrayerNotificationScheduler(
+        repository: getIt<PrayerTimesRepository>(),
+        notificationService: _notificationService,
+      );
 
   // Serialize notification writes. A later language or settings
   // change will always be applied after any earlier operation.
   Future<void> _prayerScheduleTail = Future<void>.value();
+  bool _disposed = false;
 
   @override
   NotificationSettingsState build() {
-    _storage = getIt<SecureStorageService>();
-    _notificationService = getIt<LocalNotificationService>();
-
-    _prayerNotificationScheduler = PrayerNotificationScheduler(
-      repository: getIt<PrayerTimesRepository>(),
-      notificationService: _notificationService,
-    );
+    _disposed = false;
+    ref.onDispose(() {
+      _disposed = true;
+    });
 
     // Recreate pending prayer notifications when application language
     // changes, including when a saved language preference is loaded.
     ref.listen<LanguageState>(
       languageSettingsNotifierProvider,
       (previous, next) {
+        _notificationService.setChannelLanguageCode(next.locale.languageCode);
         if (previous?.locale == next.locale || !state.isLoaded) {
           return;
         }
@@ -99,6 +104,20 @@ class NotificationSettingsNotifier extends Notifier<NotificationSettingsState> {
         unawaited(
           syncPrayerSchedule(),
         );
+      },
+    );
+
+    // Disable optional worship log reminders if religious progress consent is
+    // withdrawn so privacy-sensitive reminders never remain active without opt-in.
+    ref.listen<ReligiousProgressConsentState>(
+      religiousProgressConsentProvider,
+      (previous, next) {
+        if (next.isLoading || next.granted) {
+          return;
+        }
+        if (state.isLoaded && state.activityReminderEnabled) {
+          unawaited(toggleActivityReminder(false));
+        }
       },
     );
 
@@ -112,33 +131,62 @@ class NotificationSettingsNotifier extends Notifier<NotificationSettingsState> {
   }
 
   Future<void> _loadSettings() async {
-    final enabled = await _storage.getNotificationsEnabled();
-    final reminderMinutes = await _storage.getPrayerReminderMinutes();
-    final dailyVerseEnabled = await _storage.getDailyVerseEnabled();
-    final dailyVerseTime = await _storage.getDailyVerseTime();
-    final activityReminderEnabled =
-        await _storage.getActivityReminderEnabled();
-    final activityReminderTime = await _storage.getActivityReminderTime();
-    final notificationPromptDismissed =
-        await _storage.getNotificationPromptDismissed();
+    try {
+      final enabled = await _storage.getNotificationsEnabled();
+      final reminderMinutes = await _storage.getPrayerReminderMinutes();
+      final dailyVerseEnabled = await _storage.getDailyVerseEnabled();
+      final dailyVerseTime = await _storage.getDailyVerseTime();
+      final storedActivityReminderEnabled =
+          await _storage.getActivityReminderEnabled();
+      final activityReminderTime = await _storage.getActivityReminderTime();
+      final notificationPromptDismissed =
+          await _storage.getNotificationPromptDismissed();
+      final consentState = ref.read(religiousProgressConsentProvider);
+      final activityReminderEnabled =
+          !consentState.isLoading && !consentState.granted
+              ? false
+              : storedActivityReminderEnabled;
 
-    state = state.copyWith(
-      masterEnabled: enabled,
-      prayerReminderMinutes: reminderMinutes,
-      dailyVerseEnabled: dailyVerseEnabled,
-      dailyVerseTime: dailyVerseTime,
-      activityReminderEnabled: activityReminderEnabled,
-      activityReminderTime: activityReminderTime,
-      notificationPromptDismissed: notificationPromptDismissed,
-      isLoaded: true,
-    );
+      if (_disposed) {
+        return;
+      }
 
-    await _reschedulePrayerNotifications();
+      if (storedActivityReminderEnabled && !activityReminderEnabled) {
+        await _storage.setActivityReminderEnabled(false);
+      }
+
+      state = state.copyWith(
+        masterEnabled: enabled,
+        prayerReminderMinutes: reminderMinutes,
+        dailyVerseEnabled: dailyVerseEnabled,
+        dailyVerseTime: dailyVerseTime,
+        activityReminderEnabled: activityReminderEnabled,
+        activityReminderTime: activityReminderTime,
+        notificationPromptDismissed: notificationPromptDismissed,
+        isLoaded: true,
+      );
+
+      await _reschedulePrayerNotifications();
+    } catch (_) {
+      if (_disposed) {
+        return;
+      }
+
+      // Never leave Settings stuck on an infinite spinner if secure storage
+      // fails to initialize (e.g., corrupted keystore or insecure web context).
+      state = state.copyWith(
+        isLoaded: true,
+      );
+    }
   }
 
   /// Permanently dismisses the optional home-screen notification prompt.
   Future<void> dismissNotificationPrompt() async {
     await _storage.setNotificationPromptDismissed(true);
+
+    if (_disposed) {
+      return;
+    }
 
     state = state.copyWith(
       notificationPromptDismissed: true,
@@ -247,10 +295,20 @@ class NotificationSettingsNotifier extends Notifier<NotificationSettingsState> {
   Future<void> toggleActivityReminder(
     bool enabled,
   ) async {
-    await _storage.setActivityReminderEnabled(enabled);
+    final consentState = ref.read(religiousProgressConsentProvider);
+    final effectiveEnabled =
+        enabled && !consentState.isLoading && !consentState.granted
+            ? false
+            : enabled;
+
+    await _storage.setActivityReminderEnabled(effectiveEnabled);
+
+    if (_disposed) {
+      return;
+    }
 
     state = state.copyWith(
-      activityReminderEnabled: enabled,
+      activityReminderEnabled: effectiveEnabled,
     );
 
     // Activity reminder scheduling is owned by NotificationCoordinator.
@@ -268,6 +326,10 @@ class NotificationSettingsNotifier extends Notifier<NotificationSettingsState> {
     }
 
     await _storage.setActivityReminderTime(time);
+
+    if (_disposed) {
+      return;
+    }
 
     state = state.copyWith(
       activityReminderTime: time,
@@ -341,6 +403,8 @@ class NotificationSettingsNotifier extends Notifier<NotificationSettingsState> {
           languageSettingsNotifierProvider,
         )
         .locale;
+
+    _notificationService.setChannelLanguageCode(selectedLocale.languageCode);
 
     final localizations = await AppLocalizations.delegate.load(
       selectedLocale,

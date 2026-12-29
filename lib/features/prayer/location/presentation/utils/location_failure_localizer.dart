@@ -21,8 +21,12 @@ class LocationFailureLocalizer {
       'locationTimeout' => l10n.locationTimeoutMessage,
       'invalidCoordinates' => l10n.locationInvalidCoordinatesMessage,
       'timezoneResolutionFailed' => l10n.locationTimezoneErrorMessage,
-      'locationPersistenceFailed' => l10n.locationSaveFailedMessage,
-      'prayerLocationUnavailable' => l10n.prayerLocationUnavailableMessage,
+      'locationPersistenceFailed' ||
+      'locationStorageUnavailable' =>
+        l10n.locationSaveFailedMessage,
+      'prayerLocationUnavailable' ||
+      'coordinateAcquisitionFailed' =>
+        l10n.prayerLocationUnavailableMessage,
       'locationNotConfigured' => l10n.homeLocationSetupDescription,
       _ => fallback,
     };

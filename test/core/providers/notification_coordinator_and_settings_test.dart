@@ -6,6 +6,7 @@ import 'package:timezone/timezone.dart' as tz;
 
 import 'package:islamfull/core/base/result.dart';
 import 'package:islamfull/core/di/injection_container.dart';
+import 'package:islamfull/core/privacy/religious_progress_consent_provider.dart';
 import 'package:islamfull/core/providers/notification_coordinator_provider.dart';
 import 'package:islamfull/core/services/local_notification_service.dart';
 import 'package:islamfull/core/storage/secure_storage_service.dart';
@@ -274,8 +275,9 @@ void main() {
   );
 
   test(
-    'activity reminder is disabled by default and schedules/cancels cleanly when toggled',
+    'activity reminder is disabled by default and schedules/cancels cleanly when toggled with consent',
     () async {
+      await storage.setReligiousProgressConsent(true);
       await storage.setNotificationsEnabled(true);
 
       final container = ProviderContainer(
@@ -325,6 +327,53 @@ void main() {
 
       expect(notificationService.cancelActivityReminderWindowCount, 1);
       expect(notificationService.cancelAllCount, 0);
+      expect(notificationService.scheduledActivityReminderCalls, isEmpty);
+    },
+  );
+
+  test(
+    'activity reminder is blocked without consent and cancelled when consent is withdrawn',
+    () async {
+      await storage.setReligiousProgressConsent(true);
+      await storage.setNotificationsEnabled(true);
+      await storage.setActivityReminderEnabled(true);
+
+      final container = ProviderContainer(
+        overrides: [
+          languageSettingsNotifierProvider.overrideWith(
+            () => _StubLanguageNotifier(const Locale('tr')),
+          ),
+          prayerTimesNotifierProvider.overrideWith(
+            () => _StubPrayerTimesNotifier(
+              PrayerTimesState(
+                location: istanbul,
+                schedule: scheduleForDate(DateTime.utc(2026, 9, 18)),
+              ),
+            ),
+          ),
+        ],
+      );
+      addTearDown(container.dispose);
+
+      container.read(notificationCoordinatorProvider);
+      await flushAsync();
+
+      expect(notificationService.scheduledActivityReminderCalls, isNotEmpty);
+
+      notificationService.resetCounters();
+      await container
+          .read(religiousProgressConsentProvider.notifier)
+          .withdrawAndDelete();
+      await flushAsync();
+
+      expect(
+        container.read(notificationSettingsProvider).activityReminderEnabled,
+        isFalse,
+      );
+      expect(
+        notificationService.cancelActivityReminderWindowCount,
+        greaterThanOrEqualTo(1),
+      );
       expect(notificationService.scheduledActivityReminderCalls, isEmpty);
     },
   );

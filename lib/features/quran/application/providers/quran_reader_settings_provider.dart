@@ -13,22 +13,38 @@ final quranReaderSettingsNotifierProvider =
 );
 
 class QuranReaderSettingsNotifier extends Notifier<QuranReaderSettingsState> {
-  late final QuranReaderSettingsRepository _repository;
+  QuranReaderSettingsRepository get _repository =>
+      getIt<QuranReaderSettingsRepository>();
   Timer? _debounceTimer;
+  bool _disposed = false;
 
   @override
   QuranReaderSettingsState build() {
-    _repository = getIt<QuranReaderSettingsRepository>();
+    _disposed = false;
+    ref.onDispose(() {
+      _disposed = true;
+      _debounceTimer?.cancel();
+      _debounceTimer = null;
+    });
     Future.microtask(() => loadSettings());
     return QuranReaderSettingsState.initial();
   }
 
   Future<void> loadSettings() async {
+    if (_disposed) {
+      return;
+    }
     state = state.copyWith(isLoading: true, failure: null);
     try {
       final settings = await _repository.getSettings();
+      if (_disposed) {
+        return;
+      }
       state = state.copyWith(isLoading: false, settings: settings);
     } catch (e) {
+      if (_disposed) {
+        return;
+      }
       state = state.copyWith(
         isLoading: false,
         failure: QuranFailure('Settings load failed: $e', code: 'loadError'),
@@ -75,9 +91,12 @@ class QuranReaderSettingsNotifier extends Notifier<QuranReaderSettingsState> {
     try {
       await _repository.resetSettings();
     } catch (e) {
-      state = state.copyWith(
-        failure: QuranFailure('Settings reset failed: $e', code: 'resetError'),
-      );
+      if (!_disposed) {
+        state = state.copyWith(
+          failure:
+              QuranFailure('Settings reset failed: $e', code: 'resetError'),
+        );
+      }
     }
   }
 
@@ -85,12 +104,18 @@ class QuranReaderSettingsNotifier extends Notifier<QuranReaderSettingsState> {
     if (_debounceTimer?.isActive ?? false) _debounceTimer!.cancel();
 
     _debounceTimer = Timer(const Duration(milliseconds: 500), () async {
+      if (_disposed) {
+        return;
+      }
       try {
         await _repository.saveSettings(newSettings);
       } catch (e) {
-        state = state.copyWith(
-          failure: QuranFailure('Settings save failed: $e', code: 'saveError'),
-        );
+        if (!_disposed) {
+          state = state.copyWith(
+            failure:
+                QuranFailure('Settings save failed: $e', code: 'saveError'),
+          );
+        }
       }
     });
   }

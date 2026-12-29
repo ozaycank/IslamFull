@@ -83,7 +83,6 @@ import '../../features/quran/infrastructure/repositories/quran_repository_impl.d
 import '../../features/quran/infrastructure/repositories/quran_translation_repository_impl.dart'
     as _i821;
 import '../logging/logger_service.dart' as _i731;
-import '../network/dio_client.dart' as _i667;
 import '../services/local_notification_service.dart' as _i762;
 import '../services/timezone/timezone_service.dart' as _i280;
 import '../services/timezone/timezone_service_impl.dart' as _i338;
@@ -140,8 +139,6 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i886.QuranBookmarkRepository>(() =>
         _i535.QuranBookmarkRepositoryImpl(
             gh<_i501.QuranBookmarkLocalDataSource>()));
-    gh.lazySingleton<_i667.DioClient>(
-        () => _i667.DioClient(gh<_i731.LoggerService>()));
     gh.lazySingleton<_i682.QuranTranslationRepository>(() =>
         _i821.QuranTranslationRepositoryImpl(
             gh<_i61.QuranTranslationLocalDataSource>()));

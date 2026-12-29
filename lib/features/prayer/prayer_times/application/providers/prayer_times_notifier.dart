@@ -20,21 +20,25 @@ final prayerTimesNotifierProvider =
 );
 
 class PrayerTimesNotifier extends Notifier<PrayerTimesState> {
-  late final PrayerOrchestratorService _orchestrator;
-  late final LoggerService _logger;
+  PrayerOrchestratorService get _orchestrator =>
+      getIt<PrayerOrchestratorService>();
+  LoggerService get _logger => getIt<LoggerService>();
 
   int _loadGeneration = 0;
   Timer? _calendarRefreshTimer;
   bool _calendarRefreshPending = false;
+  bool _disposed = false;
 
   @override
   PrayerTimesState build() {
-    _orchestrator = getIt<PrayerOrchestratorService>();
-
-    _logger = getIt<LoggerService>();
+    _disposed = false;
 
     ref.onDispose(() {
+      _disposed = true;
+      ++_loadGeneration;
+      _calendarRefreshPending = false;
       _calendarRefreshTimer?.cancel();
+      _calendarRefreshTimer = null;
     });
 
     ref.listen<LocationState>(
@@ -49,12 +53,16 @@ class PrayerTimesNotifier extends Notifier<PrayerTimesState> {
 
     // LocationNotifier initializes asynchronously. Synchronize with its
     // current state once this notifier has completed its own build.
-    Future.microtask(
-      () => _handleLocationState(
+    Future.microtask(() {
+      if (_disposed) {
+        return;
+      }
+
+      _handleLocationState(
         null,
         ref.read(locationNotifierProvider),
-      ),
-    );
+      );
+    });
 
     return const PrayerTimesState.initial();
   }
@@ -210,8 +218,8 @@ class PrayerTimesNotifier extends Notifier<PrayerTimesState> {
       targetCalendarDate,
     );
 
-    // A newer location request superseded this result.
-    if (requestGeneration != _loadGeneration) {
+    // A newer location request or disposal superseded this result.
+    if (_disposed || requestGeneration != _loadGeneration) {
       return;
     }
 
@@ -272,6 +280,10 @@ class PrayerTimesNotifier extends Notifier<PrayerTimesState> {
   Future<void> refreshIfCalendarDayChanged({
     DateTime? referenceTime,
   }) async {
+    if (_disposed) {
+      return;
+    }
+
     if (state.isLoading) {
       // The current load may have started just before midnight. Preserve the
       // refresh request so it is checked as soon as that load settles.
@@ -317,7 +329,7 @@ class PrayerTimesNotifier extends Notifier<PrayerTimesState> {
   }
 
   void _refreshCalendarIfPending() {
-    if (!_calendarRefreshPending) {
+    if (_disposed || !_calendarRefreshPending) {
       return;
     }
 
@@ -330,6 +342,9 @@ class PrayerTimesNotifier extends Notifier<PrayerTimesState> {
     tz.Location targetTimezone,
   ) {
     _calendarRefreshTimer?.cancel();
+    if (_disposed) {
+      return;
+    }
 
     final now = tz.TZDateTime.now(targetTimezone);
     final nextMidnight = tz.TZDateTime(
@@ -342,13 +357,13 @@ class PrayerTimesNotifier extends Notifier<PrayerTimesState> {
     _calendarRefreshTimer = Timer(
       nextMidnight.difference(now) + const Duration(seconds: 1),
       () {
-        if (state.location != location) {
+        if (_disposed || state.location != location) {
           return;
         }
 
         unawaited(
           refreshIfCalendarDayChanged().whenComplete(() {
-            if (state.location == location) {
+            if (!_disposed && state.location == location) {
               _scheduleCalendarRefresh(
                 location,
                 targetTimezone,

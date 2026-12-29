@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:developer' as developer;
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -14,6 +15,7 @@ import '../../features/settings/application/providers/language_settings_notifier
 import '../../features/settings/application/providers/notification_settings_provider.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../di/injection_container.dart';
+import '../privacy/religious_progress_consent_provider.dart';
 import '../services/local_notification_service.dart';
 
 /// Coordinates notification behavior between otherwise independent features.
@@ -36,6 +38,7 @@ final notificationCoordinatorProvider = Provider<void>((ref) {
 
   final dailyVerseController = _DailyVerseSyncController(
     scheduler: dailyVerseScheduler,
+    notificationService: notificationService,
   );
 
   final activityReminderScheduler = ActivityReminderScheduler(
@@ -44,7 +47,13 @@ final notificationCoordinatorProvider = Provider<void>((ref) {
 
   final activityReminderController = _ActivityReminderSyncController(
     scheduler: activityReminderScheduler,
+    notificationService: notificationService,
   );
+
+  ref.onDispose(() {
+    dailyVerseController.dispose();
+    activityReminderController.dispose();
+  });
 
   void enqueueDailyVerseSync() {
     final settings = ref.read(
@@ -61,6 +70,8 @@ final notificationCoordinatorProvider = Provider<void>((ref) {
         )
         .locale
         .languageCode;
+
+    notificationService.setChannelLanguageCode(languageCode);
 
     dailyVerseController.enqueue(
       _DailyVerseSyncRequest(
@@ -84,6 +95,10 @@ final notificationCoordinatorProvider = Provider<void>((ref) {
       prayerTimesNotifierProvider,
     );
 
+    final consentState = ref.read(
+      religiousProgressConsentProvider,
+    );
+
     final languageCode = ref
         .read(
           languageSettingsNotifierProvider,
@@ -91,11 +106,14 @@ final notificationCoordinatorProvider = Provider<void>((ref) {
         .locale
         .languageCode;
 
+    notificationService.setChannelLanguageCode(languageCode);
+
     activityReminderController.enqueue(
       _ActivityReminderSyncRequest(
-        settingsLoaded: settings.isLoaded,
+        settingsLoaded: settings.isLoaded && !consentState.isLoading,
         platformSupported: settings.platformSupported,
         masterEnabled: settings.masterEnabled,
+        consentGranted: consentState.granted,
         activityReminderEnabled: settings.activityReminderEnabled,
         activityReminderTime: settings.activityReminderTime,
         languageCode: languageCode,
@@ -133,12 +151,25 @@ final notificationCoordinatorProvider = Provider<void>((ref) {
   );
 
   ref.listen(
+    religiousProgressConsentProvider,
+    (previous, next) {
+      if (previous?.granted == next.granted &&
+          previous?.isLoading == next.isLoading) {
+        return;
+      }
+
+      enqueueActivityReminderSync();
+    },
+  );
+
+  ref.listen(
     languageSettingsNotifierProvider,
     (previous, next) {
       if (previous?.locale == next.locale) {
         return;
       }
 
+      notificationService.setChannelLanguageCode(next.locale.languageCode);
       enqueueDailyVerseSync();
       enqueueActivityReminderSync();
     },
@@ -200,17 +231,30 @@ class _DailyVerseSyncRequest {
 /// together from running multiple notification rebuilds concurrently.
 class _DailyVerseSyncController {
   final DailyVerseNotificationScheduler _scheduler;
+  final LocalNotificationService _notificationService;
 
   _DailyVerseSyncRequest? _pendingRequest;
   bool _isProcessing = false;
+  bool _disposed = false;
 
   _DailyVerseSyncController({
     required DailyVerseNotificationScheduler scheduler,
-  }) : _scheduler = scheduler;
+    required LocalNotificationService notificationService,
+  })  : _scheduler = scheduler,
+        _notificationService = notificationService;
+
+  void dispose() {
+    _disposed = true;
+    _pendingRequest = null;
+  }
 
   void enqueue(
     _DailyVerseSyncRequest request,
   ) {
+    if (_disposed) {
+      return;
+    }
+
     _pendingRequest = request;
 
     if (!_isProcessing) {
@@ -224,7 +268,7 @@ class _DailyVerseSyncController {
     _isProcessing = true;
 
     try {
-      while (_pendingRequest != null) {
+      while (!_disposed && _pendingRequest != null) {
         final request = _pendingRequest!;
         _pendingRequest = null;
 
@@ -235,12 +279,14 @@ class _DailyVerseSyncController {
         } catch (error, stackTrace) {
           // Application startup and preference changes must not crash merely
           // because notification preparation failed.
-          developer.log(
-            'Daily Verse notification synchronization failed.',
-            name: 'NotificationCoordinator',
-            error: error,
-            stackTrace: stackTrace,
-          );
+          if (kDebugMode) {
+            developer.log(
+              'Daily Verse notification synchronization failed.',
+              name: 'NotificationCoordinator',
+              error: error,
+              stackTrace: stackTrace,
+            );
+          }
         }
       }
     } finally {
@@ -271,6 +317,8 @@ class _DailyVerseSyncController {
       return;
     }
 
+    _notificationService.setChannelLanguageCode(request.languageCode);
+
     final localizations = await AppLocalizations.delegate.load(
       Locale(
         request.languageCode,
@@ -290,6 +338,7 @@ class _ActivityReminderSyncRequest {
   final bool settingsLoaded;
   final bool platformSupported;
   final bool masterEnabled;
+  final bool consentGranted;
   final bool activityReminderEnabled;
   final String activityReminderTime;
   final String languageCode;
@@ -299,6 +348,7 @@ class _ActivityReminderSyncRequest {
     required this.settingsLoaded,
     required this.platformSupported,
     required this.masterEnabled,
+    required this.consentGranted,
     required this.activityReminderEnabled,
     required this.activityReminderTime,
     required this.languageCode,
@@ -308,15 +358,28 @@ class _ActivityReminderSyncRequest {
 
 class _ActivityReminderSyncController {
   final ActivityReminderScheduler _scheduler;
+  final LocalNotificationService _notificationService;
 
   _ActivityReminderSyncRequest? _pendingRequest;
   bool _isProcessing = false;
+  bool _disposed = false;
 
   _ActivityReminderSyncController({
     required ActivityReminderScheduler scheduler,
-  }) : _scheduler = scheduler;
+    required LocalNotificationService notificationService,
+  })  : _scheduler = scheduler,
+        _notificationService = notificationService;
+
+  void dispose() {
+    _disposed = true;
+    _pendingRequest = null;
+  }
 
   void enqueue(_ActivityReminderSyncRequest request) {
+    if (_disposed) {
+      return;
+    }
+
     _pendingRequest = request;
 
     if (!_isProcessing) {
@@ -328,19 +391,21 @@ class _ActivityReminderSyncController {
     _isProcessing = true;
 
     try {
-      while (_pendingRequest != null) {
+      while (!_disposed && _pendingRequest != null) {
         final request = _pendingRequest!;
         _pendingRequest = null;
 
         try {
           await _execute(request);
         } catch (error, stackTrace) {
-          developer.log(
-            'Activity reminder notification synchronization failed.',
-            name: 'NotificationCoordinator',
-            error: error,
-            stackTrace: stackTrace,
-          );
+          if (kDebugMode) {
+            developer.log(
+              'Activity reminder notification synchronization failed.',
+              name: 'NotificationCoordinator',
+              error: error,
+              stackTrace: stackTrace,
+            );
+          }
         }
       }
     } finally {
@@ -353,7 +418,9 @@ class _ActivityReminderSyncController {
       return;
     }
 
-    if (!request.masterEnabled || !request.activityReminderEnabled) {
+    if (!request.masterEnabled ||
+        !request.consentGranted ||
+        !request.activityReminderEnabled) {
       await _scheduler.cancel(
         timezoneId: request.timezoneId,
       );
@@ -365,6 +432,8 @@ class _ActivityReminderSyncController {
     if (timezoneId == null || timezoneId.trim().isEmpty) {
       return;
     }
+
+    _notificationService.setChannelLanguageCode(request.languageCode);
 
     final localizations = await AppLocalizations.delegate.load(
       Locale(request.languageCode),

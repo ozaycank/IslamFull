@@ -57,9 +57,13 @@ class _ManualLocationSheetState extends State<ManualLocationSheet> {
   double? _parseCoordinate(
     String value,
   ) {
-    return double.tryParse(
+    final parsed = double.tryParse(
       value.trim().replaceAll(',', '.'),
     );
+    if (parsed == null || !parsed.isFinite) {
+      return null;
+    }
+    return parsed;
   }
 
   String? _validateLatitude(

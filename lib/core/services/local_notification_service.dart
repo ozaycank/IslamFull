@@ -22,6 +22,7 @@ class LocalNotificationService {
   bool _isInitialized = false;
   Future<void>? _initFuture;
   String? _initialNotificationPayload;
+  String _channelLanguageCode = 'en';
 
   bool get isSupportedPlatform {
     if (kIsWeb) {
@@ -30,6 +31,72 @@ class LocalNotificationService {
 
     return defaultTargetPlatform == TargetPlatform.android ||
         defaultTargetPlatform == TargetPlatform.iOS;
+  }
+
+  /// Updates the language used for Android notification channel metadata.
+  void setChannelLanguageCode(String languageCode) {
+    final normalized = languageCode.trim().toLowerCase();
+    if (normalized.startsWith('tr')) {
+      _channelLanguageCode = 'tr';
+    } else if (normalized.startsWith('ar')) {
+      _channelLanguageCode = 'ar';
+    } else {
+      _channelLanguageCode = 'en';
+    }
+  }
+
+  ({String name, String description}) _channelMetadata(String channelId) {
+    return switch ((channelId, _channelLanguageCode)) {
+      ('prayer_reminders', 'tr') => (
+          name: 'Namaz Hatırlatıcıları',
+          description: 'Günlük namaz vakitleri öncesi hatırlatmalar',
+        ),
+      ('prayer_reminders', 'ar') => (
+          name: 'تذكيرات الصلاة',
+          description: 'تذكيرات قبل أوقات الصلاة اليومية',
+        ),
+      ('prayer_reminders', _) => (
+          name: 'Prayer Reminders',
+          description: 'Reminders before daily prayer times',
+        ),
+      ('prayer_times', 'tr') => (
+          name: 'Namaz Vakitleri',
+          description: 'Namaz vakti girdiğinde gönderilen bildirimler',
+        ),
+      ('prayer_times', 'ar') => (
+          name: 'أوقات الصلاة',
+          description: 'إشعارات عند دخول وقت الصلاة',
+        ),
+      ('prayer_times', _) => (
+          name: 'Prayer Times',
+          description: 'Notifications when prayer times begin',
+        ),
+      ('daily_verse', 'tr') => (
+          name: 'Günün Ayeti',
+          description: 'Günlük Kur’an ayeti hatırlatmaları',
+        ),
+      ('daily_verse', 'ar') => (
+          name: 'آية اليوم',
+          description: 'تذكيرات يومية بآية من القرآن الكريم',
+        ),
+      ('daily_verse', _) => (
+          name: 'Daily Verse',
+          description: 'Daily Quran verse reminders',
+        ),
+      ('activity_reminders', 'tr') => (
+          name: 'İbadet Kaydı Hatırlatıcıları',
+          description:
+              'Günlük ibadet kaydınızı güncellemek için isteğe bağlı hatırlatmalar',
+        ),
+      ('activity_reminders', 'ar') => (
+          name: 'تذكيرات سجل العبادة',
+          description: 'تذكيرات يومية اختيارية لتحديث سجل العبادة',
+        ),
+      _ => (
+          name: 'Worship Log Reminders',
+          description: 'Optional daily reminders to update your worship log',
+        ),
+    };
   }
 
   /// Emits notification payloads tapped while the application process is
@@ -367,15 +434,16 @@ class LocalNotificationService {
       return;
     }
 
-    const details = NotificationDetails(
+    final channelMeta = _channelMetadata('prayer_reminders');
+    final details = NotificationDetails(
       android: AndroidNotificationDetails(
         'prayer_reminders',
-        'Prayer Reminders',
-        channelDescription: 'Reminders before daily prayer times',
+        channelMeta.name,
+        channelDescription: channelMeta.description,
         importance: Importance.max,
         priority: Priority.high,
       ),
-      iOS: DarwinNotificationDetails(),
+      iOS: const DarwinNotificationDetails(),
     );
 
     await _scheduleWithAndroidFallback(
@@ -433,15 +501,16 @@ class LocalNotificationService {
       return;
     }
 
-    const details = NotificationDetails(
+    final channelMeta = _channelMetadata('prayer_times');
+    final details = NotificationDetails(
       android: AndroidNotificationDetails(
         'prayer_times',
-        'Prayer Times',
-        channelDescription: 'Notifications when prayer times begin',
+        channelMeta.name,
+        channelDescription: channelMeta.description,
         importance: Importance.max,
         priority: Priority.high,
       ),
-      iOS: DarwinNotificationDetails(),
+      iOS: const DarwinNotificationDetails(),
     );
 
     await _scheduleWithAndroidFallback(
@@ -598,11 +667,12 @@ class LocalNotificationService {
   NotificationDetails _dailyVerseNotificationDetails(
     String body,
   ) {
+    final channelMeta = _channelMetadata('daily_verse');
     return NotificationDetails(
       android: AndroidNotificationDetails(
         'daily_verse',
-        'Daily Verse',
-        channelDescription: 'Daily Quran verse reminders',
+        channelMeta.name,
+        channelDescription: channelMeta.description,
         importance: Importance.defaultImportance,
         priority: Priority.defaultPriority,
         styleInformation: BigTextStyleInformation(
@@ -715,12 +785,12 @@ class LocalNotificationService {
   NotificationDetails _activityReminderNotificationDetails(
     String body,
   ) {
+    final channelMeta = _channelMetadata('activity_reminders');
     return NotificationDetails(
       android: AndroidNotificationDetails(
         'activity_reminders',
-        'Worship Log Reminders',
-        channelDescription:
-            'Optional daily reminders to update your worship log',
+        channelMeta.name,
+        channelDescription: channelMeta.description,
         importance: Importance.defaultImportance,
         priority: Priority.defaultPriority,
         styleInformation: BigTextStyleInformation(body),

@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../core/extensions/context_extensions.dart';
+import '../../../../core/privacy/religious_progress_consent_provider.dart';
+import '../../../../core/routing/app_routes.dart';
 import '../../../../core/services/notification_service.dart';
 import '../../../../core/theme/theme_provider.dart';
 import '../../../../shared/design_system/tokens/app_spacing.dart';
@@ -239,17 +242,41 @@ class _NotificationSection extends ConsumerWidget {
                 const Divider(
                   height: 1,
                 ),
-                SwitchListTile(
-                  title: Text(
-                    l10n.activityReminderEnabled,
-                  ),
-                  value: state.activityReminderEnabled,
-                  activeThumbColor: context.colorScheme.primary,
-                  onChanged: (enabled) {
-                    notifier.toggleActivityReminder(enabled);
+                Builder(
+                  builder: (context) {
+                    final consentGranted = ref.watch(
+                      religiousProgressConsentProvider
+                          .select((consent) => consent.granted),
+                    );
+                    return SwitchListTile(
+                      title: Text(
+                        l10n.activityReminderEnabled,
+                      ),
+                      subtitle: consentGranted
+                          ? null
+                          : Text(
+                              l10n.privacyReligiousProgressTitle,
+                              style: context.textTheme.bodySmall?.copyWith(
+                                color: context.colorScheme.onSurfaceVariant,
+                              ),
+                            ),
+                      value: consentGranted && state.activityReminderEnabled,
+                      activeThumbColor: context.colorScheme.primary,
+                      onChanged: (enabled) {
+                        if (enabled && !consentGranted) {
+                          context.push(AppRoutes.privacy);
+                          return;
+                        }
+                        notifier.toggleActivityReminder(enabled);
+                      },
+                    );
                   },
                 ),
-                if (state.activityReminderEnabled) ...[
+                if (state.activityReminderEnabled &&
+                    ref.watch(
+                      religiousProgressConsentProvider
+                          .select((consent) => consent.granted),
+                    )) ...[
                   const Divider(
                     height: 1,
                   ),
@@ -641,7 +668,7 @@ class _PrayerCalculationSection extends ConsumerWidget {
             child: Semantics(
               liveRegion: true,
               child: Text(
-                state.failure!.message,
+                l10n.settingsSaveFailed,
                 style: context.textTheme.bodySmall?.copyWith(
                   color: colorScheme.error,
                 ),
@@ -667,7 +694,10 @@ class _PrayerCalculationSection extends ConsumerWidget {
                             context,
                             method.id,
                           ),
-                          method.description,
+                          PresentationLocalizer.localizeCalculationDescription(
+                            context,
+                            method.description,
+                          ),
                         ),
                       )
                       .toList(),

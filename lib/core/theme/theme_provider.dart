@@ -9,11 +9,15 @@ final themeModeProvider = NotifierProvider<ThemeModeNotifier, ThemeMode>(
 );
 
 class ThemeModeNotifier extends Notifier<ThemeMode> {
-  late final SecureStorageService _storage;
+  SecureStorageService get _storage => getIt<SecureStorageService>();
+  bool _disposed = false;
 
   @override
   ThemeMode build() {
-    _storage = getIt<SecureStorageService>();
+    _disposed = false;
+    ref.onDispose(() {
+      _disposed = true;
+    });
 
     Future.microtask(_loadThemeMode);
 
@@ -37,7 +41,9 @@ class ThemeModeNotifier extends Notifier<ThemeMode> {
       );
     } catch (_) {
       // Restore the previous value if persistence fails.
-      state = previousMode;
+      if (!_disposed) {
+        state = previousMode;
+      }
       rethrow;
     }
   }
@@ -45,12 +51,17 @@ class ThemeModeNotifier extends Notifier<ThemeMode> {
   Future<void> _loadThemeMode() async {
     try {
       final savedValue = await _storage.getThemeModePreference();
+      if (_disposed) {
+        return;
+      }
 
       state = _parseThemeMode(
         savedValue,
       );
     } catch (_) {
-      state = ThemeMode.system;
+      if (!_disposed) {
+        state = ThemeMode.system;
+      }
     }
   }
 

@@ -24,12 +24,17 @@ final religiousProgressConsentProvider = NotifierProvider<
 
 class ReligiousProgressConsentNotifier
     extends Notifier<ReligiousProgressConsentState> {
-  late final SecureStorageService _storage;
+  SecureStorageService get _storage => getIt<SecureStorageService>();
   int _operationVersion = 0;
+  bool _disposed = false;
 
   @override
   ReligiousProgressConsentState build() {
-    _storage = getIt<SecureStorageService>();
+    _disposed = false;
+    ref.onDispose(() {
+      _disposed = true;
+      ++_operationVersion;
+    });
 
     Future.microtask(
       load,
@@ -46,7 +51,7 @@ class ReligiousProgressConsentNotifier
     try {
       final granted = await _storage.getReligiousProgressConsent();
 
-      if (operationVersion != _operationVersion) {
+      if (_disposed || operationVersion != _operationVersion) {
         return;
       }
 
@@ -56,7 +61,7 @@ class ReligiousProgressConsentNotifier
         await _storage.clearReligiousProgressData();
       }
 
-      if (operationVersion != _operationVersion) {
+      if (_disposed || operationVersion != _operationVersion) {
         return;
       }
 
@@ -64,7 +69,7 @@ class ReligiousProgressConsentNotifier
         granted: granted,
       );
     } catch (_) {
-      if (operationVersion != _operationVersion) {
+      if (_disposed || operationVersion != _operationVersion) {
         return;
       }
 
@@ -95,12 +100,20 @@ class ReligiousProgressConsentNotifier
       await _storage.clearReligiousProgressData();
       await _storage.setReligiousProgressConsent(true);
 
+      if (_disposed) {
+        return true;
+      }
+
       state = const ReligiousProgressConsentState(
         granted: true,
       );
 
       return true;
     } catch (_) {
+      if (_disposed) {
+        return false;
+      }
+
       state = const ReligiousProgressConsentState(
         hasError: true,
       );
@@ -125,9 +138,17 @@ class ReligiousProgressConsentNotifier
       await _storage.setReligiousProgressConsent(false);
       await _storage.clearReligiousProgressData();
 
+      if (_disposed) {
+        return true;
+      }
+
       state = const ReligiousProgressConsentState();
       return true;
     } catch (_) {
+      if (_disposed) {
+        return false;
+      }
+
       // Fail closed: do not display or resume local religious progress.
       // A future load/grant retries cleanup before using these records.
       state = const ReligiousProgressConsentState(

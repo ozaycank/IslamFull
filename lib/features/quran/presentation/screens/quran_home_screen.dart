@@ -226,7 +226,7 @@ class QuranHomeScreen extends ConsumerWidget {
     if (state.failure != null) {
       return ErrorStateWidget(
         title: l10n.errorStateDefaultTitle,
-        message: state.failure!.message,
+        message: l10n.generalError,
         retryText: l10n.retryButton,
         onRetry: () {
           ref.invalidate(

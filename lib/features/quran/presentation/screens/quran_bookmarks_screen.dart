@@ -87,14 +87,19 @@ class QuranBookmarksScreen extends ConsumerWidget {
                                 const SizedBox(height: AppSpacing.sm),
                             itemBuilder: (context, index) {
                               final bookmark = state.bookmarks[index];
-                              // Find localized name securely
-                              final surah = quranState.surahs.firstWhere(
+                              final matchingSurahs = quranState.surahs.where(
                                 (s) => s.number == bookmark.surahNumber,
-                                orElse: () => quranState.surahs.first,
                               );
-                              final surahName = l10n.localeName == 'tr'
-                                  ? surah.nameTurkish
-                                  : surah.nameTransliteration;
+                              final surah = matchingSurahs.isNotEmpty
+                                  ? matchingSurahs.first
+                                  : null;
+                              final surahName = surah == null
+                                  ? l10n.quranSurahNumber(bookmark.surahNumber)
+                                  : switch (l10n.localeName) {
+                                      'ar' => surah.nameArabic,
+                                      'tr' => surah.nameTurkish,
+                                      _ => surah.nameTransliteration,
+                                    };
 
                               return ListTile(
                                 tileColor: colorScheme.surfaceContainerHighest,

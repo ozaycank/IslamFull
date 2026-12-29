@@ -4,6 +4,7 @@ import 'dart:convert';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/di/injection_container.dart';
+import '../../../core/privacy/religious_progress_consent_provider.dart';
 import '../../../core/storage/secure_storage_service.dart';
 import '../domain/elifba_audio_service.dart';
 import '../domain/elifba_curriculum.dart';
@@ -93,17 +94,37 @@ final elifbaProgressProvider =
 class ElifbaProgressNotifier extends Notifier<ElifbaProgressState> {
   SecureStorageService get _storage => getIt<SecureStorageService>();
 
-  Future<void> _writeTail = Future<void>.value();
+  Future<void>? _writeTail;
+  int _loadGeneration = 0;
+  bool _disposed = false;
 
   @override
   ElifbaProgressState build() {
-    Future.microtask(_load);
+    _disposed = false;
+    final generation = ++_loadGeneration;
+    final consentGranted = ref.watch(
+      religiousProgressConsentProvider.select((state) => state.granted),
+    );
+
+    ref.onDispose(() {
+      _disposed = true;
+      ++_loadGeneration;
+    });
+
+    if (!consentGranted) {
+      return const ElifbaProgressState(isLoading: false);
+    }
+
+    Future.microtask(() => _load(generation));
     return const ElifbaProgressState();
   }
 
-  Future<void> _load() async {
+  Future<void> _load(int generation) async {
     try {
       final raw = await _storage.getElifbaProgress();
+      if (_disposed || generation != _loadGeneration) {
+        return;
+      }
       if (raw == null || raw.trim().isEmpty) {
         state = const ElifbaProgressState(isLoading: false);
         return;
@@ -120,6 +141,9 @@ class ElifbaProgressNotifier extends Notifier<ElifbaProgressState> {
         progress: ElifbaProgress.fromJson(decoded),
       );
     } catch (_) {
+      if (_disposed || generation != _loadGeneration) {
+        return;
+      }
       state = const ElifbaProgressState(isLoading: false);
     }
   }
@@ -197,13 +221,23 @@ class ElifbaProgressNotifier extends Notifier<ElifbaProgressState> {
   }
 
   Future<void> _persist(ElifbaProgress progress) {
+    if (!ref.read(religiousProgressConsentProvider).granted) {
+      return Future<void>.value();
+    }
     final encoded = jsonEncode(progress.toJson());
     return _enqueueWrite(() => _storage.setElifbaProgress(encoded));
   }
 
   Future<void> _enqueueWrite(Future<void> Function() action) {
-    final op = _writeTail.then((_) => action());
-    _writeTail = op.then<void>((_) {}, onError: (Object _, StackTrace __) {});
+    final previous = _writeTail;
+    final op = previous == null ? action() : previous.then((_) => action());
+    final tail = op.then<void>((_) {}, onError: (Object _, StackTrace __) {});
+    _writeTail = tail;
+    tail.whenComplete(() {
+      if (identical(_writeTail, tail)) {
+        _writeTail = null;
+      }
+    });
     return op;
   }
 }

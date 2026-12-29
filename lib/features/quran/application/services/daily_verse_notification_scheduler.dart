@@ -1,5 +1,6 @@
 import 'dart:developer' as developer;
 
+import 'package:flutter/foundation.dart';
 import 'package:timezone/timezone.dart' as tz;
 
 import '../../../../core/services/local_notification_service.dart';
@@ -39,11 +40,12 @@ class DailyVerseNotificationScheduler {
     );
 
     if (location == null) {
-      developer.log(
-        'Daily Verse scheduling skipped because timezone could not be resolved: '
-        '$timezoneId',
-        name: 'DailyVerseNotificationScheduler',
-      );
+      if (kDebugMode) {
+        developer.log(
+          'Daily Verse scheduling skipped because timezone could not be resolved.',
+          name: 'DailyVerseNotificationScheduler',
+        );
+      }
 
       return 0;
     }
@@ -93,12 +95,14 @@ class DailyVerseNotificationScheduler {
       } catch (error, stackTrace) {
         // One malformed day must not prevent the remaining rolling window from
         // being scheduled.
-        developer.log(
-          'Failed to prepare Daily Verse notification for $date.',
-          name: 'DailyVerseNotificationScheduler',
-          error: error,
-          stackTrace: stackTrace,
-        );
+        if (kDebugMode) {
+          developer.log(
+            'Failed to prepare Daily Verse notification for $date.',
+            name: 'DailyVerseNotificationScheduler',
+            error: error,
+            stackTrace: stackTrace,
+          );
+        }
       }
     }
 

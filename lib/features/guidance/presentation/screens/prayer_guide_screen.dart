@@ -49,7 +49,7 @@ class PrayerGuideScreen extends StatelessWidget {
         icon: Icons.replay_outlined,
         title: l10n.prayerGuideStep6Title,
         description: l10n.prayerGuideStep6Desc,
-        imagePath: 'images/prayer/step2.png',
+        imagePath: 'images/prayer/step6.png',
       ),
       (
         icon: Icons.event_seat_outlined,

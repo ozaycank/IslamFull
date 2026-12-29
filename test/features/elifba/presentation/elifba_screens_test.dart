@@ -120,6 +120,8 @@ void main() {
   testWidgets(
       'ElifbaLessonScreen opens letter detail sheet, preserves Arabic RTL inside TR, and marks completion',
       (tester) async {
+    await storage.setReligiousProgressConsent(true);
+
     await tester.pumpWidget(
       wrapScreen(
         const ElifbaLessonScreen(moduleId: ElifbaModuleId.letters),

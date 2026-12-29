@@ -64,57 +64,86 @@ class _SplashScreenState extends State<SplashScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
+    final isDark = theme.brightness == Brightness.dark;
+
     return Scaffold(
-      backgroundColor: Colors.transparent,
+      backgroundColor: colorScheme.surface,
       body: Stack(
         fit: StackFit.expand,
         children: [
           Image.asset(
             'assets/images/islamfull_splash_background.png',
             fit: BoxFit.cover,
+            excludeFromSemantics: true,
           ),
-          Center(
-            child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            const AppLogo(
-              size: 104,
+          if (isDark)
+            ColoredBox(
+              key: const Key('splash_dark_scrim'),
+              color: colorScheme.surface.withValues(alpha: 0.88),
             ),
-            const SizedBox(
-              height: AppSpacing.lg,
-            ),
-            Text(
-              context.l10n.appTitle,
-              style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                    fontWeight: FontWeight.bold,
+          SafeArea(
+            child: LayoutBuilder(
+              builder: (context, constraints) => SingleChildScrollView(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppSpacing.lg,
+                  vertical: AppSpacing.xl,
+                ),
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(
+                    minHeight: constraints.maxHeight - (AppSpacing.xl * 2),
                   ),
-            ),
-            const SizedBox(height: 4),
-            if (_appVersion != null)
-              Text(
-                context.l10n.appVersionLabel(_appVersion!),
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      color: Theme.of(context).colorScheme.onSurfaceVariant,
+                  child: Center(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        const AppLogo(
+                          size: 104,
+                        ),
+                        const SizedBox(
+                          height: AppSpacing.lg,
+                        ),
+                        Text(
+                          context.l10n.appTitle,
+                          style: theme.textTheme.headlineSmall?.copyWith(
+                            fontWeight: FontWeight.bold,
+                            color: colorScheme.onSurface,
+                          ),
+                          textAlign: TextAlign.center,
+                        ),
+                        const SizedBox(height: AppSpacing.xs),
+                        if (_appVersion != null)
+                          Text(
+                            context.l10n.appVersionLabel(_appVersion!),
+                            style: theme.textTheme.bodySmall?.copyWith(
+                              color: colorScheme.onSurfaceVariant,
+                            ),
+                            textAlign: TextAlign.center,
+                          ),
+                        const SizedBox(
+                          height: AppSpacing.xxl,
+                        ),
+                        const LoadingIndicator(),
+                        const SizedBox(
+                          height: AppSpacing.md,
+                        ),
+                        Text(
+                          context.l10n.splashLoading,
+                          style: theme.textTheme.bodyMedium?.copyWith(
+                            color: colorScheme.onSurfaceVariant,
+                          ),
+                          textAlign: TextAlign.center,
+                        ),
+                      ],
                     ),
-              ),
-            const SizedBox(
-              height: AppSpacing.xxl,
-            ),
-            const LoadingIndicator(),
-            const SizedBox(
-              height: AppSpacing.md,
-            ),
-            Text(
-              context.l10n.splashLoading,
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: Theme.of(context).colorScheme.onSurfaceVariant,
                   ),
+                ),
+              ),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
-    ],
-  ),
-);
+    );
   }
 }

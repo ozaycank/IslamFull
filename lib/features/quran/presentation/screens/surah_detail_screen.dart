@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -35,14 +37,20 @@ class SurahDetailScreen extends ConsumerStatefulWidget {
 }
 
 class _SurahDetailScreenState extends ConsumerState<SurahDetailScreen> {
+  static const Duration _progressSaveDebounce = Duration(milliseconds: 400);
+
   Surah? _surah;
   bool _hasError = false;
   bool _isLoading = true;
+  int _loadGeneration = 0;
 
   final ItemScrollController _itemScrollController = ItemScrollController();
 
   int _initialScrollIndex = 0;
   int _highestVisibleAyah = 1;
+  Timer? _progressDebounceTimer;
+  QuranReadingProgress? _pendingProgress;
+  QuranProgressNotifier? _progressNotifier;
 
   @override
   void initState() {
@@ -51,10 +59,30 @@ class _SurahDetailScreenState extends ConsumerState<SurahDetailScreen> {
   }
 
   @override
+  void dispose() {
+    _flushPendingProgress();
+    super.dispose();
+  }
+
+  void _flushPendingProgress() {
+    _progressDebounceTimer?.cancel();
+    _progressDebounceTimer = null;
+
+    final pending = _pendingProgress;
+    final notifier = _progressNotifier;
+    _pendingProgress = null;
+
+    if (pending != null && notifier != null) {
+      unawaited(notifier.saveProgress(pending));
+    }
+  }
+
+  @override
   void didUpdateWidget(covariant SurahDetailScreen oldWidget) {
     super.didUpdateWidget(oldWidget);
 
     if (oldWidget.surahNumber != widget.surahNumber) {
+      _flushPendingProgress();
       setState(() {
         _surah = null;
         _hasError = false;
@@ -78,6 +106,8 @@ class _SurahDetailScreenState extends ConsumerState<SurahDetailScreen> {
   }
 
   Future<void> _loadSurahDetail() async {
+    final requestGeneration = ++_loadGeneration;
+
     try {
       final repository = getIt<QuranRepository>();
 
@@ -85,7 +115,7 @@ class _SurahDetailScreenState extends ConsumerState<SurahDetailScreen> {
         widget.surahNumber,
       );
 
-      if (!mounted) {
+      if (!mounted || requestGeneration != _loadGeneration) {
         return;
       }
 
@@ -100,7 +130,7 @@ class _SurahDetailScreenState extends ConsumerState<SurahDetailScreen> {
         _isLoading = false;
       });
     } catch (_) {
-      if (!mounted) {
+      if (!mounted || requestGeneration != _loadGeneration) {
         return;
       }
 
@@ -181,19 +211,20 @@ class _SurahDetailScreenState extends ConsumerState<SurahDetailScreen> {
 
     _highestVisibleAyah = ayahNumber;
 
-    final progress = QuranReadingProgress(
+    _pendingProgress = QuranReadingProgress(
       surahNumber: widget.surahNumber,
       ayahNumber: _highestVisibleAyah,
       updatedAt: DateTime.now(),
     );
+    _progressNotifier = ref.read(quranProgressNotifierProvider.notifier);
 
-    ref
-        .read(
-          quranProgressNotifierProvider.notifier,
-        )
-        .saveProgress(
-          progress,
-        );
+    _progressDebounceTimer?.cancel();
+    _progressDebounceTimer = Timer(_progressSaveDebounce, () {
+      if (!mounted) {
+        return;
+      }
+      _flushPendingProgress();
+    });
   }
 
   void _showSettingsSheet() {
@@ -342,7 +373,7 @@ class _SurahDetailScreenState extends ConsumerState<SurahDetailScreen> {
 
                 return VisibilityDetector(
                   key: Key(
-                    'ayah-${ayah.numberInSurah}',
+                    'ayah-${widget.surahNumber}-${ayah.numberInSurah}',
                   ),
                   onVisibilityChanged: (info) {
                     if (info.visibleFraction > 0.4) {

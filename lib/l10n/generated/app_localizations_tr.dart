@@ -31,9 +31,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get navActivity => 'İbadetim';
 
   @override
-  String get navProfile => 'Profil';
-
-  @override
   String get prayerTitle => 'Namaz Vakitleri';
 
   @override
@@ -602,7 +599,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get privacyDataDesc =>
-      'Özellik ayarları ve kişisel kullanım kayıtları cihazınızda yerel olarak saklanabilir. Bunlar namaz ayarları ve seçilen konum, bildirim ve görünüm tercihleri, Yeni Müslüman Yolculuğu ilerlemesi, Kur\'an okuma ilerlemesi ve yer imleri, okuyucu ayarları ve ibadet kayıtlarını içerebilir. IslamFull kişisel verileri satmaz ve mevcut uygulama bir IslamFull kullanıcı hesabı gerektirmez.';
+      'Özellik ayarları ve kişisel kullanım kayıtları cihazınızda yerel olarak saklanabilir. Bunlar namaz ayarları ve seçilen konum, bildirim ve görünüm tercihleri, Yeni Müslüman Yolculuğu ilerlemesi, Kur\'an okuma ilerlemesi ve yer imleri, ElifBa öğrenme ilerlemesi, okuyucu ayarları ve ibadet kayıtlarını içerebilir. IslamFull kişisel verileri satmaz ve mevcut uygulama bir IslamFull kullanıcı hesabı gerektirmez.';
 
   @override
   String get privacyLocationTitle => 'Konum';
@@ -616,7 +613,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get privacyNotificationsDesc =>
-      'Hatırlatıcıları etkinleştirirseniz IslamFull namaz ve Günün Ayeti bildirimlerini cihazınızda yerel olarak zamanlar. Bildirim izni işletim sistemi tarafından yönetilir. Desteklenen Android sürümlerinde hassas zamanlama ayrıca sistemin tam alarm erişimine bağlı olabilir.';
+      'Hatırlatıcıları etkinleştirirseniz IslamFull namaz vakitleri, Günün Ayeti ve isteğe bağlı günlük ibadet kaydı bildirimlerini cihazınızda yerel olarak zamanlar. Bildirim izni işletim sistemi tarafından yönetilir. Desteklenen Android sürümlerinde hassas zamanlama ayrıca sistemin tam alarm erişimine bağlı olabilir.';
 
   @override
   String get privacyStorageTitle => 'Yerel depolama ve güvenlik';
@@ -630,7 +627,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get privacyExternalDesc =>
-      'IslamFull okunabilir yer adı elde etmek amacıyla coğrafi kodlama gibi işletim sistemi hizmetlerini kullanabilir. İlgili platform sağlayıcısı bu isteği kendi gizlilik uygulamalarına göre işleyebilir. Diyanet\'in resmî sayfaları dahil olmak üzere açmayı seçtiğiniz harici bağlantılar hedef hizmetin kendi kullanım şartları ve gizlilik uygulamalarına tabidir.';
+      'IslamFull okunabilir yer adı elde etmek amacıyla coğrafi kodlama gibi işletim sistemi hizmetlerini kullanabilir. İlgili platform sağlayıcısı bu isteği kendi gizlilik uygulamalarına göre işleyebilir. Diyanet, QuranEnc.com, Tanzil.net ve GitHub (IslamHouse-API) kaynak sayfaları dahil açmayı seçtiğiniz harici bağlantılar hedef hizmetin kendi kullanım şartları ve gizlilik uygulamalarına tabidir.';
 
   @override
   String get privacyRetentionTitle => 'Saklama ve silme';
@@ -661,7 +658,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'IslamFull bilgilendirme ve kişisel kullanım amaçlı bir yardımcıdır. Hesaplamalar ve rehber içerikleri garanti, kişiye özel fetva, tıbbî tavsiye, finansal tavsiye veya resmî idari karar olarak değerlendirilmemelidir. Uygulamadan yararlanılarak alınan kararların sorumluluğu kullanıcıya aittir.';
 
   @override
-  String get privacyUpdated => 'Son güncelleme: 13 Ekim 2026';
+  String get privacyUpdated => 'Son güncelleme: 29 Aralık 2026';
 
   @override
   String get preferencesTitle => 'Tercihler';
@@ -2085,7 +2082,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get privacyReligiousProgressDesc =>
-      'İsteğe bağlı yerel dinî ilerleme kaydı; İbadetim işaretlerini, Yeni Müslüman Yolculuğu ziyaret/inceleme bilgilerini, Kur\'an\'da son okunan ayeti ve yer imlerini kapsar. Rıza vermeden Kur\'an okuyabilir ve diğer özellikleri kullanabilirsiniz. Bu kayıtlar IslamFull hesabına veya analiz hizmetine gönderilmez. Rızanızı istediğiniz zaman geri çekerek kayıtları cihazınızdan silebilirsiniz. Rıza kapsamı değişirse eski izin otomatik geçerli sayılmaz; yeni izin verilmeden önce önceki yerel dinî ilerleme kayıtları silinir.';
+      'İsteğe bağlı yerel dinî ilerleme kaydı; İbadetim işaretlerini (özel hedefler ve günlük notlar dahil), Yeni Müslüman Yolculuğu ziyaret/inceleme bilgilerini, Kur\'an\'da son okunan ayeti, yer imlerini ve ElifBa öğrenme ilerlemesini kapsar. Rıza vermeden Kur\'an okuyabilir, ElifBa çalışabilir ve diğer özellikleri kullanabilirsiniz. Bu kayıtlar IslamFull hesabına veya analiz hizmetine gönderilmez. Rızanızı istediğiniz zaman geri çekerek kayıtları cihazınızdan silebilirsiniz. Rıza kapsamı değişirse eski izin otomatik geçerli sayılmaz; yeni izin verilmeden önce önceki yerel dinî ilerleme kayıtları silinir.';
 
   @override
   String get privacyReligiousProgressAllow => 'Yerel ilerleme kaydına izin ver';
@@ -2100,7 +2097,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get privacyReligiousProgressWithdrawConfirmDesc =>
-      'Bu işlem İbadetlerim ve Yeni Müslüman Yolculuğu ilerlemesini, Kur\'an son okunan ayetini ve yer imlerini bu cihazdan siler; yeni yerel ilerleme kaydını durdurur. Kur\'an okumaya, öğrenme rehberlerine ve namaz vakitlerine erişim devam eder.';
+      'Bu işlem İbadetlerim, Yeni Müslüman Yolculuğu, ElifBa öğrenme ilerlemesi, Kur\'an son okunan ayeti ve yer imlerini bu cihazdan siler; yeni yerel ilerleme kaydını durdurur ve isteğe bağlı ibadet hatırlatıcısını kapatır. Kur\'an okumaya, ElifBa derslerine, öğrenme rehberlerine ve namaz vakitlerine erişim devam eder.';
 
   @override
   String get privacyReligiousProgressActionFailed =>

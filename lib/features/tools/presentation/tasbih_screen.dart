@@ -17,18 +17,30 @@ class TasbihScreen extends ConsumerStatefulWidget {
 class _TasbihScreenState extends ConsumerState<TasbihScreen>
     with SingleTickerProviderStateMixin {
   late TabController _tabController;
+  final GlobalKey<_PhysicalTasbihViewState> _physicalKey =
+      GlobalKey<_PhysicalTasbihViewState>();
   int _digitalCount = 0;
   final int _goal = 33;
 
   @override
   void initState() {
     super.initState();
-    _tabController = TabController(length: 2, vsync: this);
+    _tabController = TabController(length: 2, vsync: this)
+      ..addListener(_handleTabChanged);
+  }
+
+  void _handleTabChanged() {
+    if (!mounted) {
+      return;
+    }
+    setState(() {});
   }
 
   @override
   void dispose() {
-    _tabController.dispose();
+    _tabController
+      ..removeListener(_handleTabChanged)
+      ..dispose();
     super.dispose();
   }
 
@@ -48,8 +60,8 @@ class _TasbihScreenState extends ConsumerState<TasbihScreen>
     }
   }
 
-  void _resetDigital() {
-    showDialog(
+  void _resetActiveTab() {
+    showDialog<void>(
       context: context,
       builder: (dialogContext) => AlertDialog(
         title: Text(context.l10n.tasbihReset),
@@ -63,7 +75,11 @@ class _TasbihScreenState extends ConsumerState<TasbihScreen>
           ),
           FilledButton(
             onPressed: () {
-              setState(() => _digitalCount = 0);
+              if (_tabController.index == 0) {
+                setState(() => _digitalCount = 0);
+              } else {
+                _physicalKey.currentState?.resetBeads();
+              }
               Navigator.of(dialogContext).pop();
             },
             child: Text(context.l10n.tasbihReset),
@@ -84,7 +100,7 @@ class _TasbihScreenState extends ConsumerState<TasbihScreen>
         actions: [
           IconButton(
             icon: const Icon(Icons.refresh),
-            onPressed: _tabController.index == 0 ? _resetDigital : null,
+            onPressed: _resetActiveTab,
             tooltip: l10n.tasbihReset,
           ),
         ],
@@ -104,7 +120,7 @@ class _TasbihScreenState extends ConsumerState<TasbihScreen>
         physics: const NeverScrollableScrollPhysics(),
         children: [
           _buildDigitalTasbih(context, l10n, colorScheme),
-          const _PhysicalTasbihView(),
+          _PhysicalTasbihView(key: _physicalKey),
         ],
       ),
     );
@@ -116,58 +132,88 @@ class _TasbihScreenState extends ConsumerState<TasbihScreen>
     ColorScheme colorScheme,
   ) {
     return SafeArea(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Text(
-            l10n.tasbihGoal(_goal),
-            style: context.textTheme.titleMedium?.copyWith(
-              color: colorScheme.onSurfaceVariant,
-            ),
-          ),
-          const SizedBox(height: 20),
-          Center(
-            child: GestureDetector(
-              onTap: _incrementDigital,
-              child: Container(
-                width: 280,
-                height: 280,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: colorScheme.primaryContainer,
-                  boxShadow: [
-                    BoxShadow(
-                      color: colorScheme.shadow.withValues(alpha: 0.1),
-                      blurRadius: 20,
-                      offset: const Offset(0, 10),
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final circleSize = (constraints.maxWidth - (AppSpacing.xl * 2))
+              .clamp(180.0, 280.0);
+
+          return SingleChildScrollView(
+            padding: const EdgeInsets.all(AppSpacing.lg),
+            child: ConstrainedBox(
+              constraints: BoxConstraints(
+                minHeight: (constraints.maxHeight - (AppSpacing.lg * 2))
+                    .clamp(0.0, double.infinity),
+              ),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(
+                    l10n.tasbihGoal(_goal),
+                    style: context.textTheme.titleMedium?.copyWith(
+                      color: colorScheme.onSurfaceVariant,
                     ),
-                  ],
-                  border: Border.all(
-                    color: colorScheme.primary.withValues(alpha: 0.2),
-                    width: 8,
+                    textAlign: TextAlign.center,
                   ),
-                ),
-                child: Center(
-                  child: Text(
-                    _digitalCount.toString(),
-                    style: context.textTheme.displayLarge?.copyWith(
-                      fontSize: 80,
-                      fontWeight: FontWeight.bold,
-                      color: colorScheme.onPrimaryContainer,
+                  const SizedBox(height: AppSpacing.lg),
+                  Center(
+                    child: Semantics(
+                      button: true,
+                      liveRegion: true,
+                      label: l10n.tasbihTapToCount,
+                      value: '$_digitalCount / $_goal',
+                      onTap: _incrementDigital,
+                      child: GestureDetector(
+                        onTap: _incrementDigital,
+                        child: Container(
+                          width: circleSize,
+                          height: circleSize,
+                          padding: const EdgeInsets.all(AppSpacing.lg),
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: colorScheme.primaryContainer,
+                            boxShadow: [
+                              BoxShadow(
+                                color:
+                                    colorScheme.shadow.withValues(alpha: 0.1),
+                                blurRadius: 20,
+                                offset: const Offset(0, 10),
+                              ),
+                            ],
+                            border: Border.all(
+                              color: colorScheme.primary.withValues(alpha: 0.2),
+                              width: 8,
+                            ),
+                          ),
+                          child: Center(
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Text(
+                                _digitalCount.toString(),
+                                style: context.textTheme.displayLarge?.copyWith(
+                                  fontSize: 80,
+                                  fontWeight: FontWeight.bold,
+                                  color: colorScheme.onPrimaryContainer,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
                     ),
                   ),
-                ),
+                  const SizedBox(height: AppSpacing.xxl),
+                  Text(
+                    l10n.tasbihTapToCount,
+                    style: context.textTheme.bodyMedium?.copyWith(
+                      color: colorScheme.onSurfaceVariant,
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
+                ],
               ),
             ),
-          ),
-          const SizedBox(height: 60),
-          Text(
-            l10n.tasbihTapToCount,
-            style: context.textTheme.bodyMedium?.copyWith(
-              color: colorScheme.onSurfaceVariant,
-            ),
-          ),
-        ],
+          );
+        },
       ),
     );
   }
@@ -175,7 +221,7 @@ class _TasbihScreenState extends ConsumerState<TasbihScreen>
 
 /// Physical tasbih visualization.
 class _PhysicalTasbihView extends ConsumerStatefulWidget {
-  const _PhysicalTasbihView();
+  const _PhysicalTasbihView({super.key});
 
   @override
   ConsumerState<_PhysicalTasbihView> createState() =>
@@ -201,6 +247,15 @@ class _PhysicalTasbihViewState extends ConsumerState<_PhysicalTasbihView> {
   void dispose() {
     _scrollController.dispose();
     super.dispose();
+  }
+
+  void resetBeads() {
+    setState(() {
+      _scrollIndex = 0;
+    });
+    if (_scrollController.hasClients) {
+      _scrollController.jumpToItem(0);
+    }
   }
 
   void _onSelectedItemChanged(int index) {

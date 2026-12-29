@@ -9,12 +9,16 @@ final quranNotifierProvider =
     NotifierProvider<QuranNotifier, QuranState>(QuranNotifier.new);
 
 class QuranNotifier extends Notifier<QuranState> {
-  late final QuranRepository _repository;
+  QuranRepository get _repository => getIt<QuranRepository>();
   List<Surah> _allSurahs = [];
+  bool _disposed = false;
 
   @override
   QuranState build() {
-    _repository = getIt<QuranRepository>();
+    _disposed = false;
+    ref.onDispose(() {
+      _disposed = true;
+    });
 
     Future.microtask(() => _loadSurahs());
 
@@ -22,16 +26,26 @@ class QuranNotifier extends Notifier<QuranState> {
   }
 
   Future<void> _loadSurahs() async {
+    if (_disposed) {
+      return;
+    }
+
     state = state.copyWith(isLoading: true, failure: null);
 
     try {
       final surahs = await _repository.getSurahs();
+      if (_disposed) {
+        return;
+      }
       _allSurahs = surahs;
       state = state.copyWith(
         isLoading: false,
         surahs: _allSurahs,
       );
     } catch (e) {
+      if (_disposed) {
+        return;
+      }
       state = state.copyWith(
         isLoading: false,
         failure: QuranFailure(e.toString(), code: 'quranDataParseFailed'),

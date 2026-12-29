@@ -46,14 +46,18 @@ final showDailyVerseSettingProvider = Provider<bool>((ref) {
 });
 
 class PreferencesNotifier extends Notifier<PreferencesState> {
-  late final SecureStorageService _storage;
+  SecureStorageService get _storage => getIt<SecureStorageService>();
 
   bool _hapticChangedLocally = false;
   bool _dailyVerseChangedLocally = false;
+  bool _disposed = false;
 
   @override
   PreferencesState build() {
-    _storage = getIt<SecureStorageService>();
+    _disposed = false;
+    ref.onDispose(() {
+      _disposed = true;
+    });
 
     Future.microtask(
       _loadPreferences,
@@ -82,9 +86,11 @@ class PreferencesNotifier extends Notifier<PreferencesState> {
         enabled,
       );
     } catch (_) {
-      state = state.copyWith(
-        hapticFeedbackEnabled: previousValue,
-      );
+      if (!_disposed) {
+        state = state.copyWith(
+          hapticFeedbackEnabled: previousValue,
+        );
+      }
       rethrow;
     }
   }
@@ -109,9 +115,11 @@ class PreferencesNotifier extends Notifier<PreferencesState> {
         enabled,
       );
     } catch (_) {
-      state = state.copyWith(
-        showDailyVerseOnHome: previousValue,
-      );
+      if (!_disposed) {
+        state = state.copyWith(
+          showDailyVerseOnHome: previousValue,
+        );
+      }
       rethrow;
     }
   }
@@ -122,6 +130,10 @@ class PreferencesNotifier extends Notifier<PreferencesState> {
         _storage.getHapticFeedbackEnabled(),
         _storage.getShowDailyVerseOnHome(),
       ]);
+
+      if (_disposed) {
+        return;
+      }
 
       state = state.copyWith(
         hapticFeedbackEnabled:
