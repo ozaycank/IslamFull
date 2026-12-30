@@ -15,6 +15,7 @@ import '../../../elifba/application/elifba_progress_provider.dart';
 import '../../../guidance/application/journey_progress_provider.dart';
 import '../../../quran/application/providers/quran_bookmark_provider.dart';
 import '../../../quran/application/providers/quran_progress_provider.dart';
+import '../../../tools/application/salavat_provider.dart';
 import '../widgets/legal_section_card.dart';
 
 class PrivacyScreen extends ConsumerWidget {
@@ -261,6 +262,7 @@ class PrivacyScreen extends ConsumerWidget {
     ref.invalidate(quranProgressNotifierProvider);
     ref.invalidate(journeyProgressProvider);
     ref.invalidate(elifbaProgressProvider);
+    ref.invalidate(salavatNotifierProvider);
 
     _showSnackBar(context, l10n.privacyBackupImportSuccess(restoredCategories));
   }

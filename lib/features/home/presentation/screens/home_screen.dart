@@ -434,6 +434,36 @@ class _NextPrayerHero extends ConsumerWidget {
                     ],
                   ),
                 ),
+                if (liveState.currentPrayer != null &&
+                    liveState.currentPrayer!.name != PrayerName.sunrise) ...[
+                  const SizedBox(
+                    height: AppSpacing.sm,
+                  ),
+                  Wrap(
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    spacing: AppSpacing.xs,
+                    children: [
+                      Icon(
+                        Icons.circle,
+                        size: 7,
+                        color: colorScheme.onPrimary.withValues(alpha: 0.8),
+                      ),
+                      Text(
+                        l10n.prayerCurrentLabel(
+                          _getLocalizedPrayerName(
+                            context,
+                            liveState.currentPrayer!.name,
+                          ),
+                        ),
+                        key: const ValueKey('homeCurrentPrayerLabel'),
+                        style: textTheme.labelMedium?.copyWith(
+                          color: colorScheme.onPrimary.withValues(alpha: 0.88),
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
               ],
             ),
           ),
@@ -1051,7 +1081,8 @@ class _DailyVerseCard extends ConsumerWidget {
                           if (content == null) {
                             return;
                           }
-                          final buffer = StringBuffer(content.arabicText.trim());
+                          final buffer =
+                              StringBuffer(content.arabicText.trim());
                           if (!isArabic &&
                               content.translation.trim().isNotEmpty) {
                             buffer

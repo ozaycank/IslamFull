@@ -83,42 +83,40 @@ final prayerLiveStateProvider = Provider<PrayerLiveState>((ref) {
     return const PrayerLiveState();
   }
 
-  final allTimes = [
+  final allChronological = [
     ...state.schedule!.yesterday.prayerTimes,
     ...state.schedule!.today.prayerTimes,
     ...state.schedule!.tomorrow.prayerTimes,
-  ]
-      .where(
-        // Sunrise remains visible in the daily schedule, but it is not a prayer
-        // and therefore must not be presented as the "next prayer".
-        (prayer) => prayer.name != PrayerName.sunrise,
-      )
-      .toList();
+  ]..sort(
+      (first, second) => first.time.compareTo(
+        second.time,
+      ),
+    );
 
-  allTimes.sort(
-    (first, second) => first.time.compareTo(
-      second.time,
-    ),
-  );
-
-  PrayerTime? current;
+  // Sunrise remains visible in the daily schedule, but it is not a fard prayer:
+  // it must never be shown as the "next prayer", and once sunrise occurs Fajr
+  // has ended so no active prayer is shown until Dhuhr begins.
   PrayerTime? next;
-
-  for (var index = 0; index < allTimes.length; index++) {
-    if (allTimes[index].time.isAfter(targetNow)) {
-      next = allTimes[index];
-
-      if (index > 0) {
-        current = allTimes[index - 1];
-      }
-
+  for (final event in allChronological) {
+    if (event.name != PrayerName.sunrise && event.time.isAfter(targetNow)) {
+      next = event;
       break;
     }
   }
 
-  if (next == null && allTimes.isNotEmpty) {
-    current = allTimes.last;
+  PrayerTime? latestEvent;
+  for (final event in allChronological) {
+    if (!event.time.isAfter(targetNow)) {
+      latestEvent = event;
+    } else {
+      break;
+    }
   }
+
+  final PrayerTime? current =
+      (latestEvent != null && latestEvent.name != PrayerName.sunrise)
+          ? latestEvent
+          : null;
 
   final remaining = next?.time.difference(targetNow) ?? Duration.zero;
 

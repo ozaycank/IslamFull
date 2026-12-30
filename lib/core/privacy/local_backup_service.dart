@@ -1,5 +1,7 @@
 import 'dart:convert';
+import 'dart:math' as math;
 
+import '../../features/tools/application/salavat_provider.dart';
 import '../storage/secure_storage_service.dart';
 
 enum LocalBackupExportStatus {
@@ -118,6 +120,12 @@ class LocalBackupService {
         }
       }
 
+      final rawSalavat = await storage.getSalavatCounterData();
+      final parsedSalavat = SalavatState.tryParseJsonString(rawSalavat);
+      if (parsedSalavat != null && parsedSalavat.hasNonDefaultData) {
+        data['salavatCounter'] = parsedSalavat.toJson();
+      }
+
       if (!await storage.getReligiousProgressConsent()) {
         return const LocalBackupExportResult(
           status: LocalBackupExportStatus.consentRequired,
@@ -210,24 +218,27 @@ class LocalBackupService {
             status: LocalBackupImportStatus.invalidFormat,
           );
         }
-        writes.add((
-          key: SecureStorageService.keyActivityRecords,
-          value: jsonEncode(records),
-        ));
+        writes.add(
+          (
+            key: SecureStorageService.keyActivityRecords,
+            value: jsonEncode(records),
+          ),
+        );
       }
 
       if (data.containsKey('quranLastRead')) {
         final lastRead = data['quranLastRead'];
-        if (lastRead is! Map<String, dynamic> ||
-            !_isValidVerseMap(lastRead)) {
+        if (lastRead is! Map<String, dynamic> || !_isValidVerseMap(lastRead)) {
           return const LocalBackupImportResult(
             status: LocalBackupImportStatus.invalidFormat,
           );
         }
-        writes.add((
-          key: SecureStorageService.keyQuranLastRead,
-          value: jsonEncode(lastRead),
-        ));
+        writes.add(
+          (
+            key: SecureStorageService.keyQuranLastRead,
+            value: jsonEncode(lastRead),
+          ),
+        );
       }
 
       if (data.containsKey('quranBookmarks')) {
@@ -240,10 +251,12 @@ class LocalBackupService {
             status: LocalBackupImportStatus.invalidFormat,
           );
         }
-        writes.add((
-          key: SecureStorageService.keyQuranBookmarks,
-          value: jsonEncode(bookmarks),
-        ));
+        writes.add(
+          (
+            key: SecureStorageService.keyQuranBookmarks,
+            value: jsonEncode(bookmarks),
+          ),
+        );
       }
 
       if (data.containsKey('journeyReviewedSteps')) {
@@ -254,10 +267,12 @@ class LocalBackupService {
             status: LocalBackupImportStatus.invalidFormat,
           );
         }
-        writes.add((
-          key: SecureStorageService.keyJourneyReviewedSteps,
-          value: jsonEncode(steps),
-        ));
+        writes.add(
+          (
+            key: SecureStorageService.keyJourneyReviewedSteps,
+            value: jsonEncode(steps),
+          ),
+        );
       }
 
       if (data.containsKey('journeyLastVisitedStep')) {
@@ -267,10 +282,12 @@ class LocalBackupService {
             status: LocalBackupImportStatus.invalidFormat,
           );
         }
-        writes.add((
-          key: SecureStorageService.keyJourneyLastVisitedStep,
-          value: lastStep.trim(),
-        ));
+        writes.add(
+          (
+            key: SecureStorageService.keyJourneyLastVisitedStep,
+            value: lastStep.trim(),
+          ),
+        );
       }
 
       if (data.containsKey('elifbaProgress')) {
@@ -280,13 +297,34 @@ class LocalBackupService {
             status: LocalBackupImportStatus.invalidFormat,
           );
         }
-        writes.add((
-          key: SecureStorageService.keyElifbaProgress,
-          value: jsonEncode(elifba),
-        ));
+        writes.add(
+          (
+            key: SecureStorageService.keyElifbaProgress,
+            value: jsonEncode(elifba),
+          ),
+        );
       }
 
-      if (writes.isEmpty) {
+      SalavatState? salavatToRestore;
+      if (data.containsKey('salavatCounter')) {
+        final salavatRaw = data['salavatCounter'];
+        if (salavatRaw is! Map<String, dynamic>) {
+          return const LocalBackupImportResult(
+            status: LocalBackupImportStatus.invalidFormat,
+          );
+        }
+        final parsedSalavat = SalavatState.tryParseMap(salavatRaw);
+        if (parsedSalavat == null) {
+          return const LocalBackupImportResult(
+            status: LocalBackupImportStatus.invalidFormat,
+          );
+        }
+        salavatToRestore = parsedSalavat;
+      }
+
+      final totalCategories =
+          writes.length + (salavatToRestore != null ? 1 : 0);
+      if (totalCategories == 0) {
         return const LocalBackupImportResult(
           status: LocalBackupImportStatus.invalidFormat,
         );
@@ -299,9 +337,25 @@ class LocalBackupService {
         );
       }
 
+      if (salavatToRestore != null) {
+        final existingSalavat = SalavatState.tryParseJsonString(
+          await storage.getSalavatCounterData(),
+        );
+        final safeLifetime = math.max(
+          existingSalavat?.lifetimeTotal ?? 0,
+          salavatToRestore.lifetimeTotal,
+        );
+        final mergedSalavat = salavatToRestore.copyWith(
+          lifetimeTotal: safeLifetime,
+        );
+        await storage.setSalavatCounterData(
+          jsonEncode(mergedSalavat.toJson()),
+        );
+      }
+
       return LocalBackupImportResult(
         status: LocalBackupImportStatus.success,
-        restoredCategoryCount: writes.length,
+        restoredCategoryCount: totalCategories,
       );
     } catch (_) {
       return const LocalBackupImportResult(

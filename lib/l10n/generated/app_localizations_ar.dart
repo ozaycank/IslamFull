@@ -4009,4 +4009,119 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get quranBookmarkUndo => 'تراجع';
+
+  @override
+  String prayerCurrentLabel(String prayer) {
+    return 'الوقت الحالي: $prayer';
+  }
+
+  @override
+  String get cityPickerProvinceCenter => 'مركز الولاية';
+
+  @override
+  String get cityPickerDistrictsSection => 'المناطق';
+
+  @override
+  String cityPickerDistrictCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count منطقة',
+      few: '$count مناطق',
+      two: 'منطقتان',
+      one: 'منطقة واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cityPickerDistrictSearchHint(String province) {
+    return 'ابحث عن منطقة في $province...';
+  }
+
+  @override
+  String get cityPickerBackToProvinces => 'العودة إلى الولايات';
+
+  @override
+  String get zakatGrossAssets => 'إجمالي الأصول الخاضعة للزكاة:';
+
+  @override
+  String get zakatGoldValueRow => 'قيمة الذهب';
+
+  @override
+  String get zakatDeductedDebts => 'الديون المستقطعة:';
+
+  @override
+  String get zakatAppliedRate => 'النسبة المطبّقة (2.5% / ربع العشر)';
+
+  @override
+  String zakatNisabShortfall(String amount) {
+    return 'أقل من النصاب بمقدار $amount';
+  }
+
+  @override
+  String get zakatResetButton => 'مسح';
+
+  @override
+  String get zakatBreakdownTitle => 'تفاصيل الحساب';
+
+  @override
+  String zakatNisabLiveHint(String amount) {
+    return 'النصاب المحسوب (80.18 غرامًا): $amount';
+  }
+
+  @override
+  String get tasbihModeDhikr => 'عدّاد الذكر';
+
+  @override
+  String get tasbihModeSalavat => 'عدّاد الصلوات';
+
+  @override
+  String get salavatSessionLabel => 'الجلسة الحالية';
+
+  @override
+  String get salavatLifetimeLabel => 'إجمالي الصلوات الدائم';
+
+  @override
+  String get salavatLifetimeProtectedNote =>
+      'محفوظ دائماً ولا يُمسح عند تصفير الجلسة';
+
+  @override
+  String get salavatTapToCount => 'اضغط للصلاة على النبي ﷺ';
+
+  @override
+  String get salavatTargetReached => 'تم بلوغ هدف الجلسة';
+
+  @override
+  String get salavatResetSessionButton => 'تصفير الجلسة';
+
+  @override
+  String get salavatResetSessionConfirm =>
+      'سيتم تصفير عدّاد الجلسة الحالية فقط إلى 0، بينما سيبقى إجمالي الصلوات الدائم محفوظاً دون تغيير.';
+
+  @override
+  String get salavatSettingsTitle => 'إعدادات الصلوات';
+
+  @override
+  String get salavatCustomTargetLabel => 'هدف مخصّص';
+
+  @override
+  String get salavatCustomTargetHint => 'أدخل رقماً (1 - 1,000,000)';
+
+  @override
+  String get salavatCustomTargetError =>
+      'أدخل رقماً موجباً صحيحاً بين 1 و 1,000,000.';
+
+  @override
+  String get salavatTargetHapticLabel => 'اهتزاز عند بلوغ هدف الجلسة';
+
+  @override
+  String get salavatTargetHapticDesc =>
+      'ينبّهك عند بلوغ الهدف دون تصفير الجلسة أو الإجمالي الدائم.';
+
+  @override
+  String get salavatApplyTarget => 'تطبيق';
+
+  @override
+  String get tasbihPhysicalTapHint => 'اسحب أو اضغط على الحبات للمتابعة';
 }

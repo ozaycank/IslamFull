@@ -4003,4 +4003,118 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get quranBookmarkUndo => 'Undo';
+
+  @override
+  String prayerCurrentLabel(String prayer) {
+    return 'Current: $prayer';
+  }
+
+  @override
+  String get cityPickerProvinceCenter => 'Province Center';
+
+  @override
+  String get cityPickerDistrictsSection => 'Districts';
+
+  @override
+  String cityPickerDistrictCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count districts',
+      one: '1 district',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cityPickerDistrictSearchHint(String province) {
+    return 'Search district in $province...';
+  }
+
+  @override
+  String get cityPickerBackToProvinces => 'Back to provinces';
+
+  @override
+  String get zakatGrossAssets => 'Total Zakatable Assets:';
+
+  @override
+  String get zakatGoldValueRow => 'Gold Value';
+
+  @override
+  String get zakatDeductedDebts => 'Deducted Debts:';
+
+  @override
+  String get zakatAppliedRate => 'Applied Rate (2.5% / 1/40)';
+
+  @override
+  String zakatNisabShortfall(String amount) {
+    return 'Below nisab by $amount';
+  }
+
+  @override
+  String get zakatResetButton => 'Clear';
+
+  @override
+  String get zakatBreakdownTitle => 'Calculation Breakdown';
+
+  @override
+  String zakatNisabLiveHint(String amount) {
+    return 'Calculated nisab (80.18 g): $amount';
+  }
+
+  @override
+  String get tasbihModeDhikr => 'Dhikr Counter';
+
+  @override
+  String get tasbihModeSalavat => 'Salavat Counter';
+
+  @override
+  String get salavatSessionLabel => 'Current Session';
+
+  @override
+  String get salavatLifetimeLabel => 'Permanent Total Salavat';
+
+  @override
+  String get salavatLifetimeProtectedNote =>
+      'Always preserved — never cleared by session resets';
+
+  @override
+  String get salavatTapToCount => 'Tap to send salavat';
+
+  @override
+  String get salavatTargetReached => 'Session target reached';
+
+  @override
+  String get salavatResetSessionButton => 'Reset Session';
+
+  @override
+  String get salavatResetSessionConfirm =>
+      'Only the current Salavat session count will be reset to 0. Your permanent total Salavat count will remain preserved.';
+
+  @override
+  String get salavatSettingsTitle => 'Salavat Settings';
+
+  @override
+  String get salavatCustomTargetLabel => 'Custom Target';
+
+  @override
+  String get salavatCustomTargetHint => 'Enter a number (1 - 1,000,000)';
+
+  @override
+  String get salavatCustomTargetError =>
+      'Enter a valid positive number between 1 and 1,000,000.';
+
+  @override
+  String get salavatTargetHapticLabel =>
+      'Vibrate when session target is reached';
+
+  @override
+  String get salavatTargetHapticDesc =>
+      'Alerts you at the target without resetting your session or total.';
+
+  @override
+  String get salavatApplyTarget => 'Apply';
+
+  @override
+  String get tasbihPhysicalTapHint => 'Swipe or tap beads to advance';
 }

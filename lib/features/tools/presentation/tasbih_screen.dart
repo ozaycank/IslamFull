@@ -7,6 +7,13 @@ import '../../../../core/extensions/context_extensions.dart';
 import '../../../../shared/design_system/tokens/app_spacing.dart';
 import '../../menu/application/preferences_provider.dart';
 import '../application/tasbih_provider.dart';
+import 'widgets/physical_tasbih_view.dart';
+import 'widgets/salavat_counter_view.dart';
+
+enum _DigitalCounterMode {
+  dhikr,
+  salavat,
+}
 
 class TasbihScreen extends ConsumerStatefulWidget {
   const TasbihScreen({super.key});
@@ -18,8 +25,10 @@ class TasbihScreen extends ConsumerStatefulWidget {
 class _TasbihScreenState extends ConsumerState<TasbihScreen>
     with SingleTickerProviderStateMixin {
   late TabController _tabController;
-  final GlobalKey<_PhysicalTasbihViewState> _physicalKey =
-      GlobalKey<_PhysicalTasbihViewState>();
+  final GlobalKey<PhysicalTasbihViewState> _physicalKey =
+      GlobalKey<PhysicalTasbihViewState>();
+
+  _DigitalCounterMode _digitalMode = _DigitalCounterMode.dhikr;
 
   @override
   void initState() {
@@ -44,7 +53,8 @@ class _TasbihScreenState extends ConsumerState<TasbihScreen>
   }
 
   void _incrementDigital() {
-    final completedRound = ref.read(tasbihNotifierProvider.notifier).increment();
+    final completedRound =
+        ref.read(tasbihNotifierProvider.notifier).increment();
 
     final useHaptic = ref.read(hapticFeedbackProvider);
 
@@ -65,6 +75,12 @@ class _TasbihScreenState extends ConsumerState<TasbihScreen>
   }
 
   void _resetActiveTab() {
+    if (_tabController.index == 0 &&
+        _digitalMode == _DigitalCounterMode.salavat) {
+      confirmResetSalavatSession(context, ref);
+      return;
+    }
+
     showDialog<void>(
       context: context,
       builder: (dialogContext) => AlertDialog(
@@ -119,11 +135,20 @@ class _TasbihScreenState extends ConsumerState<TasbihScreen>
   Widget build(BuildContext context) {
     final colorScheme = context.colorScheme;
     final l10n = context.l10n;
+    final isSalavatActive = _tabController.index == 0 &&
+        _digitalMode == _DigitalCounterMode.salavat;
 
     return Scaffold(
       appBar: AppBar(
         title: Text(l10n.tasbihTitle),
         actions: [
+          if (isSalavatActive)
+            IconButton(
+              key: const ValueKey('salavatAppBarSettingsButton'),
+              icon: const Icon(Icons.tune_rounded),
+              onPressed: () => showSalavatSettingsSheet(context, ref),
+              tooltip: l10n.salavatSettingsTitle,
+            ),
           IconButton(
             icon: const Icon(Icons.refresh),
             onPressed: _resetActiveTab,
@@ -145,27 +170,23 @@ class _TasbihScreenState extends ConsumerState<TasbihScreen>
         controller: _tabController,
         physics: const NeverScrollableScrollPhysics(),
         children: [
-          _buildDigitalTasbih(context, l10n, colorScheme),
-          _PhysicalTasbihView(key: _physicalKey),
+          _buildDigitalTab(context, l10n, colorScheme),
+          PhysicalTasbihView(key: _physicalKey),
         ],
       ),
     );
   }
 
-  Widget _buildDigitalTasbih(
+  Widget _buildDigitalTab(
     BuildContext context,
     AppLocalizations l10n,
     ColorScheme colorScheme,
   ) {
-    final tasbihState = ref.watch(tasbihNotifierProvider);
-    final tasbihNotifier = ref.read(tasbihNotifierProvider.notifier);
-    final arabicPhrase = _presetArabic(tasbihState.preset);
-
     return SafeArea(
       child: LayoutBuilder(
         builder: (context, constraints) {
-          final circleSize = (constraints.maxWidth - (AppSpacing.xl * 2))
-              .clamp(176.0, 250.0);
+          final circleSize =
+              (constraints.maxWidth - (AppSpacing.xl * 2)).clamp(176.0, 250.0);
 
           return SingleChildScrollView(
             padding: const EdgeInsets.all(AppSpacing.lg),
@@ -177,176 +198,52 @@ class _TasbihScreenState extends ConsumerState<TasbihScreen>
                       .clamp(0.0, double.infinity),
                 ),
                 child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
+                  mainAxisAlignment: MainAxisAlignment.start,
                   children: [
-                    Wrap(
-                      alignment: WrapAlignment.center,
-                      spacing: AppSpacing.xs,
-                      runSpacing: AppSpacing.xs,
-                      children: [
-                        for (final preset in TasbihPreset.values)
-                          ChoiceChip(
-                            key: ValueKey('tasbihPreset_${preset.name}'),
-                            label: Text(_presetLabel(l10n, preset)),
-                            selected: tasbihState.preset == preset,
-                            onSelected: (_) =>
-                                tasbihNotifier.selectPreset(preset),
-                          ),
-                      ],
-                    ),
-                    const SizedBox(height: AppSpacing.md),
-                    Wrap(
-                      alignment: WrapAlignment.center,
-                      crossAxisAlignment: WrapCrossAlignment.center,
-                      spacing: AppSpacing.xs,
-                      runSpacing: AppSpacing.xs,
-                      children: [
-                        Text(
-                          '${l10n.tasbihTargetLabel}:',
-                          style: context.textTheme.labelLarge?.copyWith(
-                            color: colorScheme.onSurfaceVariant,
-                          ),
-                        ),
-                        for (final target in kTasbihTargets)
-                          ChoiceChip(
-                            key: ValueKey('tasbihTarget_$target'),
-                            label: Text('$target'),
-                            selected: tasbihState.target == target,
-                            onSelected: (_) => tasbihNotifier.setTarget(target),
-                          ),
-                      ],
-                    ),
-                    if (arabicPhrase != null) ...[
-                      const SizedBox(height: AppSpacing.md),
-                      Directionality(
-                        textDirection: TextDirection.rtl,
-                        child: Text(
-                          arabicPhrase,
-                          textAlign: TextAlign.center,
-                          style: context.textTheme.headlineSmall?.copyWith(
-                            color: colorScheme.primary,
-                            fontWeight: FontWeight.w600,
-                            height: 1.5,
-                          ),
-                        ),
-                      ),
-                    ],
-                    const SizedBox(height: AppSpacing.md),
-                    Text(
-                      l10n.tasbihGoal(tasbihState.target),
-                      style: context.textTheme.titleMedium?.copyWith(
-                        color: colorScheme.onSurfaceVariant,
-                      ),
-                      textAlign: TextAlign.center,
-                    ),
-                    const SizedBox(height: AppSpacing.lg),
-                    Center(
-                      child: Semantics(
-                        button: true,
-                        liveRegion: true,
-                        label: l10n.tasbihTapToCount,
-                        value:
-                            '${tasbihState.currentRoundCount} / ${tasbihState.target}',
-                        onTap: _incrementDigital,
-                        child: GestureDetector(
-                          key: const ValueKey('tasbihTapCircle'),
-                          onTap: _incrementDigital,
-                          child: SizedBox(
-                            width: circleSize,
-                            height: circleSize,
-                            child: Stack(
-                              alignment: Alignment.center,
-                              children: [
-                                SizedBox(
-                                  width: circleSize,
-                                  height: circleSize,
-                                  child: CircularProgressIndicator(
-                                    value: tasbihState.roundProgress,
-                                    strokeWidth: 8,
-                                    backgroundColor: colorScheme.primary
-                                        .withValues(alpha: 0.16),
-                                  ),
-                                ),
-                                Container(
-                                  width: circleSize - 18,
-                                  height: circleSize - 18,
-                                  padding: const EdgeInsets.all(AppSpacing.lg),
-                                  decoration: BoxDecoration(
-                                    shape: BoxShape.circle,
-                                    color: colorScheme.primaryContainer,
-                                    boxShadow: [
-                                      BoxShadow(
-                                        color: colorScheme.shadow
-                                            .withValues(alpha: 0.1),
-                                        blurRadius: 20,
-                                        offset: const Offset(0, 10),
-                                      ),
-                                    ],
-                                  ),
-                                  child: Center(
-                                    child: FittedBox(
-                                      fit: BoxFit.scaleDown,
-                                      child: Text(
-                                        tasbihState.currentRoundCount
-                                            .toString(),
-                                        style: context.textTheme.displayLarge
-                                            ?.copyWith(
-                                          fontSize: 76,
-                                          fontWeight: FontWeight.bold,
-                                          color: colorScheme.onPrimaryContainer,
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: AppSpacing.lg),
-                    Wrap(
-                      alignment: WrapAlignment.center,
-                      crossAxisAlignment: WrapCrossAlignment.center,
-                      spacing: AppSpacing.md,
-                      runSpacing: AppSpacing.xs,
-                      children: [
-                        Chip(
-                          avatar: Icon(
-                            Icons.repeat_rounded,
-                            size: 16,
-                            color: colorScheme.primary,
-                          ),
+                    SegmentedButton<_DigitalCounterMode>(
+                      key: const ValueKey('tasbihDigitalModeSwitcher'),
+                      showSelectedIcon: false,
+                      segments: [
+                        ButtonSegment<_DigitalCounterMode>(
+                          value: _DigitalCounterMode.dhikr,
                           label: Text(
-                            l10n.tasbihRoundsCompleted(
-                              tasbihState.completedRounds,
-                            ),
+                            l10n.tasbihModeDhikr,
+                            key: const ValueKey('tasbihModeDhikr'),
                           ),
+                          icon: const Icon(Icons.fingerprint_rounded, size: 18),
                         ),
-                        Chip(
+                        ButtonSegment<_DigitalCounterMode>(
+                          value: _DigitalCounterMode.salavat,
                           label: Text(
-                            l10n.tasbihTotalCount(tasbihState.totalCount),
+                            l10n.tasbihModeSalavat,
+                            key: const ValueKey('tasbihModeSalavat'),
                           ),
-                        ),
-                        IconButton.outlined(
-                          key: const ValueKey('tasbihDecrementButton'),
-                          onPressed: tasbihState.totalCount > 0
-                              ? _decrementDigital
-                              : null,
-                          tooltip: l10n.tasbihDecrementTooltip,
-                          icon: const Icon(Icons.remove),
+                          icon: const Icon(
+                            Icons.auto_awesome_rounded,
+                            size: 18,
+                          ),
                         ),
                       ],
+                      selected: <_DigitalCounterMode>{_digitalMode},
+                      onSelectionChanged: (selection) {
+                        if (selection.isEmpty) {
+                          return;
+                        }
+                        setState(() {
+                          _digitalMode = selection.first;
+                        });
+                      },
                     ),
                     const SizedBox(height: AppSpacing.lg),
-                    Text(
-                      l10n.tasbihTapToCount,
-                      style: context.textTheme.bodyMedium?.copyWith(
-                        color: colorScheme.onSurfaceVariant,
+                    if (_digitalMode == _DigitalCounterMode.salavat)
+                      const SalavatCounterView()
+                    else
+                      _buildDhikrCounterBody(
+                        context,
+                        l10n,
+                        colorScheme,
+                        circleSize,
                       ),
-                      textAlign: TextAlign.center,
-                    ),
                   ],
                 ),
               ),
@@ -356,294 +253,182 @@ class _TasbihScreenState extends ConsumerState<TasbihScreen>
       ),
     );
   }
-}
 
-/// Physical tasbih visualization.
-class _PhysicalTasbihView extends ConsumerStatefulWidget {
-  const _PhysicalTasbihView({super.key});
-
-  @override
-  ConsumerState<_PhysicalTasbihView> createState() =>
-      _PhysicalTasbihViewState();
-}
-
-class _PhysicalTasbihViewState extends ConsumerState<_PhysicalTasbihView> {
-  late FixedExtentScrollController _scrollController;
-
-  int _scrollIndex = 0;
-
-  // 1 imamah + 33 beads + 1 separator + 33 beads +
-  // 1 separator + 33 beads = 102 items.
-  final int _totalListItems = 102;
-
-  @override
-  void initState() {
-    super.initState();
-    _scrollController = FixedExtentScrollController(initialItem: 0);
-  }
-
-  @override
-  void dispose() {
-    _scrollController.dispose();
-    super.dispose();
-  }
-
-  void resetBeads() {
-    setState(() {
-      _scrollIndex = 0;
-    });
-    if (_scrollController.hasClients) {
-      _scrollController.jumpToItem(0);
-    }
-  }
-
-  void _onSelectedItemChanged(int index) {
-    setState(() {
-      _scrollIndex = index;
-    });
-
-    final useHaptic = ref.read(hapticFeedbackProvider);
-
-    if (!useHaptic) return;
-
-    final normalizedIndex = index % _totalListItems;
-
-    // Give stronger feedback at the imamah and separators.
-    if (normalizedIndex == 0 ||
-        normalizedIndex == 34 ||
-        normalizedIndex == 68) {
-      HapticFeedback.heavyImpact();
-    } else {
-      HapticFeedback.selectionClick();
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final colorScheme = context.colorScheme;
-    final textTheme = context.textTheme;
-    final l10n = context.l10n;
-
-    final normalizedIndex = _scrollIndex % _totalListItems;
-
-    String statusText;
-    String subText;
-
-    if (normalizedIndex == 0) {
-      statusText = l10n.tasbihPhysicalStart;
-      subText = l10n.tasbihPhysicalStartHint;
-    } else if (normalizedIndex == 34 || normalizedIndex == 68) {
-      statusText = l10n.tasbihPhysicalSeparator;
-      subText = l10n.tasbihPhysicalContinue;
-    } else {
-      int totalCount;
-      int segmentCount;
-      String dhikrName;
-
-      if (normalizedIndex <= 33) {
-        totalCount = normalizedIndex;
-        segmentCount = normalizedIndex;
-        dhikrName = l10n.tasbihDhikrSubhanallah;
-      } else if (normalizedIndex <= 67) {
-        totalCount = normalizedIndex - 1;
-        segmentCount = normalizedIndex - 34;
-        dhikrName = l10n.tasbihDhikrAlhamdulillah;
-      } else {
-        totalCount = normalizedIndex - 2;
-        segmentCount = normalizedIndex - 68;
-        dhikrName = l10n.tasbihDhikrAllahuAkbar;
-      }
-
-      statusText = l10n.tasbihTotalProgress(totalCount, 99);
-      subText = l10n.tasbihSegmentProgress(
-        dhikrName,
-        segmentCount,
-      );
-    }
+  Widget _buildDhikrCounterBody(
+    BuildContext context,
+    AppLocalizations l10n,
+    ColorScheme colorScheme,
+    double circleSize,
+  ) {
+    final tasbihState = ref.watch(tasbihNotifierProvider);
+    final tasbihNotifier = ref.read(tasbihNotifierProvider.notifier);
+    final arabicPhrase = _presetArabic(tasbihState.preset);
 
     return Column(
+      mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        const SizedBox(height: AppSpacing.xxl),
-        Text(
-          statusText,
-          style: textTheme.displaySmall?.copyWith(
-            fontWeight: FontWeight.bold,
-            color: colorScheme.primary,
-          ),
-        ),
-        const SizedBox(height: 4),
-        Text(
-          subText,
-          style: textTheme.titleMedium?.copyWith(
-            color: colorScheme.onSurfaceVariant,
-            fontWeight: FontWeight.w500,
-          ),
-        ),
-        const SizedBox(height: AppSpacing.sm),
-        Expanded(
-          child: Stack(
-            alignment: Alignment.center,
-            children: [
-              CustomPaint(
-                size: const Size(200, double.infinity),
-                painter: _CurvedStringPainter(
-                  color: colorScheme.outlineVariant.withValues(alpha: 0.5),
-                ),
+        Wrap(
+          alignment: WrapAlignment.center,
+          spacing: AppSpacing.xs,
+          runSpacing: AppSpacing.xs,
+          children: [
+            for (final preset in TasbihPreset.values)
+              ChoiceChip(
+                key: ValueKey('tasbihPreset_${preset.name}'),
+                label: Text(_presetLabel(l10n, preset)),
+                selected: tasbihState.preset == preset,
+                onSelected: (_) => tasbihNotifier.selectPreset(preset),
               ),
-              ListWheelScrollView.useDelegate(
-                controller: _scrollController,
-                itemExtent: 80,
-                diameterRatio: 2.0,
-                offAxisFraction: 0.2,
-                physics: const FixedExtentScrollPhysics(),
-                onSelectedItemChanged: _onSelectedItemChanged,
-                childDelegate: ListWheelChildBuilderDelegate(
-                  builder: (context, index) {
-                    final itemPosition = index % _totalListItems;
-
-                    if (itemPosition == 0) {
-                      return _buildImamah(colorScheme);
-                    } else if (itemPosition == 34 || itemPosition == 68) {
-                      return _buildSeparator(colorScheme);
-                    } else {
-                      return _buildBead(colorScheme, itemPosition);
-                    }
-                  },
-                ),
-              ),
-              IgnorePointer(
-                child: Container(
-                  height: 80,
-                  width: 120,
-                  decoration: BoxDecoration(
-                    border: Border.all(
-                      color: colorScheme.primary.withValues(alpha: 0.3),
-                      width: 2,
-                    ),
-                    borderRadius: BorderRadius.circular(24),
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildBead(ColorScheme colorScheme, int number) {
-    return Center(
-      child: Container(
-        width: 60,
-        height: 70,
-        decoration: BoxDecoration(
-          color: colorScheme.primaryContainer,
-          borderRadius: BorderRadius.circular(30),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withValues(alpha: 0.2),
-              blurRadius: 4,
-              offset: const Offset(0, 4),
-            ),
-          ],
-          gradient: RadialGradient(
-            colors: [
-              colorScheme.primary.withValues(alpha: 0.3),
-              colorScheme.primaryContainer,
-            ],
-            center: const Alignment(-0.3, -0.3),
-            radius: 0.8,
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildSeparator(ColorScheme colorScheme) {
-    return Center(
-      child: Container(
-        width: 70,
-        height: 20,
-        decoration: BoxDecoration(
-          color: colorScheme.secondary,
-          borderRadius: BorderRadius.circular(10),
-          boxShadow: [
-            BoxShadow(
-              color: colorScheme.shadow.withValues(alpha: 0.3),
-              blurRadius: 2,
-              offset: const Offset(0, 2),
-            ),
           ],
         ),
-      ),
-    );
-  }
-
-  Widget _buildImamah(ColorScheme colorScheme) {
-    return Center(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Container(
-            width: 20,
-            height: 60,
-            decoration: BoxDecoration(
-              color: colorScheme.primary,
-              borderRadius: BorderRadius.circular(8),
-              boxShadow: [
-                BoxShadow(
-                  color: colorScheme.shadow.withValues(alpha: 0.4),
-                  blurRadius: 4,
-                  offset: const Offset(0, 4),
-                ),
-              ],
+        const SizedBox(height: AppSpacing.md),
+        Wrap(
+          alignment: WrapAlignment.center,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          spacing: AppSpacing.xs,
+          runSpacing: AppSpacing.xs,
+          children: [
+            Text(
+              '${l10n.tasbihTargetLabel}:',
+              style: context.textTheme.labelLarge?.copyWith(
+                color: colorScheme.onSurfaceVariant,
+              ),
             ),
-          ),
-          Container(
-            width: 40,
-            height: 10,
-            decoration: BoxDecoration(
-              color: colorScheme.secondaryContainer,
-              borderRadius:
-                  const BorderRadius.vertical(bottom: Radius.circular(5)),
+            for (final target in kTasbihTargets)
+              ChoiceChip(
+                key: ValueKey('tasbihTarget_$target'),
+                label: Text('$target'),
+                selected: tasbihState.target == target,
+                onSelected: (_) => tasbihNotifier.setTarget(target),
+              ),
+          ],
+        ),
+        if (arabicPhrase != null) ...[
+          const SizedBox(height: AppSpacing.md),
+          Directionality(
+            textDirection: TextDirection.rtl,
+            child: Text(
+              arabicPhrase,
+              textAlign: TextAlign.center,
+              style: context.textTheme.headlineSmall?.copyWith(
+                color: colorScheme.primary,
+                fontWeight: FontWeight.w600,
+                height: 1.5,
+              ),
             ),
           ),
         ],
-      ),
+        const SizedBox(height: AppSpacing.md),
+        Text(
+          l10n.tasbihGoal(tasbihState.target),
+          style: context.textTheme.titleMedium?.copyWith(
+            color: colorScheme.onSurfaceVariant,
+          ),
+          textAlign: TextAlign.center,
+        ),
+        const SizedBox(height: AppSpacing.lg),
+        Center(
+          child: Semantics(
+            button: true,
+            liveRegion: true,
+            label: l10n.tasbihTapToCount,
+            value: '${tasbihState.currentRoundCount} / ${tasbihState.target}',
+            onTap: _incrementDigital,
+            child: GestureDetector(
+              key: const ValueKey('tasbihTapCircle'),
+              onTap: _incrementDigital,
+              child: SizedBox(
+                width: circleSize,
+                height: circleSize,
+                child: Stack(
+                  alignment: Alignment.center,
+                  children: [
+                    SizedBox(
+                      width: circleSize,
+                      height: circleSize,
+                      child: CircularProgressIndicator(
+                        value: tasbihState.roundProgress,
+                        strokeWidth: 8,
+                        backgroundColor:
+                            colorScheme.primary.withValues(alpha: 0.16),
+                      ),
+                    ),
+                    Container(
+                      width: circleSize - 18,
+                      height: circleSize - 18,
+                      padding: const EdgeInsets.all(AppSpacing.lg),
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: colorScheme.primaryContainer,
+                        boxShadow: [
+                          BoxShadow(
+                            color: colorScheme.shadow.withValues(alpha: 0.1),
+                            blurRadius: 20,
+                            offset: const Offset(0, 10),
+                          ),
+                        ],
+                      ),
+                      child: Center(
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Text(
+                            tasbihState.currentRoundCount.toString(),
+                            style: context.textTheme.displayLarge?.copyWith(
+                              fontSize: 76,
+                              fontWeight: FontWeight.bold,
+                              color: colorScheme.onPrimaryContainer,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+        const SizedBox(height: AppSpacing.lg),
+        Wrap(
+          alignment: WrapAlignment.center,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          spacing: AppSpacing.md,
+          runSpacing: AppSpacing.xs,
+          children: [
+            Chip(
+              avatar: Icon(
+                Icons.repeat_rounded,
+                size: 16,
+                color: colorScheme.primary,
+              ),
+              label: Text(
+                l10n.tasbihRoundsCompleted(
+                  tasbihState.completedRounds,
+                ),
+              ),
+            ),
+            Chip(
+              label: Text(
+                l10n.tasbihTotalCount(tasbihState.totalCount),
+              ),
+            ),
+            IconButton.outlined(
+              key: const ValueKey('tasbihDecrementButton'),
+              onPressed: tasbihState.totalCount > 0 ? _decrementDigital : null,
+              tooltip: l10n.tasbihDecrementTooltip,
+              icon: const Icon(Icons.remove),
+            ),
+          ],
+        ),
+        const SizedBox(height: AppSpacing.lg),
+        Text(
+          l10n.tasbihTapToCount,
+          style: context.textTheme.bodyMedium?.copyWith(
+            color: colorScheme.onSurfaceVariant,
+          ),
+          textAlign: TextAlign.center,
+        ),
+      ],
     );
-  }
-}
-
-/// Draws the curved tasbih string.
-class _CurvedStringPainter extends CustomPainter {
-  final Color color;
-
-  _CurvedStringPainter({required this.color});
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final paint = Paint()
-      ..color = color
-      ..strokeWidth = 4.0
-      ..style = PaintingStyle.stroke
-      ..strokeCap = StrokeCap.round;
-
-    final path = Path();
-
-    path.moveTo(size.width / 2 + 15, 0);
-
-    path.quadraticBezierTo(
-      size.width / 2 + 25,
-      size.height / 2,
-      size.width / 2 - 25,
-      size.height,
-    );
-
-    canvas.drawPath(path, paint);
-  }
-
-  @override
-  bool shouldRepaint(covariant _CurvedStringPainter oldDelegate) {
-    return oldDelegate.color != color;
   }
 }

@@ -192,6 +192,109 @@ void main() {
         );
       },
     );
+
+    test(
+      'round-trips salavatCounter, stays backwards compatible with legacy backups without salavatCounter, and never reduces permanent lifetimeTotal',
+      () async {
+        await storage.setReligiousProgressConsent(true);
+        await storage.setJourneyLastVisitedStep('step_1');
+        await storage.setSalavatCounterData(
+          jsonEncode({
+            'version': 1,
+            'sessionCount': 15,
+            'lifetimeTotal': 240,
+            'target': 300,
+            'hapticOnTarget': false,
+          }),
+        );
+
+        final exported = await LocalBackupService.exportLocalProgress(
+          storage: storage,
+        );
+        expect(exported.status, LocalBackupExportStatus.success);
+        expect(exported.categoryCount, 2);
+        expect(exported.jsonPayload, contains('"salavatCounter"'));
+
+        // Restoring into a fresh storage restores full Salavat state.
+        final freshStorage = _InMemorySecureStorage();
+        await freshStorage.setReligiousProgressConsent(true);
+        final freshImport = await LocalBackupService.importLocalProgress(
+          storage: freshStorage,
+          rawJson: exported.jsonPayload!,
+        );
+        expect(freshImport.status, LocalBackupImportStatus.success);
+        expect(freshImport.restoredCategoryCount, 2);
+        final restoredMap = jsonDecode(
+          (await freshStorage.getSalavatCounterData())!,
+        ) as Map<String, dynamic>;
+        expect(restoredMap['lifetimeTotal'], 240);
+        expect(restoredMap['sessionCount'], 15);
+        expect(restoredMap['target'], 300);
+        expect(restoredMap['hapticOnTarget'], isFalse);
+
+        // Restoring an older backup (without salavatCounter) must NOT wipe
+        // existing local permanent Salavat count.
+        final legacyBackup = jsonEncode({
+          'app': 'IslamFull',
+          'backupSchemaVersion': 1,
+          'data': {
+            'journeyLastVisitedStep': 'step_legacy',
+          },
+        });
+        final legacyImport = await LocalBackupService.importLocalProgress(
+          storage: freshStorage,
+          rawJson: legacyBackup,
+        );
+        expect(legacyImport.status, LocalBackupImportStatus.success);
+        final afterLegacy = jsonDecode(
+          (await freshStorage.getSalavatCounterData())!,
+        ) as Map<String, dynamic>;
+        expect(afterLegacy['lifetimeTotal'], 240);
+
+        // Restoring a backup with a smaller lifetimeTotal must keep the higher
+        // existing permanent lifetime total (monotonic protection).
+        final smallerSalavatBackup = jsonEncode({
+          'app': 'IslamFull',
+          'backupSchemaVersion': 1,
+          'data': {
+            'salavatCounter': {
+              'version': 1,
+              'sessionCount': 5,
+              'lifetimeTotal': 80,
+              'target': 100,
+              'hapticOnTarget': true,
+            },
+          },
+        });
+        final monotonicImport = await LocalBackupService.importLocalProgress(
+          storage: freshStorage,
+          rawJson: smallerSalavatBackup,
+        );
+        expect(monotonicImport.status, LocalBackupImportStatus.success);
+        final afterMonotonic = jsonDecode(
+          (await freshStorage.getSalavatCounterData())!,
+        ) as Map<String, dynamic>;
+        expect(afterMonotonic['lifetimeTotal'], 240);
+        expect(afterMonotonic['sessionCount'], 5);
+
+        // Malformed salavatCounter payload is rejected atomically.
+        final badSalavatBackup = jsonEncode({
+          'app': 'IslamFull',
+          'backupSchemaVersion': 1,
+          'data': {
+            'salavatCounter': {
+              'sessionCount': -1,
+              'lifetimeTotal': -5,
+            },
+          },
+        });
+        final badImport = await LocalBackupService.importLocalProgress(
+          storage: freshStorage,
+          rawJson: badSalavatBackup,
+        );
+        expect(badImport.status, LocalBackupImportStatus.invalidFormat);
+      },
+    );
   });
 
   group('PrivacyScreen backup UI & PreferencesScreen setup guide shortcut', () {
@@ -389,7 +492,8 @@ void main() {
         );
         await tester.pumpAndSettle();
 
-        await tester.tap(find.byKey(const ValueKey('prefReplayOnboardingTile')));
+        await tester
+            .tap(find.byKey(const ValueKey('prefReplayOnboardingTile')));
         await tester.pumpAndSettle();
 
         expect(find.text('ONBOARDING_REOPENED'), findsOneWidget);

@@ -3947,4 +3947,113 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get quranBookmarkUndo => 'Geri Al';
+
+  @override
+  String prayerCurrentLabel(String prayer) {
+    return 'Şu an: $prayer';
+  }
+
+  @override
+  String get cityPickerProvinceCenter => 'İl Merkezi';
+
+  @override
+  String get cityPickerDistrictsSection => 'İlçeler';
+
+  @override
+  String cityPickerDistrictCount(int count) {
+    return '$count ilçe';
+  }
+
+  @override
+  String cityPickerDistrictSearchHint(String province) {
+    return '$province içinde ilçe ara...';
+  }
+
+  @override
+  String get cityPickerBackToProvinces => 'İllere dön';
+
+  @override
+  String get zakatGrossAssets => 'Toplam Zekâta Tâbi Varlık:';
+
+  @override
+  String get zakatGoldValueRow => 'Altın Değeri';
+
+  @override
+  String get zakatDeductedDebts => 'Düşülen Borçlar:';
+
+  @override
+  String get zakatAppliedRate => 'Uygulanan Oran (%2,5 / 1/40)';
+
+  @override
+  String zakatNisabShortfall(String amount) {
+    return 'Nisap sınırının $amount altında';
+  }
+
+  @override
+  String get zakatResetButton => 'Temizle';
+
+  @override
+  String get zakatBreakdownTitle => 'Hesaplama Dökümü';
+
+  @override
+  String zakatNisabLiveHint(String amount) {
+    return 'Hesaplanan nisap (80,18 g): $amount';
+  }
+
+  @override
+  String get tasbihModeDhikr => 'Zikir Sayacı';
+
+  @override
+  String get tasbihModeSalavat => 'Salavat Sayacı';
+
+  @override
+  String get salavatSessionLabel => 'Mevcut Oturum';
+
+  @override
+  String get salavatLifetimeLabel => 'Kalıcı Toplam Salavat';
+
+  @override
+  String get salavatLifetimeProtectedNote =>
+      'Her zaman korunur — oturum sıfırlamalarından etkilenmez';
+
+  @override
+  String get salavatTapToCount => 'Salavat getirmek için dokunun';
+
+  @override
+  String get salavatTargetReached => 'Oturum hedefine ulaşıldı';
+
+  @override
+  String get salavatResetSessionButton => 'Oturumu Sıfırla';
+
+  @override
+  String get salavatResetSessionConfirm =>
+      'Yalnızca mevcut Salavat oturum sayacı 0\'a sıfırlanacak. Kalıcı toplam salavat sayınız korunmaya devam edecektir.';
+
+  @override
+  String get salavatSettingsTitle => 'Salavat Ayarları';
+
+  @override
+  String get salavatCustomTargetLabel => 'Özel Hedef';
+
+  @override
+  String get salavatCustomTargetHint => 'Sayı girin (1 - 1.000.000)';
+
+  @override
+  String get salavatCustomTargetError =>
+      '1 ile 1.000.000 arasında geçerli bir pozitif sayı girin.';
+
+  @override
+  String get salavatTargetHapticLabel =>
+      'Oturum hedefine ulaşıldığında titreşim ver';
+
+  @override
+  String get salavatTargetHapticDesc =>
+      'Oturumunuzu veya kalıcı toplamınızı sıfırlamadan hedefe ulaşıldığını bildirir.';
+
+  @override
+  String get salavatApplyTarget => 'Uygula';
+
+  @override
+  String get tasbihPhysicalTapHint =>
+      'İlerlemek için boncukları kaydırın veya dokunun';
 }

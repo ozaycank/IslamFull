@@ -205,4 +205,75 @@ void main() {
       );
     },
   );
+
+  testWidgets(
+    'displays live nisab preview, transparent asset/debt breakdown, clears stale result on edit, and resets cleanly',
+    (tester) async {
+      await tester.pumpWidget(
+        buildTestableWidget(),
+      );
+      await tester.pumpAndSettle();
+
+      await scrollToText(
+        tester,
+        'A lunar zakat year has been completed',
+      );
+      await tester.tap(
+        find.text('A lunar zakat year has been completed'),
+      );
+      await tester.pumpAndSettle();
+
+      await enterFieldByLabel(
+        tester,
+        label: 'Current Gold Price per Gram *',
+        value: '1000',
+      );
+      await tester.pumpAndSettle();
+
+      // Live nisab preview appears immediately once gold price is entered.
+      expect(find.byKey(const ValueKey('zakatLiveNisabHint')), findsOneWidget);
+
+      await enterFieldByLabel(
+        tester,
+        label: 'Cash & Bank Accounts',
+        value: '50000',
+      );
+      await enterFieldByLabel(
+        tester,
+        label: 'Owned Gold (Grams)',
+        value: '100',
+      );
+      await enterFieldByLabel(
+        tester,
+        label: 'Current-Year Debts & Essential Needs',
+        value: '50000',
+      );
+
+      await tapCalculate(tester);
+
+      // Gross = 50,000 + 100,000 = 150,000; Debts = 50,000; Net = 100,000; Zakat = 2,500
+      await scrollToText(tester, 'Calculation Breakdown');
+      expect(find.text('Calculation Breakdown'), findsOneWidget);
+      expect(find.text('Total Zakatable Assets:'), findsOneWidget);
+      expect(find.text('Deducted Debts:'), findsOneWidget);
+      expect(find.text('Applied Rate (2.5% / 1/40)'), findsOneWidget);
+      expect(find.text('₺2,500.00'), findsOneWidget);
+
+      // Editing an input clears stale calculation output immediately.
+      await tester.ensureVisible(find.text('Cash & Bank Accounts'));
+      await tester.pumpAndSettle();
+      final cashField = find.ancestor(
+        of: find.text('Cash & Bank Accounts'),
+        matching: find.byType(TextFormField),
+      );
+      await tester.enterText(cashField, '1000');
+      await tester.pumpAndSettle();
+      expect(find.text('Calculation Breakdown'), findsNothing);
+
+      // Tapping Clear resets fields cleanly.
+      await tester.tap(find.byKey(const ValueKey('zakatResetButton')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('zakatLiveNisabHint')), findsNothing);
+    },
+  );
 }

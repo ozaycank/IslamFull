@@ -4857,5 +4857,154 @@
   "quranBookmarkUndo": "Undo",
   "@quranBookmarkUndo": {
     "description": "Action label to restore a recently removed Quran bookmark"
+  },
+  "prayerCurrentLabel": "Current: {prayer}",
+  "@prayerCurrentLabel": {
+    "description": "Secondary label indicating the currently active prayer window",
+    "placeholders": {
+      "prayer": {
+        "type": "String"
+      }
+    }
+  },
+  "cityPickerProvinceCenter": "Province Center",
+  "@cityPickerProvinceCenter": {
+    "description": "Option to choose the central city of a selected Turkish province"
+  },
+  "cityPickerDistrictsSection": "Districts",
+  "@cityPickerDistrictsSection": {
+    "description": "Section heading for districts inside a selected province"
+  },
+  "cityPickerDistrictCount": "{count, plural, =1{1 district} other{{count} districts}}",
+  "@cityPickerDistrictCount": {
+    "description": "Subtitle showing how many districts belong to a province",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cityPickerDistrictSearchHint": "Search district in {province}...",
+  "@cityPickerDistrictSearchHint": {
+    "description": "Search field hint when viewing districts of a specific province",
+    "placeholders": {
+      "province": {
+        "type": "String"
+      }
+    }
+  },
+  "cityPickerBackToProvinces": "Back to provinces",
+  "@cityPickerBackToProvinces": {
+    "description": "Tooltip for back button returning from district list to 81 provinces"
+  },
+  "zakatGrossAssets": "Total Zakatable Assets:",
+  "@zakatGrossAssets": {
+    "description": "Label for total zakatable assets before subtracting debts"
+  },
+  "zakatGoldValueRow": "Gold Value",
+  "@zakatGoldValueRow": {
+    "description": "Breakdown line label for entered gold grams multiplied by gram price"
+  },
+  "zakatDeductedDebts": "Deducted Debts:",
+  "@zakatDeductedDebts": {
+    "description": "Breakdown line label for deductible liabilities"
+  },
+  "zakatAppliedRate": "Applied Rate (2.5% / 1/40)",
+  "@zakatAppliedRate": {
+    "description": "Badge explaining the standard 2.5 percent lunar-year zakat rate"
+  },
+  "zakatNisabShortfall": "Below nisab by {amount}",
+  "@zakatNisabShortfall": {
+    "description": "Indicates how much net wealth is below the calculated nisab threshold",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "zakatResetButton": "Clear",
+  "@zakatResetButton": {
+    "description": "Button label to reset all zakat calculator inputs"
+  },
+  "zakatBreakdownTitle": "Calculation Breakdown",
+  "@zakatBreakdownTitle": {
+    "description": "Subheading inside the zakat result card detailing input totals"
+  },
+  "zakatNisabLiveHint": "Calculated nisab (80.18 g): {amount}",
+  "@zakatNisabLiveHint": {
+    "description": "Live nisab threshold preview shown once the user enters a gold gram price",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "tasbihModeDhikr": "Dhikr Counter",
+  "@tasbihModeDhikr": {
+    "description": "Mode toggle label for standard dhikr counting inside Digital Tasbih"
+  },
+  "tasbihModeSalavat": "Salavat Counter",
+  "@tasbihModeSalavat": {
+    "description": "Mode toggle label for the independent Salavat counter inside Digital Tasbih"
+  },
+  "salavatSessionLabel": "Current Session",
+  "@salavatSessionLabel": {
+    "description": "Label for the resettable current Salavat session counter"
+  },
+  "salavatLifetimeLabel": "Permanent Total Salavat",
+  "@salavatLifetimeLabel": {
+    "description": "Label for the permanently preserved lifetime total Salavat counter"
+  },
+  "salavatLifetimeProtectedNote": "Always preserved — never cleared by session resets",
+  "@salavatLifetimeProtectedNote": {
+    "description": "Reassuring note indicating the permanent Salavat total is never cleared by session resets"
+  },
+  "salavatTapToCount": "Tap to send salavat",
+  "@salavatTapToCount": {
+    "description": "Instruction displayed below the Salavat counter circle"
+  },
+  "salavatTargetReached": "Session target reached",
+  "@salavatTargetReached": {
+    "description": "Badge displayed when the Salavat session count reaches or exceeds the selected target"
+  },
+  "salavatResetSessionButton": "Reset Session",
+  "@salavatResetSessionButton": {
+    "description": "Action button label to reset only the current Salavat session count"
+  },
+  "salavatResetSessionConfirm": "Only the current Salavat session count will be reset to 0. Your permanent total Salavat count will remain preserved.",
+  "@salavatResetSessionConfirm": {
+    "description": "Confirmation text explaining that resetting the Salavat session preserves the permanent lifetime total"
+  },
+  "salavatSettingsTitle": "Salavat Settings",
+  "@salavatSettingsTitle": {
+    "description": "Title of the Salavat target and feedback settings sheet"
+  },
+  "salavatCustomTargetLabel": "Custom Target",
+  "@salavatCustomTargetLabel": {
+    "description": "Input label for entering a custom Salavat session target"
+  },
+  "salavatCustomTargetHint": "Enter a number (1 - 1,000,000)",
+  "@salavatCustomTargetHint": {
+    "description": "Hint text for the custom Salavat target numeric field"
+  },
+  "salavatCustomTargetError": "Enter a valid positive number between 1 and 1,000,000.",
+  "@salavatCustomTargetError": {
+    "description": "Validation error shown for invalid custom Salavat target input"
+  },
+  "salavatTargetHapticLabel": "Vibrate when session target is reached",
+  "@salavatTargetHapticLabel": {
+    "description": "Switch label for haptic feedback upon reaching the Salavat session target"
+  },
+  "salavatTargetHapticDesc": "Alerts you at the target without resetting your session or total.",
+  "@salavatTargetHapticDesc": {
+    "description": "Switch subtitle clarifying target feedback never resets either counter"
+  },
+  "salavatApplyTarget": "Apply",
+  "@salavatApplyTarget": {
+    "description": "Button label to apply a custom Salavat target"
+  },
+  "tasbihPhysicalTapHint": "Swipe or tap beads to advance",
+  "@tasbihPhysicalTapHint": {
+    "description": "Subtle footer tip explaining that physical tasbih beads can be swiped or tapped"
   }
 }

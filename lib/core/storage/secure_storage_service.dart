@@ -73,6 +73,7 @@ class SecureStorageService {
   static const String keyJourneyLastVisitedStep =
       'sec_key_journey_last_visited_step_v1';
   static const String keyElifbaProgress = 'sec_key_elifba_progress_v1';
+  static const String keySalavatCounter = 'sec_key_salavat_counter_v1';
   static const String keyOnboardingCompleted =
       'sec_key_onboarding_completed_v1';
   static const String keyNotificationPromptDismissed =
@@ -486,6 +487,21 @@ class SecureStorageService {
 
   Future<void> deleteElifbaProgress() async {
     await _enqueueReligiousProgressDelete(keyElifbaProgress);
+  }
+
+  Future<String?> getSalavatCounterData() {
+    return read(
+      key: keySalavatCounter,
+    );
+  }
+
+  Future<void> setSalavatCounterData(
+    String value,
+  ) async {
+    await write(
+      key: keySalavatCounter,
+      value: value,
+    );
   }
 
   Future<void> clearAll() async {

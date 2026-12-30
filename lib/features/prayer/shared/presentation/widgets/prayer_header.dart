@@ -14,6 +14,8 @@ class PrayerHeader extends StatelessWidget {
   final int? hijriYear;
   final String? customHijriString;
   final String? nextPrayerNameRaw;
+  final String? nextPrayerTimeFormatted;
+  final String? currentPrayerNameRaw;
   final String timeRemaining;
 
   const PrayerHeader({
@@ -28,6 +30,8 @@ class PrayerHeader extends StatelessWidget {
     this.hijriYear,
     this.customHijriString,
     this.nextPrayerNameRaw,
+    this.nextPrayerTimeFormatted,
+    this.currentPrayerNameRaw,
     required this.timeRemaining,
   });
 
@@ -63,6 +67,15 @@ class PrayerHeader extends StatelessWidget {
           )
         : '-';
 
+    final showCurrentPrayer = currentPrayerNameRaw != null &&
+        currentPrayerNameRaw!.toLowerCase() != 'sunrise';
+    final localizedCurrentPrayer = showCurrentPrayer
+        ? PresentationLocalizer.localizePrayerNameRaw(
+            context,
+            currentPrayerNameRaw!,
+          )
+        : null;
+
     return Column(
       children: [
         Text(
@@ -81,6 +94,7 @@ class PrayerHeader extends StatelessWidget {
         ),
         const SizedBox(height: AppSpacing.xl),
         Container(
+          width: double.infinity,
           padding: const EdgeInsets.symmetric(
             horizontal: AppSpacing.xl,
             vertical: AppSpacing.lg,
@@ -98,20 +112,62 @@ class PrayerHeader extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: AppSpacing.xs),
-              Text(
-                localizedNextPrayer,
-                style: textTheme.headlineMedium?.copyWith(
-                  fontWeight: FontWeight.bold,
-                  color: colorScheme.onPrimaryContainer,
-                ),
+              Wrap(
+                alignment: WrapAlignment.center,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                spacing: AppSpacing.sm,
+                children: [
+                  Text(
+                    localizedNextPrayer,
+                    style: textTheme.headlineMedium?.copyWith(
+                      fontWeight: FontWeight.bold,
+                      color: colorScheme.onPrimaryContainer,
+                    ),
+                  ),
+                  if (nextPrayerTimeFormatted != null &&
+                      nextPrayerTimeFormatted!.isNotEmpty)
+                    Text(
+                      nextPrayerTimeFormatted!,
+                      style: textTheme.titleLarge?.copyWith(
+                        fontWeight: FontWeight.w600,
+                        color: colorScheme.onPrimaryContainer
+                            .withValues(alpha: 0.85),
+                      ),
+                    ),
+                ],
               ),
               const SizedBox(height: AppSpacing.xs),
               Text(
                 '${l10n.prayerRemainingTime}: $timeRemaining',
+                textAlign: TextAlign.center,
                 style: textTheme.bodyLarge?.copyWith(
                   color: colorScheme.onPrimaryContainer,
                 ),
               ),
+              if (localizedCurrentPrayer != null) ...[
+                const SizedBox(height: AppSpacing.sm),
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppSpacing.md,
+                    vertical: AppSpacing.xs,
+                  ),
+                  decoration: BoxDecoration(
+                    color:
+                        colorScheme.onPrimaryContainer.withValues(alpha: 0.1),
+                    borderRadius: BorderRadius.circular(999),
+                  ),
+                  child: Text(
+                    l10n.prayerCurrentLabel(localizedCurrentPrayer),
+                    key: const ValueKey('prayerHeaderCurrentPrayerLabel'),
+                    textAlign: TextAlign.center,
+                    style: textTheme.labelMedium?.copyWith(
+                      color:
+                          colorScheme.onPrimaryContainer.withValues(alpha: 0.9),
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
+              ],
             ],
           ),
         ),

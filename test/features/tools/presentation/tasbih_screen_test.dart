@@ -3,6 +3,8 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:islamfull/core/di/injection_container.dart';
+import 'package:islamfull/core/storage/secure_storage_service.dart';
 import 'package:islamfull/features/menu/application/preferences_provider.dart';
 import 'package:islamfull/features/tools/presentation/tasbih_screen.dart';
 import 'package:islamfull/l10n/generated/app_localizations.dart';
@@ -220,4 +222,239 @@ void main() {
       expect(find.text('Total: 33'), findsOneWidget);
     },
   );
+
+  testWidgets(
+    'supports independent Salavat counter, permanent total preservation across session resets and restarts, and custom target settings',
+    (tester) async {
+      await getIt.reset();
+      final storage = _InMemoryTestSecureStorage();
+      getIt.registerSingleton<SecureStorageService>(storage);
+      addTearDown(() async {
+        await getIt.reset();
+      });
+
+      await tester.pumpWidget(_buildTestApp(const Locale('en')));
+      await tester.pumpAndSettle();
+
+      // Increment normal dhikr once first.
+      await tester.ensureVisible(
+        find.byKey(const ValueKey('tasbihTapCircle')),
+      );
+      await tester.tap(find.byKey(const ValueKey('tasbihTapCircle')));
+      await tester.pumpAndSettle();
+      expect(find.text('Total: 1'), findsOneWidget);
+
+      // Switch to Salavat Counter mode inside Digital tab.
+      await tester.ensureVisible(
+        find.byKey(const ValueKey('tasbihModeSalavat')),
+      );
+      await tester.tap(find.byKey(const ValueKey('tasbihModeSalavat')));
+      await tester.pumpAndSettle();
+
+      expect(find.byKey(const ValueKey('salavatLifetimeCard')), findsOneWidget);
+      expect(
+        find.text(
+          'اللَّهُمَّ صَلِّ عَلَى سَيِّدِنَا مُحَمَّدٍ وَعَلَى آلِ سَيِّدِنَا مُحَمَّدٍ',
+        ),
+        findsOneWidget,
+      );
+
+      // Open Salavat Settings sheet and configure custom target = 3.
+      await tester.ensureVisible(
+        find.byKey(const ValueKey('salavatSettingsButton')),
+      );
+      await tester.tap(find.byKey(const ValueKey('salavatSettingsButton')));
+      await tester.pumpAndSettle();
+
+      await tester.enterText(
+        find.byKey(const ValueKey('salavatCustomTargetField')),
+        '0',
+      );
+      await tester.tap(
+        find.byKey(const ValueKey('salavatApplyCustomTargetButton')),
+      );
+      await tester.pumpAndSettle();
+      expect(
+        find.text('Enter a valid positive number between 1 and 1,000,000.'),
+        findsOneWidget,
+      );
+
+      await tester.enterText(
+        find.byKey(const ValueKey('salavatCustomTargetField')),
+        '3',
+      );
+      await tester.tap(
+        find.byKey(const ValueKey('salavatApplyCustomTargetButton')),
+      );
+      await tester.pumpAndSettle();
+
+      // Tap Salavat circle 3 times -> reaches target without resetting.
+      await tester.ensureVisible(
+        find.byKey(const ValueKey('salavatTapCircle')),
+      );
+      for (var i = 0; i < 3; i++) {
+        await tester.tap(find.byKey(const ValueKey('salavatTapCircle')));
+      }
+      await tester.pumpAndSettle();
+
+      expect(
+        find.byKey(const ValueKey('salavatTargetReachedBadge')),
+        findsOneWidget,
+      );
+      expect(
+        tester
+            .widget<Text>(
+              find.byKey(const ValueKey('salavatSessionCountValue')),
+            )
+            .data,
+        '3',
+      );
+      expect(
+        tester
+            .widget<Text>(
+              find.byKey(const ValueKey('salavatLifetimeTotalValue')),
+            )
+            .data,
+        '3',
+      );
+
+      // Reset Salavat session -> session resets to 0, permanent total stays 3!
+      await tester.ensureVisible(
+        find.byKey(const ValueKey('salavatResetSessionButton')),
+      );
+      await tester.tap(find.byKey(const ValueKey('salavatResetSessionButton')));
+      await tester.pumpAndSettle();
+      expect(
+        find.textContaining('permanent total Salavat count will remain'),
+        findsOneWidget,
+      );
+      await tester.tap(
+        find.byKey(const ValueKey('salavatConfirmResetSessionButton')),
+      );
+      await tester.pumpAndSettle();
+
+      expect(
+        tester
+            .widget<Text>(
+              find.byKey(const ValueKey('salavatSessionCountValue')),
+            )
+            .data,
+        '0',
+      );
+      expect(
+        tester
+            .widget<Text>(
+              find.byKey(const ValueKey('salavatLifetimeTotalValue')),
+            )
+            .data,
+        '3',
+      );
+
+      // Tap once more -> session 1, permanent total 4.
+      await tester.ensureVisible(
+        find.byKey(const ValueKey('salavatTapCircle')),
+      );
+      await tester.tap(find.byKey(const ValueKey('salavatTapCircle')));
+      await tester.pumpAndSettle();
+
+      // Switch back to Dhikr Counter -> normal dhikr count is untouched (still 1).
+      await tester.ensureVisible(find.byKey(const ValueKey('tasbihModeDhikr')));
+      await tester.tap(find.byKey(const ValueKey('tasbihModeDhikr')));
+      await tester.pumpAndSettle();
+      expect(find.text('Total: 1'), findsOneWidget);
+
+      // Simulate reopening the app with a fresh ProviderScope and same storage.
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pumpAndSettle();
+      await tester.pumpWidget(_buildTestApp(const Locale('en')));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byKey(const ValueKey('tasbihModeSalavat')));
+      await tester.pumpAndSettle();
+
+      expect(
+        tester
+            .widget<Text>(
+              find.byKey(const ValueKey('salavatSessionCountValue')),
+            )
+            .data,
+        '1',
+      );
+      expect(
+        tester
+            .widget<Text>(
+              find.byKey(const ValueKey('salavatLifetimeTotalValue')),
+            )
+            .data,
+        '4',
+      );
+      expect(find.textContaining('Goal: 3'), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'renders upgraded physical tasbih cleanly in Light and Dark themes and advances on tap',
+    (tester) async {
+      for (final themeMode in <ThemeMode>[ThemeMode.light, ThemeMode.dark]) {
+        await tester.pumpWidget(
+          ProviderScope(
+            key: ValueKey(themeMode),
+            overrides: [
+              preferencesProvider.overrideWith(
+                _FakePreferencesNotifier.new,
+              ),
+            ],
+            child: MaterialApp(
+              theme: ThemeData.light(useMaterial3: true),
+              darkTheme: ThemeData.dark(useMaterial3: true),
+              themeMode: themeMode,
+              locale: const Locale('tr'),
+              supportedLocales: AppLocalizations.supportedLocales,
+              localizationsDelegates: const [
+                AppLocalizations.delegate,
+                GlobalMaterialLocalizations.delegate,
+                GlobalWidgetsLocalizations.delegate,
+                GlobalCupertinoLocalizations.delegate,
+              ],
+              home: const TasbihScreen(),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        await tester.tap(find.text('Gerçek Tesbih'));
+        await tester.pumpAndSettle();
+
+        expect(find.byType(ListWheelScrollView), findsOneWidget);
+        expect(
+          find.byKey(const ValueKey('physicalTasbihTapArea')),
+          findsOneWidget,
+        );
+
+        await tester.tap(find.byKey(const ValueKey('physicalTasbihTapArea')));
+        await tester.pumpAndSettle();
+
+        expect(find.text('1 / 99'), findsOneWidget);
+        expect(find.text('Sübhanallah (1/33)'), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      }
+    },
+  );
+}
+
+class _InMemoryTestSecureStorage extends SecureStorageService {
+  final Map<String, String> values = <String, String>{};
+
+  @override
+  Future<void> write({required String key, required String value}) async {
+    values[key] = value;
+  }
+
+  @override
+  Future<String?> read({required String key}) async => values[key];
+
+  @override
+  Future<void> delete({required String key}) async {
+    values.remove(key);
+  }
 }

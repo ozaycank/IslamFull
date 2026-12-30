@@ -6934,6 +6934,192 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Undo'**
   String get quranBookmarkUndo;
+
+  /// Secondary label indicating the currently active prayer window
+  ///
+  /// In en, this message translates to:
+  /// **'Current: {prayer}'**
+  String prayerCurrentLabel(String prayer);
+
+  /// Option to choose the central city of a selected Turkish province
+  ///
+  /// In en, this message translates to:
+  /// **'Province Center'**
+  String get cityPickerProvinceCenter;
+
+  /// Section heading for districts inside a selected province
+  ///
+  /// In en, this message translates to:
+  /// **'Districts'**
+  String get cityPickerDistrictsSection;
+
+  /// Subtitle showing how many districts belong to a province
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 district} other{{count} districts}}'**
+  String cityPickerDistrictCount(int count);
+
+  /// Search field hint when viewing districts of a specific province
+  ///
+  /// In en, this message translates to:
+  /// **'Search district in {province}...'**
+  String cityPickerDistrictSearchHint(String province);
+
+  /// Tooltip for back button returning from district list to 81 provinces
+  ///
+  /// In en, this message translates to:
+  /// **'Back to provinces'**
+  String get cityPickerBackToProvinces;
+
+  /// Label for total zakatable assets before subtracting debts
+  ///
+  /// In en, this message translates to:
+  /// **'Total Zakatable Assets:'**
+  String get zakatGrossAssets;
+
+  /// Breakdown line label for entered gold grams multiplied by gram price
+  ///
+  /// In en, this message translates to:
+  /// **'Gold Value'**
+  String get zakatGoldValueRow;
+
+  /// Breakdown line label for deductible liabilities
+  ///
+  /// In en, this message translates to:
+  /// **'Deducted Debts:'**
+  String get zakatDeductedDebts;
+
+  /// Badge explaining the standard 2.5 percent lunar-year zakat rate
+  ///
+  /// In en, this message translates to:
+  /// **'Applied Rate (2.5% / 1/40)'**
+  String get zakatAppliedRate;
+
+  /// Indicates how much net wealth is below the calculated nisab threshold
+  ///
+  /// In en, this message translates to:
+  /// **'Below nisab by {amount}'**
+  String zakatNisabShortfall(String amount);
+
+  /// Button label to reset all zakat calculator inputs
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get zakatResetButton;
+
+  /// Subheading inside the zakat result card detailing input totals
+  ///
+  /// In en, this message translates to:
+  /// **'Calculation Breakdown'**
+  String get zakatBreakdownTitle;
+
+  /// Live nisab threshold preview shown once the user enters a gold gram price
+  ///
+  /// In en, this message translates to:
+  /// **'Calculated nisab (80.18 g): {amount}'**
+  String zakatNisabLiveHint(String amount);
+
+  /// Mode toggle label for standard dhikr counting inside Digital Tasbih
+  ///
+  /// In en, this message translates to:
+  /// **'Dhikr Counter'**
+  String get tasbihModeDhikr;
+
+  /// Mode toggle label for the independent Salavat counter inside Digital Tasbih
+  ///
+  /// In en, this message translates to:
+  /// **'Salavat Counter'**
+  String get tasbihModeSalavat;
+
+  /// Label for the resettable current Salavat session counter
+  ///
+  /// In en, this message translates to:
+  /// **'Current Session'**
+  String get salavatSessionLabel;
+
+  /// Label for the permanently preserved lifetime total Salavat counter
+  ///
+  /// In en, this message translates to:
+  /// **'Permanent Total Salavat'**
+  String get salavatLifetimeLabel;
+
+  /// Reassuring note indicating the permanent Salavat total is never cleared by session resets
+  ///
+  /// In en, this message translates to:
+  /// **'Always preserved — never cleared by session resets'**
+  String get salavatLifetimeProtectedNote;
+
+  /// Instruction displayed below the Salavat counter circle
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to send salavat'**
+  String get salavatTapToCount;
+
+  /// Badge displayed when the Salavat session count reaches or exceeds the selected target
+  ///
+  /// In en, this message translates to:
+  /// **'Session target reached'**
+  String get salavatTargetReached;
+
+  /// Action button label to reset only the current Salavat session count
+  ///
+  /// In en, this message translates to:
+  /// **'Reset Session'**
+  String get salavatResetSessionButton;
+
+  /// Confirmation text explaining that resetting the Salavat session preserves the permanent lifetime total
+  ///
+  /// In en, this message translates to:
+  /// **'Only the current Salavat session count will be reset to 0. Your permanent total Salavat count will remain preserved.'**
+  String get salavatResetSessionConfirm;
+
+  /// Title of the Salavat target and feedback settings sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Salavat Settings'**
+  String get salavatSettingsTitle;
+
+  /// Input label for entering a custom Salavat session target
+  ///
+  /// In en, this message translates to:
+  /// **'Custom Target'**
+  String get salavatCustomTargetLabel;
+
+  /// Hint text for the custom Salavat target numeric field
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a number (1 - 1,000,000)'**
+  String get salavatCustomTargetHint;
+
+  /// Validation error shown for invalid custom Salavat target input
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid positive number between 1 and 1,000,000.'**
+  String get salavatCustomTargetError;
+
+  /// Switch label for haptic feedback upon reaching the Salavat session target
+  ///
+  /// In en, this message translates to:
+  /// **'Vibrate when session target is reached'**
+  String get salavatTargetHapticLabel;
+
+  /// Switch subtitle clarifying target feedback never resets either counter
+  ///
+  /// In en, this message translates to:
+  /// **'Alerts you at the target without resetting your session or total.'**
+  String get salavatTargetHapticDesc;
+
+  /// Button label to apply a custom Salavat target
+  ///
+  /// In en, this message translates to:
+  /// **'Apply'**
+  String get salavatApplyTarget;
+
+  /// Subtle footer tip explaining that physical tasbih beads can be swiped or tapped
+  ///
+  /// In en, this message translates to:
+  /// **'Swipe or tap beads to advance'**
+  String get tasbihPhysicalTapHint;
 }
 
 class _AppLocalizationsDelegate

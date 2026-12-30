@@ -242,6 +242,10 @@ class _LivePrayerHeader extends ConsumerWidget {
         '${(remaining.inMinutes % 60).toString().padLeft(2, '0')}:'
         '${(remaining.inSeconds % 60).toString().padLeft(2, '0')}';
 
+    final nextPrayerTimeFormatted = liveState.nextPrayer != null
+        ? DateFormat.Hm().format(liveState.nextPrayer!.time)
+        : null;
+
     return PrayerHeader(
       cityName: cityName,
       subAdministrativeArea: subAdministrativeArea,
@@ -253,6 +257,8 @@ class _LivePrayerHeader extends ConsumerWidget {
       hijriDay: null,
       customHijriString: customHijriString,
       nextPrayerNameRaw: liveState.nextPrayer?.name.name,
+      nextPrayerTimeFormatted: nextPrayerTimeFormatted,
+      currentPrayerNameRaw: liveState.currentPrayer?.name.name,
       timeRemaining: timeRemainingString,
     );
   }

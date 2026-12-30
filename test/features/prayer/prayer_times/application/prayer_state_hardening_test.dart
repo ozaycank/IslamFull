@@ -416,6 +416,54 @@ void main() {
         );
 
         container.dispose();
+
+        // After sunrise (09:00) and before Dhuhr (12:00): Fajr has ended and
+        // Sunrise is not an active fard prayer, so currentPrayer must be null.
+        final postSunriseContainer = ProviderContainer(
+          overrides: [
+            prayerTimesNotifierProvider.overrideWith(
+              () => FakePrayerTimesNotifier(
+                state,
+              ),
+            ),
+            currentTimeProvider.overrideWith(
+              (ref) => Stream.value(
+                DateTime.utc(2026, 8, 13, 9, 0),
+              ),
+            ),
+          ],
+        );
+
+        await postSunriseContainer.read(currentTimeProvider.future);
+        final postSunriseLive = postSunriseContainer.read(
+          prayerLiveStateProvider,
+        );
+        expect(postSunriseLive.currentPrayer, isNull);
+        expect(postSunriseLive.nextPrayer?.name, PrayerName.dhuhr);
+        postSunriseContainer.dispose();
+
+        // Exactly at Dhuhr start (12:00:00): Dhuhr becomes active immediately.
+        final exactDhuhrContainer = ProviderContainer(
+          overrides: [
+            prayerTimesNotifierProvider.overrideWith(
+              () => FakePrayerTimesNotifier(
+                state,
+              ),
+            ),
+            currentTimeProvider.overrideWith(
+              (ref) => Stream.value(
+                DateTime.utc(2026, 8, 13, 12, 0),
+              ),
+            ),
+          ],
+        );
+
+        await exactDhuhrContainer.read(currentTimeProvider.future);
+        final exactDhuhrLive = exactDhuhrContainer.read(
+          prayerLiveStateProvider,
+        );
+        expect(exactDhuhrLive.currentPrayer?.name, PrayerName.dhuhr);
+        exactDhuhrContainer.dispose();
       },
     );
 
