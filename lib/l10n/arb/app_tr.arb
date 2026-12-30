@@ -1224,5 +1224,6 @@
   "salavatTargetHapticLabel": "Oturum hedefine ulaşıldığında titreşim ver",
   "salavatTargetHapticDesc": "Oturumunuzu veya kalıcı toplamınızı sıfırlamadan hedefe ulaşıldığını bildirir.",
   "salavatApplyTarget": "Uygula",
-  "tasbihPhysicalTapHint": "İlerlemek için boncukları kaydırın veya dokunun"
+  "tasbihPhysicalTapHint": "İlerlemek için boncukları kaydırın veya dokunun",
+  "tasbihShortcutDesc": "Dijital zikirmatik, Salavat sayacı ve gerçek tesbihe geçin"
 }

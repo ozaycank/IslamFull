@@ -4124,4 +4124,8 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get tasbihPhysicalTapHint => 'اسحب أو اضغط على الحبات للمتابعة';
+
+  @override
+  String get tasbihShortcutDesc =>
+      'افتح السبحة الإلكترونية وعدّاد الصلوات والسبحة التقليدية';
 }

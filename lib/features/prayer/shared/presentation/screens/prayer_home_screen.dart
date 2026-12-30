@@ -168,6 +168,31 @@ class PrayerHomeScreen extends ConsumerWidget {
                     _LivePrayerCard(
                       prayerTimes: today.prayerTimes,
                     ),
+                  const SizedBox(
+                    height: AppSpacing.md,
+                  ),
+                  AppCard(
+                    padding: EdgeInsets.zero,
+                    child: ListTile(
+                      key: const ValueKey('prayerTasbihShortcut'),
+                      leading: Icon(
+                        Icons.toll_outlined,
+                        color: context.colorScheme.primary,
+                      ),
+                      title: Text(
+                        l10n.tasbihTitle,
+                      ),
+                      subtitle: Text(
+                        l10n.tasbihShortcutDesc,
+                      ),
+                      trailing: const Icon(
+                        Icons.chevron_right,
+                      ),
+                      onTap: () => context.push(
+                        AppRoutes.tasbih,
+                      ),
+                    ),
+                  ),
                   if (today != null) ...[
                     const SizedBox(
                       height: AppSpacing.lg,

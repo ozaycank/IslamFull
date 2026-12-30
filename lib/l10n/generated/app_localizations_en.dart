@@ -4117,4 +4117,8 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tasbihPhysicalTapHint => 'Swipe or tap beads to advance';
+
+  @override
+  String get tasbihShortcutDesc =>
+      'Open digital dhikr, Salavat counter, and physical tasbih';
 }

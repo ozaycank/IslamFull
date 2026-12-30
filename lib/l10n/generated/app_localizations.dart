@@ -7120,6 +7120,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Swipe or tap beads to advance'**
   String get tasbihPhysicalTapHint;
+
+  /// Subtitle for the Tasbih access shortcut card on the Prayer tab
+  ///
+  /// In en, this message translates to:
+  /// **'Open digital dhikr, Salavat counter, and physical tasbih'**
+  String get tasbihShortcutDesc;
 }
 
 class _AppLocalizationsDelegate

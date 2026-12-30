@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 
+import 'package:islamfull/core/routing/app_routes.dart';
 import 'package:islamfull/features/prayer/location/application/providers/location_notifier.dart';
 import 'package:islamfull/features/prayer/location/application/states/location_state.dart';
 import 'package:islamfull/features/prayer/location/domain/entities/prayer_location.dart';
@@ -131,6 +133,13 @@ void main() {
       expect(find.textContaining('Istanbul'), findsOneWidget);
       expect(find.textContaining('01:25:09'), findsOneWidget);
       await tester.scrollUntilVisible(
+        find.byKey(const ValueKey('prayerTasbihShortcut')),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      expect(find.text(l10n.tasbihTitle), findsOneWidget);
+      expect(find.text(l10n.tasbihShortcutDesc), findsOneWidget);
+      await tester.scrollUntilVisible(
         find.text(l10n.prayerGuideShortcutDesc),
         200,
         scrollable: find.byType(Scrollable).first,
@@ -138,6 +147,80 @@ void main() {
       expect(find.text(l10n.prayerGuideTitle), findsWidgets);
       expect(tester.takeException(), isNull);
     }
+  });
+
+  testWidgets(
+      'navigates to Tasbih route when tapping Tasbih shortcut button on Prayer tab',
+      (tester) async {
+    final schedule = sampleSchedule();
+    final router = GoRouter(
+      initialLocation: '/',
+      routes: [
+        GoRoute(
+          path: '/',
+          builder: (_, __) => const PrayerHomeScreen(),
+        ),
+        GoRoute(
+          path: AppRoutes.tasbih,
+          builder: (_, __) => const Scaffold(
+            body: Text('TASBIH_ROUTE_DEST'),
+          ),
+        ),
+      ],
+    );
+    addTearDown(router.dispose);
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          locationNotifierProvider.overrideWith(
+            () => _StubLocationNotifier(
+              const LocationState(
+                status: LocationStatus.success,
+                location: istanbul,
+              ),
+            ),
+          ),
+          prayerTimesNotifierProvider.overrideWith(
+            () => _StubPrayerTimesNotifier(
+              PrayerTimesState(
+                isLoading: false,
+                location: istanbul,
+                schedule: schedule,
+              ),
+            ),
+          ),
+          prayerLiveStateProvider.overrideWithValue(
+            PrayerLiveState(
+              nextPrayer: schedule.today.prayerTimes[2],
+              timeRemaining: const Duration(hours: 1, minutes: 25),
+            ),
+          ),
+        ],
+        child: MaterialApp.router(
+          routerConfig: router,
+          locale: const Locale('tr'),
+          supportedLocales: AppLocalizations.supportedLocales,
+          localizationsDelegates: const [
+            AppLocalizations.delegate,
+            GlobalMaterialLocalizations.delegate,
+            GlobalWidgetsLocalizations.delegate,
+            GlobalCupertinoLocalizations.delegate,
+          ],
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.scrollUntilVisible(
+      find.byKey(const ValueKey('prayerTasbihShortcut')),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.tap(find.byKey(const ValueKey('prayerTasbihShortcut')));
+    await tester.pumpAndSettle();
+
+    expect(find.text('TASBIH_ROUTE_DEST'), findsOneWidget);
   });
 
   testWidgets(

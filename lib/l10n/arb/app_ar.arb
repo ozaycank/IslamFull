@@ -1197,5 +1197,6 @@
   "salavatTargetHapticLabel": "اهتزاز عند بلوغ هدف الجلسة",
   "salavatTargetHapticDesc": "ينبّهك عند بلوغ الهدف دون تصفير الجلسة أو الإجمالي الدائم.",
   "salavatApplyTarget": "تطبيق",
-  "tasbihPhysicalTapHint": "اسحب أو اضغط على الحبات للمتابعة"
+  "tasbihPhysicalTapHint": "اسحب أو اضغط على الحبات للمتابعة",
+  "tasbihShortcutDesc": "افتح السبحة الإلكترونية وعدّاد الصلوات والسبحة التقليدية"
 }

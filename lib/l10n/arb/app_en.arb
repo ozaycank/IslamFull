@@ -5006,5 +5006,9 @@
   "tasbihPhysicalTapHint": "Swipe or tap beads to advance",
   "@tasbihPhysicalTapHint": {
     "description": "Subtle footer tip explaining that physical tasbih beads can be swiped or tapped"
+  },
+  "tasbihShortcutDesc": "Open digital dhikr, Salavat counter, and physical tasbih",
+  "@tasbihShortcutDesc": {
+    "description": "Subtitle for the Tasbih access shortcut card on the Prayer tab"
   }
 }

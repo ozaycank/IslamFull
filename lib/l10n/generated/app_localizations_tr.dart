@@ -4056,4 +4056,8 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get tasbihPhysicalTapHint =>
       'İlerlemek için boncukları kaydırın veya dokunun';
+
+  @override
+  String get tasbihShortcutDesc =>
+      'Dijital zikirmatik, Salavat sayacı ve gerçek tesbihe geçin';
 }
