@@ -3781,4 +3781,170 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get duaRabbanaFamilySource => 'Kur\'an-ı Kerim, Furkân 25:74';
+
+  @override
+  String get religiousDaysCalendarTitle => 'Dinî Günler Takvimi';
+
+  @override
+  String get religiousDaysViewFullCalendar => 'Tüm takvim';
+
+  @override
+  String get religiousDaysMenuDesc =>
+      '2027–2028 Türkiye Diyanet kandil, bayram ve özel günler takvimi';
+
+  @override
+  String get religiousDaysFilterAll => 'Tümü';
+
+  @override
+  String get religiousDaysStatusPassed => 'Geçti';
+
+  @override
+  String get religiousDaysNoMatchingEvents =>
+      'Seçilen filtreye uygun kayıt bulunamadı.';
+
+  @override
+  String get prayerWeeklyScheduleTitle => '7 Günlük Namaz Vakitleri';
+
+  @override
+  String get prayerWeeklyScheduleDesc =>
+      'Seçili konum ve hesaplama yöntemiyle çevrimdışı hesaplanan önümüzdeki 7 günün vakitleri.';
+
+  @override
+  String get prayerTodayLabel => 'Bugün';
+
+  @override
+  String get tasbihPresetFree => 'Serbest Zikir';
+
+  @override
+  String get tasbihPresetSubhanallah => 'Sübhanallah';
+
+  @override
+  String get tasbihPresetAlhamdulillah => 'Elhamdülillah';
+
+  @override
+  String get tasbihPresetAllahuAkbar => 'Allahu Ekber';
+
+  @override
+  String get tasbihPresetTahlil => 'Lâ ilâhe illallah';
+
+  @override
+  String get tasbihPresetIstighfar => 'Estağfirullah';
+
+  @override
+  String get tasbihTargetLabel => 'Hedef';
+
+  @override
+  String tasbihRoundsCompleted(int count) {
+    return '$count tur tamamlandı';
+  }
+
+  @override
+  String tasbihTotalCount(int count) {
+    return 'Toplam: $count';
+  }
+
+  @override
+  String get tasbihDecrementTooltip => '1 azalt';
+
+  @override
+  String get privacyBackupTitle => 'Yerel Yedekleme ve Geri Yükleme';
+
+  @override
+  String get privacyBackupDesc =>
+      'Cihazınızda saklanan ibadet kayıtlarını, Kur\'an yer imlerini, okuma konumunu, ElifBa ve rehber ilerlemesini çevrimdışı JSON olarak kopyalayabilir veya daha önce aldığınız bir yedeği geri yükleyebilirsiniz. Veriler hiçbir sunucuya gönderilmez.';
+
+  @override
+  String get privacyBackupExportButton => 'Yedeği Dışa Aktar';
+
+  @override
+  String get privacyBackupImportButton => 'Yedekten Geri Yükle';
+
+  @override
+  String get privacyBackupExportDialogTitle => 'Yerel JSON Yedeği';
+
+  @override
+  String get privacyBackupSensitiveNotice =>
+      'Bu metin kişisel ibadet ve okuma kayıtlarınızı içerir. Yalnızca güvendiğiniz bir yerde saklayın.';
+
+  @override
+  String get privacyBackupCopyJson => 'JSON\'u Kopyala';
+
+  @override
+  String get privacyBackupCopied => 'Yedek JSON panoya kopyalandı.';
+
+  @override
+  String get privacyBackupExportEmpty =>
+      'Dışa aktarılacak kayıtlı ilerleme verisi henüz bulunmuyor.';
+
+  @override
+  String get privacyBackupImportDialogTitle => 'Yedekten Geri Yükle';
+
+  @override
+  String get privacyBackupImportHint =>
+      'Daha önce dışa aktardığınız IslamFull JSON yedeğini buraya yapıştırın.';
+
+  @override
+  String get privacyBackupImportConfirm => 'Geri Yükle';
+
+  @override
+  String privacyBackupImportSuccess(int count) {
+    return '$count veri kategorisi başarıyla geri yüklendi.';
+  }
+
+  @override
+  String get privacyBackupImportInvalid =>
+      'Geçerli bir IslamFull JSON yedeği bulunamadı. Lütfen metni kontrol edin.';
+
+  @override
+  String get privacyBackupRequiresConsent =>
+      'Yedekleme ve geri yükleme için önce yerel ilerleme saklama iznini açmalısınız.';
+
+  @override
+  String get prefReplayOnboarding => 'İlk Kurulum Rehberini Aç';
+
+  @override
+  String get prefReplayOnboardingDesc =>
+      'Dil, konum, gizlilik ve bildirim adımlarını yeniden gözden geçirin';
+
+  @override
+  String get cityPickerButton => 'Şehir / İlçe Seç';
+
+  @override
+  String get cityPickerTitle => 'Şehir veya İlçe Seçin';
+
+  @override
+  String get cityPickerSearchHint =>
+      'İl, ilçe veya ülke ara (örn. Muş, Malazgirt, İstanbul)...';
+
+  @override
+  String get cityPickerNoResults =>
+      'Aramanızla eşleşen şehir veya ilçe bulunamadı.';
+
+  @override
+  String get cityPickerTurkeySection => 'Türkiye (İl ve İlçeler)';
+
+  @override
+  String get cityPickerWorldSection => 'Dünya Şehirleri';
+
+  @override
+  String get locationWebBrowserNote =>
+      'Masaüstü tarayıcı konumu GPS yerine Wi-Fi ve IP verilerini kullandığından bulunduğunuz yerden farklı bir koordinat verebilir. Hatalı konum görürseniz Şehir / İlçe Seç veya Elle Konum Gir seçeneklerini kullanın.';
+
+  @override
+  String locationSavedCityFeedback(String location) {
+    return 'Konum güncellendi: $location';
+  }
+
+  @override
+  String get quranBookmarksSearchHint => 'Yer imlerinde sure ara...';
+
+  @override
+  String get quranBookmarksNoResults =>
+      'Aramanızla eşleşen yer imi bulunamadı.';
+
+  @override
+  String get quranBookmarkRemoved => 'Yer imi kaldırıldı.';
+
+  @override
+  String get quranBookmarkUndo => 'Geri Al';
 }

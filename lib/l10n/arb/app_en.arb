@@ -4645,5 +4645,217 @@
   "duaRabbanaFamilySource": "Quran, Al-Furqan 25:74",
   "@duaRabbanaFamilySource": {
     "description": "Source reference for Al-Furqan 25:74"
+  },
+  "religiousDaysCalendarTitle": "Religious Days Calendar",
+  "@religiousDaysCalendarTitle": {
+    "description": "Title for the full religious days calendar screen"
+  },
+  "religiousDaysViewFullCalendar": "Full calendar",
+  "@religiousDaysViewFullCalendar": {
+    "description": "Action button to open the full religious days calendar"
+  },
+  "religiousDaysMenuDesc": "2027–2028 Türkiye Diyanet kandil, Eid, and religious days calendar",
+  "@religiousDaysMenuDesc": {
+    "description": "Subtitle for the religious days calendar entry in Info Center"
+  },
+  "religiousDaysFilterAll": "All",
+  "@religiousDaysFilterAll": {
+    "description": "Filter chip label for showing all religious days categories"
+  },
+  "religiousDaysStatusPassed": "Passed",
+  "@religiousDaysStatusPassed": {
+    "description": "Badge label for religious day events earlier than the current date"
+  },
+  "religiousDaysNoMatchingEvents": "No religious days match the selected filter.",
+  "@religiousDaysNoMatchingEvents": {
+    "description": "Empty state text when no religious days match the chosen filters"
+  },
+  "prayerWeeklyScheduleTitle": "7-Day Prayer Schedule",
+  "@prayerWeeklyScheduleTitle": {
+    "description": "Section title for the 7-day offline prayer times schedule"
+  },
+  "prayerWeeklyScheduleDesc": "Upcoming 7 days calculated offline for your selected location and calculation method.",
+  "@prayerWeeklyScheduleDesc": {
+    "description": "Short helper description above the 7-day prayer schedule"
+  },
+  "prayerTodayLabel": "Today",
+  "@prayerTodayLabel": {
+    "description": "Badge label identifying today in the 7-day prayer schedule"
+  },
+  "tasbihPresetFree": "Free Dhikr",
+  "@tasbihPresetFree": {
+    "description": "Tasbih preset for open counting without a fixed phrase"
+  },
+  "tasbihPresetSubhanallah": "SubhanAllah",
+  "@tasbihPresetSubhanallah": {
+    "description": "Tasbih preset label for SubhanAllah"
+  },
+  "tasbihPresetAlhamdulillah": "Alhamdulillah",
+  "@tasbihPresetAlhamdulillah": {
+    "description": "Tasbih preset label for Alhamdulillah"
+  },
+  "tasbihPresetAllahuAkbar": "Allahu Akbar",
+  "@tasbihPresetAllahuAkbar": {
+    "description": "Tasbih preset label for Allahu Akbar"
+  },
+  "tasbihPresetTahlil": "La ilaha illallah",
+  "@tasbihPresetTahlil": {
+    "description": "Tasbih preset label for La ilaha illallah"
+  },
+  "tasbihPresetIstighfar": "Astaghfirullah",
+  "@tasbihPresetIstighfar": {
+    "description": "Tasbih preset label for Astaghfirullah"
+  },
+  "tasbihTargetLabel": "Target",
+  "@tasbihTargetLabel": {
+    "description": "Label for the tasbih target selector"
+  },
+  "tasbihRoundsCompleted": "{count, plural, =0{0 rounds} =1{1 round completed} other{{count} rounds completed}}",
+  "@tasbihRoundsCompleted": {
+    "description": "Number of completed tasbih rounds for the current target",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tasbihTotalCount": "Total: {count}",
+  "@tasbihTotalCount": {
+    "description": "Total count across completed rounds in the current tasbih session",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tasbihDecrementTooltip": "Decrease by 1",
+  "@tasbihDecrementTooltip": {
+    "description": "Tooltip for decrementing the digital tasbih count by one"
+  },
+  "privacyBackupTitle": "Local Backup & Restore",
+  "@privacyBackupTitle": {
+    "description": "Card title for offline local JSON backup and restore on Privacy screen"
+  },
+  "privacyBackupDesc": "Copy your locally saved worship logs, Quran bookmarks, reading progress, ElifBa, and guide progress as offline JSON, or restore a previous backup. No data is ever sent to any server.",
+  "@privacyBackupDesc": {
+    "description": "Description of the local JSON backup and restore feature"
+  },
+  "privacyBackupExportButton": "Export Backup",
+  "@privacyBackupExportButton": {
+    "description": "Button label to export local progress as JSON"
+  },
+  "privacyBackupImportButton": "Restore Backup",
+  "@privacyBackupImportButton": {
+    "description": "Button label to restore local progress from a JSON backup"
+  },
+  "privacyBackupExportDialogTitle": "Local JSON Backup",
+  "@privacyBackupExportDialogTitle": {
+    "description": "Dialog title showing exported JSON backup"
+  },
+  "privacyBackupSensitiveNotice": "This text contains your personal worship and reading records. Keep it in a place you trust.",
+  "@privacyBackupSensitiveNotice": {
+    "description": "Privacy reminder shown inside the backup export dialog"
+  },
+  "privacyBackupCopyJson": "Copy JSON",
+  "@privacyBackupCopyJson": {
+    "description": "Action button to copy exported backup JSON to clipboard"
+  },
+  "privacyBackupCopied": "Backup JSON copied to clipboard.",
+  "@privacyBackupCopied": {
+    "description": "SnackBar confirmation after copying backup JSON"
+  },
+  "privacyBackupExportEmpty": "There is no saved local progress to export yet.",
+  "@privacyBackupExportEmpty": {
+    "description": "SnackBar notice when user has no saved local progress records yet"
+  },
+  "privacyBackupImportDialogTitle": "Restore from Backup",
+  "@privacyBackupImportDialogTitle": {
+    "description": "Dialog title for pasting and restoring a JSON backup"
+  },
+  "privacyBackupImportHint": "Paste a previously exported IslamFull JSON backup here.",
+  "@privacyBackupImportHint": {
+    "description": "Hint text inside the backup restore JSON input field"
+  },
+  "privacyBackupImportConfirm": "Restore",
+  "@privacyBackupImportConfirm": {
+    "description": "Confirm button label inside the restore backup dialog"
+  },
+  "privacyBackupImportSuccess": "{count, plural, =1{1 data category restored successfully.} other{{count} data categories restored successfully.}}",
+  "@privacyBackupImportSuccess": {
+    "description": "SnackBar confirmation after successfully restoring a local backup",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "privacyBackupImportInvalid": "Could not validate this IslamFull JSON backup. Please check the text.",
+  "@privacyBackupImportInvalid": {
+    "description": "Validation error shown when pasted backup JSON is invalid"
+  },
+  "privacyBackupRequiresConsent": "Enable local progress storage permission first to export or restore a backup.",
+  "@privacyBackupRequiresConsent": {
+    "description": "Helper notice shown when local religious progress consent is not granted"
+  },
+  "prefReplayOnboarding": "Open Setup Guide",
+  "@prefReplayOnboarding": {
+    "description": "Tile title in Preferences to reopen the 4-step setup onboarding flow"
+  },
+  "prefReplayOnboardingDesc": "Review language, location, privacy, and notification steps again",
+  "@prefReplayOnboardingDesc": {
+    "description": "Tile subtitle in Preferences for reopening the setup guide"
+  },
+  "cityPickerButton": "Choose City / District",
+  "@cityPickerButton": {
+    "description": "Button label to open the searchable offline city and district picker"
+  },
+  "cityPickerTitle": "Select City or District",
+  "@cityPickerTitle": {
+    "description": "Title of the offline city picker bottom sheet"
+  },
+  "cityPickerSearchHint": "Search city, district, or country (e.g. Istanbul, Muş, London)...",
+  "@cityPickerSearchHint": {
+    "description": "Search input hint inside the offline city picker"
+  },
+  "cityPickerNoResults": "No matching city or district found.",
+  "@cityPickerNoResults": {
+    "description": "Empty state text when no offline city matches the search query"
+  },
+  "cityPickerTurkeySection": "Türkiye (Provinces & Districts)",
+  "@cityPickerTurkeySection": {
+    "description": "Section heading for Turkish provinces and districts in the city picker"
+  },
+  "cityPickerWorldSection": "World Cities",
+  "@cityPickerWorldSection": {
+    "description": "Section heading for international cities in the city picker"
+  },
+  "locationWebBrowserNote": "Desktop browser location relies on Wi-Fi/IP instead of GPS and may report a distant location. If coordinates look wrong, use Choose City / District or Enter Manual Coordinates.",
+  "@locationWebBrowserNote": {
+    "description": "Informational note shown on Web explaining desktop browser geolocation accuracy"
+  },
+  "locationSavedCityFeedback": "Location updated: {location}",
+  "@locationSavedCityFeedback": {
+    "description": "SnackBar confirmation after selecting a city or district",
+    "placeholders": {
+      "location": {
+        "type": "String"
+      }
+    }
+  },
+  "quranBookmarksSearchHint": "Filter bookmarks by surah...",
+  "@quranBookmarksSearchHint": {
+    "description": "Search hint inside the Quran bookmarks screen"
+  },
+  "quranBookmarksNoResults": "No bookmarks match your search.",
+  "@quranBookmarksNoResults": {
+    "description": "Empty state when bookmark filter has no matches"
+  },
+  "quranBookmarkRemoved": "Bookmark removed.",
+  "@quranBookmarkRemoved": {
+    "description": "SnackBar confirmation when a Quran bookmark is removed"
+  },
+  "quranBookmarkUndo": "Undo",
+  "@quranBookmarkUndo": {
+    "description": "Action label to restore a recently removed Quran bookmark"
   }
 }

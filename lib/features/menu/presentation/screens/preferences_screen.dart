@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../core/extensions/context_extensions.dart';
+import '../../../../core/routing/app_routes.dart';
 import '../../../../shared/design_system/tokens/app_spacing.dart';
 import '../../../../shared/widgets/app_card.dart';
 import '../../application/preferences_provider.dart';
@@ -105,6 +107,25 @@ class PreferencesScreen extends ConsumerWidget {
                         value,
                       ),
                     );
+                  },
+                ),
+                const Divider(height: 1),
+                ListTile(
+                  key: const ValueKey('prefReplayOnboardingTile'),
+                  leading: Icon(
+                    Icons.explore_outlined,
+                    color: colorScheme.primary,
+                  ),
+                  title: Text(l10n.prefReplayOnboarding),
+                  subtitle: Text(
+                    l10n.prefReplayOnboardingDesc,
+                    style: TextStyle(
+                      color: colorScheme.onSurfaceVariant,
+                    ),
+                  ),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () {
+                    GoRouter.maybeOf(context)?.push(AppRoutes.onboarding);
                   },
                 ),
               ],

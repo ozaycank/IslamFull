@@ -6646,6 +6646,294 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Quran, Al-Furqan 25:74'**
   String get duaRabbanaFamilySource;
+
+  /// Title for the full religious days calendar screen
+  ///
+  /// In en, this message translates to:
+  /// **'Religious Days Calendar'**
+  String get religiousDaysCalendarTitle;
+
+  /// Action button to open the full religious days calendar
+  ///
+  /// In en, this message translates to:
+  /// **'Full calendar'**
+  String get religiousDaysViewFullCalendar;
+
+  /// Subtitle for the religious days calendar entry in Info Center
+  ///
+  /// In en, this message translates to:
+  /// **'2027–2028 Türkiye Diyanet kandil, Eid, and religious days calendar'**
+  String get religiousDaysMenuDesc;
+
+  /// Filter chip label for showing all religious days categories
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get religiousDaysFilterAll;
+
+  /// Badge label for religious day events earlier than the current date
+  ///
+  /// In en, this message translates to:
+  /// **'Passed'**
+  String get religiousDaysStatusPassed;
+
+  /// Empty state text when no religious days match the chosen filters
+  ///
+  /// In en, this message translates to:
+  /// **'No religious days match the selected filter.'**
+  String get religiousDaysNoMatchingEvents;
+
+  /// Section title for the 7-day offline prayer times schedule
+  ///
+  /// In en, this message translates to:
+  /// **'7-Day Prayer Schedule'**
+  String get prayerWeeklyScheduleTitle;
+
+  /// Short helper description above the 7-day prayer schedule
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming 7 days calculated offline for your selected location and calculation method.'**
+  String get prayerWeeklyScheduleDesc;
+
+  /// Badge label identifying today in the 7-day prayer schedule
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get prayerTodayLabel;
+
+  /// Tasbih preset for open counting without a fixed phrase
+  ///
+  /// In en, this message translates to:
+  /// **'Free Dhikr'**
+  String get tasbihPresetFree;
+
+  /// Tasbih preset label for SubhanAllah
+  ///
+  /// In en, this message translates to:
+  /// **'SubhanAllah'**
+  String get tasbihPresetSubhanallah;
+
+  /// Tasbih preset label for Alhamdulillah
+  ///
+  /// In en, this message translates to:
+  /// **'Alhamdulillah'**
+  String get tasbihPresetAlhamdulillah;
+
+  /// Tasbih preset label for Allahu Akbar
+  ///
+  /// In en, this message translates to:
+  /// **'Allahu Akbar'**
+  String get tasbihPresetAllahuAkbar;
+
+  /// Tasbih preset label for La ilaha illallah
+  ///
+  /// In en, this message translates to:
+  /// **'La ilaha illallah'**
+  String get tasbihPresetTahlil;
+
+  /// Tasbih preset label for Astaghfirullah
+  ///
+  /// In en, this message translates to:
+  /// **'Astaghfirullah'**
+  String get tasbihPresetIstighfar;
+
+  /// Label for the tasbih target selector
+  ///
+  /// In en, this message translates to:
+  /// **'Target'**
+  String get tasbihTargetLabel;
+
+  /// Number of completed tasbih rounds for the current target
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{0 rounds} =1{1 round completed} other{{count} rounds completed}}'**
+  String tasbihRoundsCompleted(int count);
+
+  /// Total count across completed rounds in the current tasbih session
+  ///
+  /// In en, this message translates to:
+  /// **'Total: {count}'**
+  String tasbihTotalCount(int count);
+
+  /// Tooltip for decrementing the digital tasbih count by one
+  ///
+  /// In en, this message translates to:
+  /// **'Decrease by 1'**
+  String get tasbihDecrementTooltip;
+
+  /// Card title for offline local JSON backup and restore on Privacy screen
+  ///
+  /// In en, this message translates to:
+  /// **'Local Backup & Restore'**
+  String get privacyBackupTitle;
+
+  /// Description of the local JSON backup and restore feature
+  ///
+  /// In en, this message translates to:
+  /// **'Copy your locally saved worship logs, Quran bookmarks, reading progress, ElifBa, and guide progress as offline JSON, or restore a previous backup. No data is ever sent to any server.'**
+  String get privacyBackupDesc;
+
+  /// Button label to export local progress as JSON
+  ///
+  /// In en, this message translates to:
+  /// **'Export Backup'**
+  String get privacyBackupExportButton;
+
+  /// Button label to restore local progress from a JSON backup
+  ///
+  /// In en, this message translates to:
+  /// **'Restore Backup'**
+  String get privacyBackupImportButton;
+
+  /// Dialog title showing exported JSON backup
+  ///
+  /// In en, this message translates to:
+  /// **'Local JSON Backup'**
+  String get privacyBackupExportDialogTitle;
+
+  /// Privacy reminder shown inside the backup export dialog
+  ///
+  /// In en, this message translates to:
+  /// **'This text contains your personal worship and reading records. Keep it in a place you trust.'**
+  String get privacyBackupSensitiveNotice;
+
+  /// Action button to copy exported backup JSON to clipboard
+  ///
+  /// In en, this message translates to:
+  /// **'Copy JSON'**
+  String get privacyBackupCopyJson;
+
+  /// SnackBar confirmation after copying backup JSON
+  ///
+  /// In en, this message translates to:
+  /// **'Backup JSON copied to clipboard.'**
+  String get privacyBackupCopied;
+
+  /// SnackBar notice when user has no saved local progress records yet
+  ///
+  /// In en, this message translates to:
+  /// **'There is no saved local progress to export yet.'**
+  String get privacyBackupExportEmpty;
+
+  /// Dialog title for pasting and restoring a JSON backup
+  ///
+  /// In en, this message translates to:
+  /// **'Restore from Backup'**
+  String get privacyBackupImportDialogTitle;
+
+  /// Hint text inside the backup restore JSON input field
+  ///
+  /// In en, this message translates to:
+  /// **'Paste a previously exported IslamFull JSON backup here.'**
+  String get privacyBackupImportHint;
+
+  /// Confirm button label inside the restore backup dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get privacyBackupImportConfirm;
+
+  /// SnackBar confirmation after successfully restoring a local backup
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 data category restored successfully.} other{{count} data categories restored successfully.}}'**
+  String privacyBackupImportSuccess(int count);
+
+  /// Validation error shown when pasted backup JSON is invalid
+  ///
+  /// In en, this message translates to:
+  /// **'Could not validate this IslamFull JSON backup. Please check the text.'**
+  String get privacyBackupImportInvalid;
+
+  /// Helper notice shown when local religious progress consent is not granted
+  ///
+  /// In en, this message translates to:
+  /// **'Enable local progress storage permission first to export or restore a backup.'**
+  String get privacyBackupRequiresConsent;
+
+  /// Tile title in Preferences to reopen the 4-step setup onboarding flow
+  ///
+  /// In en, this message translates to:
+  /// **'Open Setup Guide'**
+  String get prefReplayOnboarding;
+
+  /// Tile subtitle in Preferences for reopening the setup guide
+  ///
+  /// In en, this message translates to:
+  /// **'Review language, location, privacy, and notification steps again'**
+  String get prefReplayOnboardingDesc;
+
+  /// Button label to open the searchable offline city and district picker
+  ///
+  /// In en, this message translates to:
+  /// **'Choose City / District'**
+  String get cityPickerButton;
+
+  /// Title of the offline city picker bottom sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Select City or District'**
+  String get cityPickerTitle;
+
+  /// Search input hint inside the offline city picker
+  ///
+  /// In en, this message translates to:
+  /// **'Search city, district, or country (e.g. Istanbul, Muş, London)...'**
+  String get cityPickerSearchHint;
+
+  /// Empty state text when no offline city matches the search query
+  ///
+  /// In en, this message translates to:
+  /// **'No matching city or district found.'**
+  String get cityPickerNoResults;
+
+  /// Section heading for Turkish provinces and districts in the city picker
+  ///
+  /// In en, this message translates to:
+  /// **'Türkiye (Provinces & Districts)'**
+  String get cityPickerTurkeySection;
+
+  /// Section heading for international cities in the city picker
+  ///
+  /// In en, this message translates to:
+  /// **'World Cities'**
+  String get cityPickerWorldSection;
+
+  /// Informational note shown on Web explaining desktop browser geolocation accuracy
+  ///
+  /// In en, this message translates to:
+  /// **'Desktop browser location relies on Wi-Fi/IP instead of GPS and may report a distant location. If coordinates look wrong, use Choose City / District or Enter Manual Coordinates.'**
+  String get locationWebBrowserNote;
+
+  /// SnackBar confirmation after selecting a city or district
+  ///
+  /// In en, this message translates to:
+  /// **'Location updated: {location}'**
+  String locationSavedCityFeedback(String location);
+
+  /// Search hint inside the Quran bookmarks screen
+  ///
+  /// In en, this message translates to:
+  /// **'Filter bookmarks by surah...'**
+  String get quranBookmarksSearchHint;
+
+  /// Empty state when bookmark filter has no matches
+  ///
+  /// In en, this message translates to:
+  /// **'No bookmarks match your search.'**
+  String get quranBookmarksNoResults;
+
+  /// SnackBar confirmation when a Quran bookmark is removed
+  ///
+  /// In en, this message translates to:
+  /// **'Bookmark removed.'**
+  String get quranBookmarkRemoved;
+
+  /// Action label to restore a recently removed Quran bookmark
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get quranBookmarkUndo;
 }
 
 class _AppLocalizationsDelegate

@@ -147,74 +147,28 @@ UpcomingReligiousDaysSummary resolveUpcomingReligiousDays({
   );
 }
 
-UpcomingReligiousDay? _resolveCategory({
-  required List<ReligiousDayEvent> events,
-  required ReligiousDayType type,
-  required DateTime todayUtc,
+/// Resolves countdown status for a single [event] relative to [referenceDate].
+/// Returns `null` when [event] has already passed.
+UpcomingReligiousDay? resolveEventCountdown({
+  required ReligiousDayEvent event,
+  required DateTime referenceDate,
 }) {
-  for (final event in events) {
-    if (event.type != type) continue;
+  final todayUtc = _toUtcDate(referenceDate);
+  final startUtc = _toUtcDate(event.startDate);
+  final endUtc = _toUtcDate(event.endDate);
 
-    final startUtc = _toUtcDate(event.startDate);
-    final endUtc = _toUtcDate(event.endDate);
-
-    if (type == ReligiousDayType.bayram) {
-      if (todayUtc.isAfter(endUtc)) continue;
-
-      if (!todayUtc.isBefore(startUtc)) {
-        final currentDay = todayUtc.difference(startUtc).inDays + 1;
-        final totalDays = endUtc.difference(startUtc).inDays + 1;
-        return UpcomingReligiousDay(
-          event: event,
-          countdownKind: ReligiousDayCountdownKind.ongoingBayram,
-          daysRemaining: 0,
-          currentBayramDay: currentDay,
-          totalBayramDays: totalDays,
-        );
-      }
-
-      final days = startUtc.difference(todayUtc).inDays;
-      return UpcomingReligiousDay(
-        event: event,
-        countdownKind: days == 1
-            ? ReligiousDayCountdownKind.tomorrow
-            : ReligiousDayCountdownKind.inDays,
-        daysRemaining: days,
-      );
-    }
-
-    if (event.isNightEvent) {
-      // A kandil/blessed night begins on the evening of startDate (including
-      // dual-date Diyanet entries such as 11/12 Ocak where Tuesday evening
-      // connects into Wednesday dawn). Once the following civil day arrives,
-      // that night has already passed.
-      if (todayUtc.isAfter(startUtc)) continue;
-
-      final days = startUtc.difference(todayUtc).inDays;
-      if (days == 0) {
-        return UpcomingReligiousDay(
-          event: event,
-          countdownKind: ReligiousDayCountdownKind.tonight,
-          daysRemaining: 0,
-        );
-      }
-
-      return UpcomingReligiousDay(
-        event: event,
-        countdownKind: days == 1
-            ? ReligiousDayCountdownKind.tomorrow
-            : ReligiousDayCountdownKind.inDays,
-        daysRemaining: days,
-      );
-    }
-
-    if (todayUtc.isAfter(endUtc)) continue;
+  if (event.type == ReligiousDayType.bayram) {
+    if (todayUtc.isAfter(endUtc)) return null;
 
     if (!todayUtc.isBefore(startUtc)) {
+      final currentDay = todayUtc.difference(startUtc).inDays + 1;
+      final totalDays = endUtc.difference(startUtc).inDays + 1;
       return UpcomingReligiousDay(
         event: event,
-        countdownKind: ReligiousDayCountdownKind.today,
+        countdownKind: ReligiousDayCountdownKind.ongoingBayram,
         daysRemaining: 0,
+        currentBayramDay: currentDay,
+        totalBayramDays: totalDays,
       );
     }
 
@@ -226,6 +180,67 @@ UpcomingReligiousDay? _resolveCategory({
           : ReligiousDayCountdownKind.inDays,
       daysRemaining: days,
     );
+  }
+
+  if (event.isNightEvent) {
+    // A kandil/blessed night begins on the evening of startDate (including
+    // dual-date Diyanet entries such as 11/12 Ocak where Tuesday evening
+    // connects into Wednesday dawn). Once the following civil day arrives,
+    // that night has already passed.
+    if (todayUtc.isAfter(startUtc)) return null;
+
+    final days = startUtc.difference(todayUtc).inDays;
+    if (days == 0) {
+      return UpcomingReligiousDay(
+        event: event,
+        countdownKind: ReligiousDayCountdownKind.tonight,
+        daysRemaining: 0,
+      );
+    }
+
+    return UpcomingReligiousDay(
+      event: event,
+      countdownKind: days == 1
+          ? ReligiousDayCountdownKind.tomorrow
+          : ReligiousDayCountdownKind.inDays,
+      daysRemaining: days,
+    );
+  }
+
+  if (todayUtc.isAfter(endUtc)) return null;
+
+  if (!todayUtc.isBefore(startUtc)) {
+    return UpcomingReligiousDay(
+      event: event,
+      countdownKind: ReligiousDayCountdownKind.today,
+      daysRemaining: 0,
+    );
+  }
+
+  final days = startUtc.difference(todayUtc).inDays;
+  return UpcomingReligiousDay(
+    event: event,
+    countdownKind: days == 1
+        ? ReligiousDayCountdownKind.tomorrow
+        : ReligiousDayCountdownKind.inDays,
+    daysRemaining: days,
+  );
+}
+
+UpcomingReligiousDay? _resolveCategory({
+  required List<ReligiousDayEvent> events,
+  required ReligiousDayType type,
+  required DateTime todayUtc,
+}) {
+  for (final event in events) {
+    if (event.type != type) continue;
+    final resolved = resolveEventCountdown(
+      event: event,
+      referenceDate: todayUtc,
+    );
+    if (resolved != null) {
+      return resolved;
+    }
   }
 
   return null;

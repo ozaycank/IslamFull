@@ -26,6 +26,7 @@ void main() {
         AppRoutes.tasbih,
         AppRoutes.infoCenter,
         AppRoutes.wuduGuide,
+        AppRoutes.religiousDays,
         AppRoutes.newMuslimJourney,
         AppRoutes.islamFoundations,
         AppRoutes.prayerGuide,

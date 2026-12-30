@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart' hide TextDirection;
@@ -963,15 +964,58 @@ class _DailyVerseCard extends ConsumerWidget {
                   height: AppSpacing.sm,
                 ),
                 Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text(
-                      '$surahName · ${dailyVerse.ayahNumber}',
-                      style: textTheme.labelLarge?.copyWith(
-                        color: colorScheme.primary,
-                        fontWeight: FontWeight.bold,
+                    Expanded(
+                      child: Text(
+                        '$surahName · ${dailyVerse.ayahNumber}',
+                        style: textTheme.labelLarge?.copyWith(
+                          color: colorScheme.primary,
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
                     ),
+                    if (contentAsync.valueOrNull != null)
+                      IconButton(
+                        key: const ValueKey('homeCopyDailyVerseButton'),
+                        icon: Icon(
+                          Icons.copy_rounded,
+                          size: 18,
+                          color: colorScheme.primary,
+                        ),
+                        visualDensity: VisualDensity.compact,
+                        tooltip: l10n.quranCopyAyah,
+                        onPressed: () async {
+                          final content = contentAsync.valueOrNull;
+                          if (content == null) {
+                            return;
+                          }
+                          final buffer = StringBuffer(content.arabicText.trim());
+                          if (!isArabic &&
+                              content.translation.trim().isNotEmpty) {
+                            buffer
+                              ..writeln()
+                              ..writeln()
+                              ..write(content.translation.trim());
+                          }
+                          buffer
+                            ..writeln()
+                            ..writeln()
+                            ..write(
+                              '— $surahName (${dailyVerse.surah.number}:${dailyVerse.ayahNumber})',
+                            );
+                          await Clipboard.setData(
+                            ClipboardData(text: buffer.toString()),
+                          );
+                          if (!context.mounted) {
+                            return;
+                          }
+                          ScaffoldMessenger.of(context)
+                            ..hideCurrentSnackBar()
+                            ..showSnackBar(
+                              SnackBar(content: Text(l10n.quranAyahCopied)),
+                            );
+                        },
+                      ),
                     Icon(
                       Icons.arrow_forward,
                       size: 16,

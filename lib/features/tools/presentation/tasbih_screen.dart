@@ -6,6 +6,7 @@ import 'package:islamfull/l10n/generated/app_localizations.dart';
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../shared/design_system/tokens/app_spacing.dart';
 import '../../menu/application/preferences_provider.dart';
+import '../application/tasbih_provider.dart';
 
 class TasbihScreen extends ConsumerStatefulWidget {
   const TasbihScreen({super.key});
@@ -19,8 +20,6 @@ class _TasbihScreenState extends ConsumerState<TasbihScreen>
   late TabController _tabController;
   final GlobalKey<_PhysicalTasbihViewState> _physicalKey =
       GlobalKey<_PhysicalTasbihViewState>();
-  int _digitalCount = 0;
-  final int _goal = 33;
 
   @override
   void initState() {
@@ -45,18 +44,23 @@ class _TasbihScreenState extends ConsumerState<TasbihScreen>
   }
 
   void _incrementDigital() {
-    setState(() {
-      _digitalCount++;
-    });
+    final completedRound = ref.read(tasbihNotifierProvider.notifier).increment();
 
     final useHaptic = ref.read(hapticFeedbackProvider);
 
     if (useHaptic) {
-      if (_digitalCount % _goal == 0) {
+      if (completedRound) {
         HapticFeedback.heavyImpact();
       } else {
         HapticFeedback.lightImpact();
       }
+    }
+  }
+
+  void _decrementDigital() {
+    ref.read(tasbihNotifierProvider.notifier).decrement();
+    if (ref.read(hapticFeedbackProvider)) {
+      HapticFeedback.selectionClick();
     }
   }
 
@@ -76,7 +80,7 @@ class _TasbihScreenState extends ConsumerState<TasbihScreen>
           FilledButton(
             onPressed: () {
               if (_tabController.index == 0) {
-                setState(() => _digitalCount = 0);
+                ref.read(tasbihNotifierProvider.notifier).resetCurrent();
               } else {
                 _physicalKey.currentState?.resetBeads();
               }
@@ -87,6 +91,28 @@ class _TasbihScreenState extends ConsumerState<TasbihScreen>
         ],
       ),
     );
+  }
+
+  String _presetLabel(AppLocalizations l10n, TasbihPreset preset) {
+    return switch (preset) {
+      TasbihPreset.free => l10n.tasbihPresetFree,
+      TasbihPreset.subhanallah => l10n.tasbihPresetSubhanallah,
+      TasbihPreset.alhamdulillah => l10n.tasbihPresetAlhamdulillah,
+      TasbihPreset.allahuAkbar => l10n.tasbihPresetAllahuAkbar,
+      TasbihPreset.tahlil => l10n.tasbihPresetTahlil,
+      TasbihPreset.istighfar => l10n.tasbihPresetIstighfar,
+    };
+  }
+
+  String? _presetArabic(TasbihPreset preset) {
+    return switch (preset) {
+      TasbihPreset.free => null,
+      TasbihPreset.subhanallah => 'سُبْحَانَ اللَّهِ',
+      TasbihPreset.alhamdulillah => 'الْحَمْدُ لِلَّهِ',
+      TasbihPreset.allahuAkbar => 'اللَّهُ أَكْبَرُ',
+      TasbihPreset.tahlil => 'لَا إِلٰهَ إِلَّا اللَّهُ',
+      TasbihPreset.istighfar => 'أَسْتَغْفِرُ اللَّهَ',
+    };
   }
 
   @override
@@ -131,85 +157,198 @@ class _TasbihScreenState extends ConsumerState<TasbihScreen>
     AppLocalizations l10n,
     ColorScheme colorScheme,
   ) {
+    final tasbihState = ref.watch(tasbihNotifierProvider);
+    final tasbihNotifier = ref.read(tasbihNotifierProvider.notifier);
+    final arabicPhrase = _presetArabic(tasbihState.preset);
+
     return SafeArea(
       child: LayoutBuilder(
         builder: (context, constraints) {
           final circleSize = (constraints.maxWidth - (AppSpacing.xl * 2))
-              .clamp(180.0, 280.0);
+              .clamp(176.0, 250.0);
 
           return SingleChildScrollView(
             padding: const EdgeInsets.all(AppSpacing.lg),
-            child: ConstrainedBox(
-              constraints: BoxConstraints(
-                minHeight: (constraints.maxHeight - (AppSpacing.lg * 2))
-                    .clamp(0.0, double.infinity),
-              ),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(
-                    l10n.tasbihGoal(_goal),
-                    style: context.textTheme.titleMedium?.copyWith(
-                      color: colorScheme.onSurfaceVariant,
-                    ),
-                    textAlign: TextAlign.center,
-                  ),
-                  const SizedBox(height: AppSpacing.lg),
-                  Center(
-                    child: Semantics(
-                      button: true,
-                      liveRegion: true,
-                      label: l10n.tasbihTapToCount,
-                      value: '$_digitalCount / $_goal',
-                      onTap: _incrementDigital,
-                      child: GestureDetector(
-                        onTap: _incrementDigital,
-                        child: Container(
-                          width: circleSize,
-                          height: circleSize,
-                          padding: const EdgeInsets.all(AppSpacing.lg),
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            color: colorScheme.primaryContainer,
-                            boxShadow: [
-                              BoxShadow(
-                                color:
-                                    colorScheme.shadow.withValues(alpha: 0.1),
-                                blurRadius: 20,
-                                offset: const Offset(0, 10),
-                              ),
-                            ],
-                            border: Border.all(
-                              color: colorScheme.primary.withValues(alpha: 0.2),
-                              width: 8,
-                            ),
+            child: Center(
+              child: ConstrainedBox(
+                constraints: BoxConstraints(
+                  maxWidth: 640,
+                  minHeight: (constraints.maxHeight - (AppSpacing.lg * 2))
+                      .clamp(0.0, double.infinity),
+                ),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Wrap(
+                      alignment: WrapAlignment.center,
+                      spacing: AppSpacing.xs,
+                      runSpacing: AppSpacing.xs,
+                      children: [
+                        for (final preset in TasbihPreset.values)
+                          ChoiceChip(
+                            key: ValueKey('tasbihPreset_${preset.name}'),
+                            label: Text(_presetLabel(l10n, preset)),
+                            selected: tasbihState.preset == preset,
+                            onSelected: (_) =>
+                                tasbihNotifier.selectPreset(preset),
                           ),
-                          child: Center(
-                            child: FittedBox(
-                              fit: BoxFit.scaleDown,
-                              child: Text(
-                                _digitalCount.toString(),
-                                style: context.textTheme.displayLarge?.copyWith(
-                                  fontSize: 80,
-                                  fontWeight: FontWeight.bold,
-                                  color: colorScheme.onPrimaryContainer,
+                      ],
+                    ),
+                    const SizedBox(height: AppSpacing.md),
+                    Wrap(
+                      alignment: WrapAlignment.center,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      spacing: AppSpacing.xs,
+                      runSpacing: AppSpacing.xs,
+                      children: [
+                        Text(
+                          '${l10n.tasbihTargetLabel}:',
+                          style: context.textTheme.labelLarge?.copyWith(
+                            color: colorScheme.onSurfaceVariant,
+                          ),
+                        ),
+                        for (final target in kTasbihTargets)
+                          ChoiceChip(
+                            key: ValueKey('tasbihTarget_$target'),
+                            label: Text('$target'),
+                            selected: tasbihState.target == target,
+                            onSelected: (_) => tasbihNotifier.setTarget(target),
+                          ),
+                      ],
+                    ),
+                    if (arabicPhrase != null) ...[
+                      const SizedBox(height: AppSpacing.md),
+                      Directionality(
+                        textDirection: TextDirection.rtl,
+                        child: Text(
+                          arabicPhrase,
+                          textAlign: TextAlign.center,
+                          style: context.textTheme.headlineSmall?.copyWith(
+                            color: colorScheme.primary,
+                            fontWeight: FontWeight.w600,
+                            height: 1.5,
+                          ),
+                        ),
+                      ),
+                    ],
+                    const SizedBox(height: AppSpacing.md),
+                    Text(
+                      l10n.tasbihGoal(tasbihState.target),
+                      style: context.textTheme.titleMedium?.copyWith(
+                        color: colorScheme.onSurfaceVariant,
+                      ),
+                      textAlign: TextAlign.center,
+                    ),
+                    const SizedBox(height: AppSpacing.lg),
+                    Center(
+                      child: Semantics(
+                        button: true,
+                        liveRegion: true,
+                        label: l10n.tasbihTapToCount,
+                        value:
+                            '${tasbihState.currentRoundCount} / ${tasbihState.target}',
+                        onTap: _incrementDigital,
+                        child: GestureDetector(
+                          key: const ValueKey('tasbihTapCircle'),
+                          onTap: _incrementDigital,
+                          child: SizedBox(
+                            width: circleSize,
+                            height: circleSize,
+                            child: Stack(
+                              alignment: Alignment.center,
+                              children: [
+                                SizedBox(
+                                  width: circleSize,
+                                  height: circleSize,
+                                  child: CircularProgressIndicator(
+                                    value: tasbihState.roundProgress,
+                                    strokeWidth: 8,
+                                    backgroundColor: colorScheme.primary
+                                        .withValues(alpha: 0.16),
+                                  ),
                                 ),
-                              ),
+                                Container(
+                                  width: circleSize - 18,
+                                  height: circleSize - 18,
+                                  padding: const EdgeInsets.all(AppSpacing.lg),
+                                  decoration: BoxDecoration(
+                                    shape: BoxShape.circle,
+                                    color: colorScheme.primaryContainer,
+                                    boxShadow: [
+                                      BoxShadow(
+                                        color: colorScheme.shadow
+                                            .withValues(alpha: 0.1),
+                                        blurRadius: 20,
+                                        offset: const Offset(0, 10),
+                                      ),
+                                    ],
+                                  ),
+                                  child: Center(
+                                    child: FittedBox(
+                                      fit: BoxFit.scaleDown,
+                                      child: Text(
+                                        tasbihState.currentRoundCount
+                                            .toString(),
+                                        style: context.textTheme.displayLarge
+                                            ?.copyWith(
+                                          fontSize: 76,
+                                          fontWeight: FontWeight.bold,
+                                          color: colorScheme.onPrimaryContainer,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ],
                             ),
                           ),
                         ),
                       ),
                     ),
-                  ),
-                  const SizedBox(height: AppSpacing.xxl),
-                  Text(
-                    l10n.tasbihTapToCount,
-                    style: context.textTheme.bodyMedium?.copyWith(
-                      color: colorScheme.onSurfaceVariant,
+                    const SizedBox(height: AppSpacing.lg),
+                    Wrap(
+                      alignment: WrapAlignment.center,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      spacing: AppSpacing.md,
+                      runSpacing: AppSpacing.xs,
+                      children: [
+                        Chip(
+                          avatar: Icon(
+                            Icons.repeat_rounded,
+                            size: 16,
+                            color: colorScheme.primary,
+                          ),
+                          label: Text(
+                            l10n.tasbihRoundsCompleted(
+                              tasbihState.completedRounds,
+                            ),
+                          ),
+                        ),
+                        Chip(
+                          label: Text(
+                            l10n.tasbihTotalCount(tasbihState.totalCount),
+                          ),
+                        ),
+                        IconButton.outlined(
+                          key: const ValueKey('tasbihDecrementButton'),
+                          onPressed: tasbihState.totalCount > 0
+                              ? _decrementDigital
+                              : null,
+                          tooltip: l10n.tasbihDecrementTooltip,
+                          icon: const Icon(Icons.remove),
+                        ),
+                      ],
                     ),
-                    textAlign: TextAlign.center,
-                  ),
-                ],
+                    const SizedBox(height: AppSpacing.lg),
+                    Text(
+                      l10n.tasbihTapToCount,
+                      style: context.textTheme.bodyMedium?.copyWith(
+                        color: colorScheme.onSurfaceVariant,
+                      ),
+                      textAlign: TextAlign.center,
+                    ),
+                  ],
+                ),
               ),
             ),
           );

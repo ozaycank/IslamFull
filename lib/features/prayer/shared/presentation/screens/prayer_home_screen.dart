@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 
 import '../../../../../core/extensions/context_extensions.dart';
 import '../../../../../core/routing/app_routes.dart';
+import '../../../../../shared/design_system/tokens/app_border_radius.dart';
 import '../../../../../shared/design_system/tokens/app_spacing.dart';
 import '../../../../../shared/widgets/app_card.dart';
 import '../../../../../shared/widgets/section_header.dart';
@@ -12,7 +14,10 @@ import '../../../location/application/states/location_state.dart';
 import '../../../location/presentation/utils/location_failure_localizer.dart';
 import '../../../location/presentation/widgets/location_resume_recovery_listener.dart';
 import '../../../prayer_times/application/providers/prayer_times_notifier.dart';
+import '../../../prayer_times/application/providers/weekly_prayer_schedule_provider.dart';
+import '../../../prayer_times/domain/entities/prayer_day.dart';
 import '../../../prayer_times/domain/entities/prayer_time.dart';
+import '../../../prayer_times/domain/value_objects/prayer_name.dart';
 import '../../../prayer_times/presentation/providers/prayer_live_state_provider.dart';
 import '../../../prayer_times/presentation/widgets/prayer_card.dart';
 import '../utils/presentation_localizer.dart';
@@ -163,6 +168,12 @@ class PrayerHomeScreen extends ConsumerWidget {
                     _LivePrayerCard(
                       prayerTimes: today.prayerTimes,
                     ),
+                  if (today != null) ...[
+                    const SizedBox(
+                      height: AppSpacing.lg,
+                    ),
+                    const _WeeklyPrayerScheduleSection(),
+                  ],
                   const SizedBox(
                     height: AppSpacing.lg,
                   ),
@@ -263,6 +274,192 @@ class _LivePrayerCard extends ConsumerWidget {
     return PrayerCard(
       prayerTimes: prayerTimes,
       liveState: PrayerLiveState(nextPrayer: nextPrayer),
+    );
+  }
+}
+
+class _WeeklyPrayerScheduleSection extends ConsumerWidget {
+  const _WeeklyPrayerScheduleSection();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final colorScheme = context.colorScheme;
+    final textTheme = context.textTheme;
+    final weeklyAsync = ref.watch(weeklyPrayerScheduleProvider);
+
+    return weeklyAsync.when(
+      loading: () => const SizedBox.shrink(),
+      error: (_, __) => const SizedBox.shrink(),
+      data: (days) {
+        if (days.isEmpty) {
+          return const SizedBox.shrink();
+        }
+
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            SectionHeader(
+              title: l10n.prayerWeeklyScheduleTitle,
+            ),
+            Padding(
+              padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+              child: Text(
+                l10n.prayerWeeklyScheduleDesc,
+                style: textTheme.bodySmall?.copyWith(
+                  color: colorScheme.onSurfaceVariant,
+                ),
+              ),
+            ),
+            AppCard(
+              padding: EdgeInsets.zero,
+              child: Column(
+                children: [
+                  for (var i = 0; i < days.length; i++) ...[
+                    if (i > 0) const Divider(height: 1),
+                    _WeeklyPrayerDayTile(
+                      day: days[i],
+                      dayIndex: i,
+                    ),
+                  ],
+                ],
+              ),
+            ),
+          ],
+        );
+      },
+    );
+  }
+}
+
+class _WeeklyPrayerDayTile extends StatelessWidget {
+  final PrayerDay day;
+  final int dayIndex;
+
+  const _WeeklyPrayerDayTile({
+    required this.day,
+    required this.dayIndex,
+  });
+
+  String _prayerLabel(BuildContext context, PrayerName name) {
+    final l10n = context.l10n;
+    return switch (name) {
+      PrayerName.fajr => l10n.prayerFajr,
+      PrayerName.sunrise => l10n.prayerSunrise,
+      PrayerName.dhuhr => l10n.prayerDhuhr,
+      PrayerName.asr => l10n.prayerAsr,
+      PrayerName.maghrib => l10n.prayerMaghrib,
+      PrayerName.isha => l10n.prayerIsha,
+    };
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final colorScheme = context.colorScheme;
+    final textTheme = context.textTheme;
+    final locale = l10n.localeName;
+    final isToday = dayIndex == 0;
+
+    final civilDate = DateTime(
+      day.targetDate.year,
+      day.targetDate.month,
+      day.targetDate.day,
+    );
+    final dateLabel = DateFormat.MMMEd(locale).format(civilDate);
+    final hijriLabel = PresentationLocalizer.formatSmartHijri(
+      context,
+      day.hijriDateString,
+    );
+    final timeFormatter = DateFormat('HH:mm');
+
+    return ExpansionTile(
+      key: ValueKey('weeklyPrayerDay_$dayIndex'),
+      tilePadding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.md,
+        vertical: AppSpacing.xs,
+      ),
+      childrenPadding: const EdgeInsets.fromLTRB(
+        AppSpacing.md,
+        0,
+        AppSpacing.md,
+        AppSpacing.md,
+      ),
+      title: Wrap(
+        spacing: AppSpacing.sm,
+        runSpacing: AppSpacing.xs,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        children: [
+          Text(
+            dateLabel,
+            style: textTheme.titleSmall?.copyWith(
+              fontWeight: isToday ? FontWeight.w700 : FontWeight.w600,
+              color: isToday ? colorScheme.primary : colorScheme.onSurface,
+            ),
+          ),
+          if (isToday)
+            Container(
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppSpacing.sm,
+                vertical: 2,
+              ),
+              decoration: BoxDecoration(
+                color: colorScheme.primaryContainer,
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: Text(
+                l10n.prayerTodayLabel,
+                style: textTheme.labelSmall?.copyWith(
+                  color: colorScheme.onPrimaryContainer,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ),
+        ],
+      ),
+      subtitle: Text(
+        hijriLabel,
+        style: textTheme.bodySmall?.copyWith(
+          color: colorScheme.onSurfaceVariant,
+        ),
+      ),
+      children: [
+        Wrap(
+          spacing: AppSpacing.sm,
+          runSpacing: AppSpacing.sm,
+          children: [
+            for (final prayer in day.prayerTimes)
+              Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppSpacing.sm,
+                  vertical: AppSpacing.xs,
+                ),
+                decoration: BoxDecoration(
+                  color: colorScheme.surfaceContainerLow,
+                  borderRadius: AppBorderRadius.medium,
+                ),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      _prayerLabel(context, prayer.name),
+                      style: textTheme.labelSmall?.copyWith(
+                        color: colorScheme.onSurfaceVariant,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      timeFormatter.format(prayer.time),
+                      style: textTheme.titleSmall?.copyWith(
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+          ],
+        ),
+      ],
     );
   }
 }

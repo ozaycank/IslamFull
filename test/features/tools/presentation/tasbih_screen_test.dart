@@ -155,4 +155,69 @@ void main() {
       );
     },
   );
+
+  testWidgets(
+    'supports dhikr presets, target switching, round completion, decrement undo, and per-preset counts',
+    (tester) async {
+      await tester.pumpWidget(_buildTestApp(const Locale('en')));
+      await tester.pumpAndSettle();
+
+      // Switch to SubhanAllah preset -> displays RTL Arabic phrase
+      await tester.tap(find.byKey(const ValueKey('tasbihPreset_subhanallah')));
+      await tester.pumpAndSettle();
+      expect(find.text('سُبْحَانَ اللَّهِ'), findsOneWidget);
+      expect(
+        Directionality.of(tester.element(find.text('سُبْحَانَ اللَّهِ'))),
+        TextDirection.rtl,
+      );
+
+      // Increment twice then decrement once -> total is 1
+      await tester.ensureVisible(
+        find.byKey(const ValueKey('tasbihTapCircle')),
+      );
+      await tester.tap(find.byKey(const ValueKey('tasbihTapCircle')));
+      await tester.tap(find.byKey(const ValueKey('tasbihTapCircle')));
+      await tester.pumpAndSettle();
+      expect(find.text('Total: 2'), findsOneWidget);
+
+      await tester.ensureVisible(
+        find.byKey(const ValueKey('tasbihDecrementButton')),
+      );
+      await tester.tap(find.byKey(const ValueKey('tasbihDecrementButton')));
+      await tester.pumpAndSettle();
+      expect(find.text('Total: 1'), findsOneWidget);
+
+      // Switch to Alhamdulillah (starts at 0), then back to SubhanAllah (preserved at 1)
+      await tester.ensureVisible(
+        find.byKey(const ValueKey('tasbihPreset_alhamdulillah')),
+      );
+      await tester.tap(
+        find.byKey(const ValueKey('tasbihPreset_alhamdulillah')),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('Total: 0'), findsOneWidget);
+
+      await tester.tap(find.byKey(const ValueKey('tasbihPreset_subhanallah')));
+      await tester.pumpAndSettle();
+      expect(find.text('Total: 1'), findsOneWidget);
+
+      // Switch target from 33 to 99
+      await tester.tap(find.byKey(const ValueKey('tasbihTarget_99')));
+      await tester.pumpAndSettle();
+      expect(find.text('Goal: 99'), findsOneWidget);
+
+      // Switch back to 33 and complete first round (32 more taps = 33 total)
+      await tester.tap(find.byKey(const ValueKey('tasbihTarget_33')));
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(
+        find.byKey(const ValueKey('tasbihTapCircle')),
+      );
+      for (var i = 0; i < 32; i++) {
+        await tester.tap(find.byKey(const ValueKey('tasbihTapCircle')));
+      }
+      await tester.pumpAndSettle();
+      expect(find.text('1 round completed'), findsOneWidget);
+      expect(find.text('Total: 33'), findsOneWidget);
+    },
+  );
 }

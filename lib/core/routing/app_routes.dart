@@ -34,6 +34,7 @@ class AppRoutes {
   static const String tasbih = '/tasbih';
   static const String infoCenter = '/info-center';
   static const String wuduGuide = '/wudu-guide';
+  static const String religiousDays = '/religious-days';
 
   // ElifBa learning module.
   static const String elifba = '/elifba';

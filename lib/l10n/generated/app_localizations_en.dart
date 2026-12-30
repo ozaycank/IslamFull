@@ -3826,4 +3826,181 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get duaRabbanaFamilySource => 'Quran, Al-Furqan 25:74';
+
+  @override
+  String get religiousDaysCalendarTitle => 'Religious Days Calendar';
+
+  @override
+  String get religiousDaysViewFullCalendar => 'Full calendar';
+
+  @override
+  String get religiousDaysMenuDesc =>
+      '2027–2028 Türkiye Diyanet kandil, Eid, and religious days calendar';
+
+  @override
+  String get religiousDaysFilterAll => 'All';
+
+  @override
+  String get religiousDaysStatusPassed => 'Passed';
+
+  @override
+  String get religiousDaysNoMatchingEvents =>
+      'No religious days match the selected filter.';
+
+  @override
+  String get prayerWeeklyScheduleTitle => '7-Day Prayer Schedule';
+
+  @override
+  String get prayerWeeklyScheduleDesc =>
+      'Upcoming 7 days calculated offline for your selected location and calculation method.';
+
+  @override
+  String get prayerTodayLabel => 'Today';
+
+  @override
+  String get tasbihPresetFree => 'Free Dhikr';
+
+  @override
+  String get tasbihPresetSubhanallah => 'SubhanAllah';
+
+  @override
+  String get tasbihPresetAlhamdulillah => 'Alhamdulillah';
+
+  @override
+  String get tasbihPresetAllahuAkbar => 'Allahu Akbar';
+
+  @override
+  String get tasbihPresetTahlil => 'La ilaha illallah';
+
+  @override
+  String get tasbihPresetIstighfar => 'Astaghfirullah';
+
+  @override
+  String get tasbihTargetLabel => 'Target';
+
+  @override
+  String tasbihRoundsCompleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count rounds completed',
+      one: '1 round completed',
+      zero: '0 rounds',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tasbihTotalCount(int count) {
+    return 'Total: $count';
+  }
+
+  @override
+  String get tasbihDecrementTooltip => 'Decrease by 1';
+
+  @override
+  String get privacyBackupTitle => 'Local Backup & Restore';
+
+  @override
+  String get privacyBackupDesc =>
+      'Copy your locally saved worship logs, Quran bookmarks, reading progress, ElifBa, and guide progress as offline JSON, or restore a previous backup. No data is ever sent to any server.';
+
+  @override
+  String get privacyBackupExportButton => 'Export Backup';
+
+  @override
+  String get privacyBackupImportButton => 'Restore Backup';
+
+  @override
+  String get privacyBackupExportDialogTitle => 'Local JSON Backup';
+
+  @override
+  String get privacyBackupSensitiveNotice =>
+      'This text contains your personal worship and reading records. Keep it in a place you trust.';
+
+  @override
+  String get privacyBackupCopyJson => 'Copy JSON';
+
+  @override
+  String get privacyBackupCopied => 'Backup JSON copied to clipboard.';
+
+  @override
+  String get privacyBackupExportEmpty =>
+      'There is no saved local progress to export yet.';
+
+  @override
+  String get privacyBackupImportDialogTitle => 'Restore from Backup';
+
+  @override
+  String get privacyBackupImportHint =>
+      'Paste a previously exported IslamFull JSON backup here.';
+
+  @override
+  String get privacyBackupImportConfirm => 'Restore';
+
+  @override
+  String privacyBackupImportSuccess(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count data categories restored successfully.',
+      one: '1 data category restored successfully.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get privacyBackupImportInvalid =>
+      'Could not validate this IslamFull JSON backup. Please check the text.';
+
+  @override
+  String get privacyBackupRequiresConsent =>
+      'Enable local progress storage permission first to export or restore a backup.';
+
+  @override
+  String get prefReplayOnboarding => 'Open Setup Guide';
+
+  @override
+  String get prefReplayOnboardingDesc =>
+      'Review language, location, privacy, and notification steps again';
+
+  @override
+  String get cityPickerButton => 'Choose City / District';
+
+  @override
+  String get cityPickerTitle => 'Select City or District';
+
+  @override
+  String get cityPickerSearchHint =>
+      'Search city, district, or country (e.g. Istanbul, Muş, London)...';
+
+  @override
+  String get cityPickerNoResults => 'No matching city or district found.';
+
+  @override
+  String get cityPickerTurkeySection => 'Türkiye (Provinces & Districts)';
+
+  @override
+  String get cityPickerWorldSection => 'World Cities';
+
+  @override
+  String get locationWebBrowserNote =>
+      'Desktop browser location relies on Wi-Fi/IP instead of GPS and may report a distant location. If coordinates look wrong, use Choose City / District or Enter Manual Coordinates.';
+
+  @override
+  String locationSavedCityFeedback(String location) {
+    return 'Location updated: $location';
+  }
+
+  @override
+  String get quranBookmarksSearchHint => 'Filter bookmarks by surah...';
+
+  @override
+  String get quranBookmarksNoResults => 'No bookmarks match your search.';
+
+  @override
+  String get quranBookmarkRemoved => 'Bookmark removed.';
+
+  @override
+  String get quranBookmarkUndo => 'Undo';
 }

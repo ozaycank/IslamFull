@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -13,10 +14,12 @@ import '../../../../shared/widgets/app_logo.dart';
 import '../../../../shared/widgets/primary_button.dart';
 import '../../../prayer/location/application/providers/location_notifier.dart';
 import '../../../prayer/location/application/states/location_state.dart';
+import '../../../prayer/location/domain/data/offline_city_catalog.dart';
 import '../../../prayer/location/presentation/utils/location_failure_localizer.dart';
 import '../../../prayer/shared/presentation/utils/presentation_localizer.dart';
 import '../../../settings/application/providers/language_settings_notifier.dart';
 import '../../../settings/application/providers/notification_settings_provider.dart';
+import '../../../settings/presentation/widgets/city_picker_sheet.dart';
 import '../../../settings/presentation/widgets/manual_location_sheet.dart';
 import '../../application/onboarding_coordinator.dart';
 
@@ -103,6 +106,26 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
           return ref
               .read(locationNotifierProvider.notifier)
               .setManualCoordinates(latitude, longitude);
+        },
+      ),
+    );
+  }
+
+  Future<void> _showCityPickerSheet() async {
+    final languageCode = context.l10n.localeName.split('_').first;
+    await showModalBottomSheet<OfflineCityEntry>(
+      context: context,
+      useSafeArea: true,
+      isScrollControlled: true,
+      builder: (sheetContext) => CityPickerSheet(
+        onSelect: (city) {
+          return ref.read(locationNotifierProvider.notifier).setNamedLocation(
+                latitude: city.latitude,
+                longitude: city.longitude,
+                cityName: city.localizedName(languageCode),
+                administrativeArea: city.administrativeArea,
+                countryName: city.localizedCountry(languageCode),
+              );
         },
       ),
     );
@@ -402,12 +425,47 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
           ),
           const SizedBox(height: AppSpacing.sm),
           PrimaryButton(
+            key: const ValueKey('onboardingCityPickerButton'),
+            text: l10n.cityPickerButton,
+            icon: Icons.location_city_outlined,
+            isOutlined: true,
+            onPressed: isRequesting ? null : _showCityPickerSheet,
+          ),
+          const SizedBox(height: AppSpacing.sm),
+          PrimaryButton(
             key: const ValueKey('onboardingManualLocationButton'),
             text: l10n.manualLocationButton,
             icon: Icons.edit_location_alt_outlined,
             isOutlined: true,
             onPressed: isRequesting ? null : _showManualLocationSheet,
           ),
+          if (kIsWeb) ...[
+            const SizedBox(height: AppSpacing.md),
+            AppCard(
+              backgroundColor:
+                  colorScheme.surfaceContainerHighest.withValues(alpha: 0.6),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Icon(
+                    Icons.info_outline,
+                    size: 18,
+                    color: colorScheme.primary,
+                  ),
+                  const SizedBox(width: AppSpacing.sm),
+                  Expanded(
+                    child: Text(
+                      l10n.locationWebBrowserNote,
+                      style: textTheme.bodySmall?.copyWith(
+                        color: colorScheme.onSurfaceVariant,
+                        height: 1.4,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
           const SizedBox(height: AppSpacing.lg),
           Text(
             l10n.onboardingQuickCitiesLabel,
@@ -427,10 +485,16 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                   label: Text(_localizePresetCity(context, city.id)),
                   onPressed: isRequesting
                       ? null
-                      : () => locationNotifier.setManualCoordinates(
-                            city.latitude,
-                            city.longitude,
-                          ),
+                      : () {
+                          final languageCode =
+                              l10n.localeName.split('_').first;
+                          locationNotifier.setNamedLocation(
+                            latitude: city.latitude,
+                            longitude: city.longitude,
+                            cityName: _localizePresetCity(context, city.id),
+                            countryName: city.localizedCountry(languageCode),
+                          );
+                        },
                 ),
             ],
           ),

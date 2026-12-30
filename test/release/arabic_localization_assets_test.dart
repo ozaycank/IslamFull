@@ -222,6 +222,41 @@ void main() {
       expect(ar.quranSearchResultsCount(2), 'آيتان مطابقتان');
       expect(ar.quranSearchResultsCount(5), '5 آيات مطابقة');
       expect(ar.quranSearchResultsCount(15), '15 آية مطابقة');
+
+      expect(en.tasbihRoundsCompleted(0), '0 rounds');
+      expect(en.tasbihRoundsCompleted(1), '1 round completed');
+      expect(en.tasbihRoundsCompleted(3), '3 rounds completed');
+      expect(tr.tasbihRoundsCompleted(2), '2 tur tamamlandı');
+      expect(ar.tasbihRoundsCompleted(0), '0 دورات');
+      expect(ar.tasbihRoundsCompleted(1), 'دورة واحدة مكتملة');
+      expect(ar.tasbihRoundsCompleted(2), 'دورتان مكتملتان');
+      expect(ar.tasbihRoundsCompleted(4), '4 دورات مكتملة');
+      expect(ar.tasbihRoundsCompleted(12), '12 دورة مكتملة');
+
+      expect(
+        en.privacyBackupImportSuccess(1),
+        '1 data category restored successfully.',
+      );
+      expect(
+        en.privacyBackupImportSuccess(4),
+        '4 data categories restored successfully.',
+      );
+      expect(
+        tr.privacyBackupImportSuccess(3),
+        '3 veri kategorisi başarıyla geri yüklendi.',
+      );
+      expect(
+        ar.privacyBackupImportSuccess(1),
+        'تمت استعادة فئة بيانات واحدة بنجاح.',
+      );
+      expect(
+        ar.privacyBackupImportSuccess(2),
+        'تمت استعادة فئتي بيانات بنجاح.',
+      );
+      expect(
+        ar.privacyBackupImportSuccess(4),
+        'تمت استعادة 4 فئات بيانات بنجاح.',
+      );
     },
   );
 

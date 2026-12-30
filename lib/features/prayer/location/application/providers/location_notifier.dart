@@ -150,6 +150,46 @@ class LocationNotifier extends Notifier<LocationState> {
     );
   }
 
+  /// Saves a user-selected city or district while resolving its authoritative
+  /// timezone from coordinates and guaranteeing the chosen place name is never
+  /// overwritten by a generic placeholder when platform geocoding is absent.
+  Future<bool> setNamedLocation({
+    required double latitude,
+    required double longitude,
+    required String cityName,
+    String? administrativeArea,
+    required String countryName,
+  }) {
+    final cleanCity = cityName.trim();
+    final cleanAdmin = administrativeArea?.trim();
+    final cleanCountry = countryName.trim();
+
+    return _runLocationRequest(() async {
+      final result = await _locationService.resolveManualLocation(
+        latitude,
+        longitude,
+      );
+      if (result case Success(value: final resolved)) {
+        return Success(
+          PrayerLocation(
+            latitude: resolved.latitude,
+            longitude: resolved.longitude,
+            cityName: cleanCity.isNotEmpty ? cleanCity : resolved.cityName,
+            administrativeArea: cleanCity.isNotEmpty
+                ? ((cleanAdmin != null && cleanAdmin.isNotEmpty)
+                    ? cleanAdmin
+                    : null)
+                : resolved.administrativeArea,
+            countryName:
+                cleanCountry.isNotEmpty ? cleanCountry : resolved.countryName,
+            timezoneIdentifier: resolved.timezoneIdentifier,
+          ),
+        );
+      }
+      return result;
+    });
+  }
+
   Future<bool> _runLocationRequest(
     Future<Result<PrayerLocation, LocationFailure>> Function() request,
   ) async {

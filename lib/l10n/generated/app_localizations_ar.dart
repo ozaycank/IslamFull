@@ -3828,4 +3828,185 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get duaRabbanaFamilySource => 'القرآن الكريم، سورة الفرقان 25:74';
+
+  @override
+  String get religiousDaysCalendarTitle => 'تقويم الأيام الدينية';
+
+  @override
+  String get religiousDaysViewFullCalendar => 'التقويم الكامل';
+
+  @override
+  String get religiousDaysMenuDesc =>
+      'تقويم الليالي المباركة والأعياد والأيام الدينية (ديانت تركيا 2027–2028)';
+
+  @override
+  String get religiousDaysFilterAll => 'الكل';
+
+  @override
+  String get religiousDaysStatusPassed => 'مضى';
+
+  @override
+  String get religiousDaysNoMatchingEvents =>
+      'لا توجد أيام دينية مطابقة للتصفية المحددة.';
+
+  @override
+  String get prayerWeeklyScheduleTitle => 'جدول أوقات الصلاة لـ 7 أيام';
+
+  @override
+  String get prayerWeeklyScheduleDesc =>
+      'مواقيت الأيام السبعة القادمة المحسوبة دون إنترنت لموقعك وطريقة الحساب المختارة.';
+
+  @override
+  String get prayerTodayLabel => 'اليوم';
+
+  @override
+  String get tasbihPresetFree => 'ذكر حر';
+
+  @override
+  String get tasbihPresetSubhanallah => 'سبحان الله';
+
+  @override
+  String get tasbihPresetAlhamdulillah => 'الحمد لله';
+
+  @override
+  String get tasbihPresetAllahuAkbar => 'الله أكبر';
+
+  @override
+  String get tasbihPresetTahlil => 'لا إله إلا الله';
+
+  @override
+  String get tasbihPresetIstighfar => 'أستغفر الله';
+
+  @override
+  String get tasbihTargetLabel => 'الهدف';
+
+  @override
+  String tasbihRoundsCompleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count دورة مكتملة',
+      few: '$count دورات مكتملة',
+      two: 'دورتان مكتملتان',
+      one: 'دورة واحدة مكتملة',
+      zero: '0 دورات',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tasbihTotalCount(int count) {
+    return 'الإجمالي: $count';
+  }
+
+  @override
+  String get tasbihDecrementTooltip => 'إنقاص 1';
+
+  @override
+  String get privacyBackupTitle => 'النسخ الاحتياطي المحلي والاستعادة';
+
+  @override
+  String get privacyBackupDesc =>
+      'يمكنك نسخ سجلات العبادة المحفوظة محليًا وإشارات القرآن وموضع القراءة وتقدم ألف باء والدليل بصيغة JSON دون إنترنت، أو استعادة نسخة احتياطية سابقة. لا تُرسل أي بيانات إلى أي خادم.';
+
+  @override
+  String get privacyBackupExportButton => 'تصدير النسخة الاحتياطية';
+
+  @override
+  String get privacyBackupImportButton => 'استعادة من نسخة';
+
+  @override
+  String get privacyBackupExportDialogTitle => 'نسخة احتياطية محلية بصيغة JSON';
+
+  @override
+  String get privacyBackupSensitiveNotice =>
+      'يحتوي هذا النص على سجلات عبادتك وقراءتك الشخصية. احتفظ به في مكان موثوق فقط.';
+
+  @override
+  String get privacyBackupCopyJson => 'نسخ JSON';
+
+  @override
+  String get privacyBackupCopied => 'تم نسخ النسخة الاحتياطية إلى الحافظة.';
+
+  @override
+  String get privacyBackupExportEmpty =>
+      'لا توجد بيانات تقدم محفوظة محليًا للتصدير بعد.';
+
+  @override
+  String get privacyBackupImportDialogTitle => 'الاستعادة من نسخة احتياطية';
+
+  @override
+  String get privacyBackupImportHint =>
+      'الصق هنا نص النسخة الاحتياطية بصيغة JSON المصدّر سابقًا من IslamFull.';
+
+  @override
+  String get privacyBackupImportConfirm => 'استعادة';
+
+  @override
+  String privacyBackupImportSuccess(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'تمت استعادة $count فئة بيانات بنجاح.',
+      few: 'تمت استعادة $count فئات بيانات بنجاح.',
+      two: 'تمت استعادة فئتي بيانات بنجاح.',
+      one: 'تمت استعادة فئة بيانات واحدة بنجاح.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get privacyBackupImportInvalid =>
+      'تعذّر التحقق من صحة نسخة IslamFull الاحتياطية. يُرجى مراجعة النص.';
+
+  @override
+  String get privacyBackupRequiresConsent =>
+      'يجب تفعيل إذن حفظ التقدم محليًا أولًا لتصدير نسخة احتياطية أو استعادتها.';
+
+  @override
+  String get prefReplayOnboarding => 'فتح دليل الإعداد الأولي';
+
+  @override
+  String get prefReplayOnboardingDesc =>
+      'راجع خطوات اللغة والموقع والخصوصية والإشعارات مجددًا';
+
+  @override
+  String get cityPickerButton => 'اختر المدينة / المنطقة';
+
+  @override
+  String get cityPickerTitle => 'اختر المدينة أو المنطقة';
+
+  @override
+  String get cityPickerSearchHint =>
+      'ابحث عن مدينة أو منطقة أو دولة (مثل إسطنبول، مكة، لندن)...';
+
+  @override
+  String get cityPickerNoResults => 'لم يتم العثور على مدينة أو منطقة مطابقة.';
+
+  @override
+  String get cityPickerTurkeySection => 'تركيا (الولايات والمناطق)';
+
+  @override
+  String get cityPickerWorldSection => 'مدن العالم';
+
+  @override
+  String get locationWebBrowserNote =>
+      'يعتمد موقع متصفح الحاسوب على شبكات Wi-Fi وعنوان IP بدلًا من GPS وقد يعرض موقعًا بعيدًا. إذا بدت الإحداثيات غير دقيقة، استخدم اختيار المدينة أو إدخال الإحداثيات يدويًا.';
+
+  @override
+  String locationSavedCityFeedback(String location) {
+    return 'تم تحديث الموقع: $location';
+  }
+
+  @override
+  String get quranBookmarksSearchHint => 'تصفية الإشارات حسب السورة...';
+
+  @override
+  String get quranBookmarksNoResults => 'لا توجد إشارات مطابقة لبحثك.';
+
+  @override
+  String get quranBookmarkRemoved => 'تمت إزالة الإشارة المرجعية.';
+
+  @override
+  String get quranBookmarkUndo => 'تراجع';
 }

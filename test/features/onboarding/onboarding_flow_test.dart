@@ -132,6 +132,29 @@ class _FakeLocationNotifier extends LocationNotifier {
     );
     return true;
   }
+
+  @override
+  Future<bool> setNamedLocation({
+    required double latitude,
+    required double longitude,
+    required String cityName,
+    String? administrativeArea,
+    required String countryName,
+  }) async {
+    state = state.copyWith(
+      status: LocationStatus.success,
+      location: () => PrayerLocation(
+        latitude: latitude,
+        longitude: longitude,
+        cityName: cityName,
+        administrativeArea: administrativeArea,
+        countryName: countryName,
+        timezoneIdentifier: 'Europe/Istanbul',
+      ),
+      failure: () => null,
+    );
+    return true;
+  }
 }
 
 class _FakeConsentNotifier extends ReligiousProgressConsentNotifier {
@@ -337,6 +360,8 @@ void main() {
         await tester.tap(find.byKey(const ValueKey('onboardingCity_istanbul')));
         await tester.pumpAndSettle();
         expect(find.byIcon(Icons.check_circle_outline), findsOneWidget);
+        expect(find.textContaining('İstanbul, Türkiye'), findsOneWidget);
+        expect(find.textContaining('41.0082'), findsNothing);
 
         // Step 3: Grant optional local privacy consent
         await tester.tap(find.byKey(const ValueKey('onboardingNextButton')));

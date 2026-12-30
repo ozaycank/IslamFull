@@ -395,6 +395,26 @@ class InfoCenterScreen extends StatelessWidget {
                     AppRoutes.duas,
                   ),
                 ),
+                const Divider(height: 1),
+                ListTile(
+                  key: const ValueKey('infoCenterReligiousDaysTile'),
+                  leading: Icon(
+                    Icons.event_note_outlined,
+                    color: colorScheme.primary,
+                  ),
+                  title: Text(
+                    l10n.religiousDaysCalendarTitle,
+                  ),
+                  subtitle: Text(
+                    l10n.religiousDaysMenuDesc,
+                  ),
+                  trailing: const Icon(
+                    Icons.chevron_right,
+                  ),
+                  onTap: () => context.push(
+                    AppRoutes.religiousDays,
+                  ),
+                ),
               ],
             ),
           ),

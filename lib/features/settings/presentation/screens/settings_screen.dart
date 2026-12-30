@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -13,12 +14,14 @@ import '../../../../shared/widgets/primary_button.dart';
 import '../../../../shared/widgets/section_header.dart';
 import '../../../prayer/location/application/providers/location_notifier.dart';
 import '../../../prayer/location/application/states/location_state.dart';
+import '../../../prayer/location/domain/data/offline_city_catalog.dart';
 import '../../../prayer/prayer_times/application/providers/prayer_times_notifier.dart';
 import '../../../prayer/prayer_times/domain/calculators/high_latitude_strategy.dart';
 import '../../../prayer/shared/presentation/utils/presentation_localizer.dart';
 import '../../application/providers/language_settings_notifier.dart';
 import '../../application/providers/notification_settings_provider.dart';
 import '../../application/providers/prayer_settings_notifier.dart';
+import '../widgets/city_picker_sheet.dart';
 import '../widgets/selection_bottom_sheet.dart';
 import '../widgets/settings_selection_tile.dart';
 import '../../../prayer/location/presentation/utils/location_failure_localizer.dart';
@@ -386,6 +389,52 @@ class _LocationSection extends ConsumerWidget {
     );
   }
 
+  Future<void> _showCityPicker(
+    BuildContext context,
+    WidgetRef ref,
+  ) async {
+    final l10n = context.l10n;
+    final languageCode = l10n.localeName.split('_').first;
+
+    final selectedCity = await showModalBottomSheet<OfflineCityEntry>(
+      context: context,
+      useSafeArea: true,
+      isScrollControlled: true,
+      builder: (sheetContext) => CityPickerSheet(
+        onSelect: (city) {
+          return ref.read(locationNotifierProvider.notifier).setNamedLocation(
+                latitude: city.latitude,
+                longitude: city.longitude,
+                cityName: city.localizedName(languageCode),
+                administrativeArea: city.administrativeArea,
+                countryName: city.localizedCountry(languageCode),
+              );
+        },
+      ),
+    );
+
+    if (selectedCity == null || !context.mounted) {
+      return;
+    }
+
+    final displayName = PresentationLocalizer.formatLocation(
+      context: context,
+      cityName: selectedCity.localizedName(languageCode),
+      subAdminArea: selectedCity.administrativeArea,
+      countryName: selectedCity.localizedCountry(languageCode),
+      lat: selectedCity.latitude,
+      lon: selectedCity.longitude,
+    );
+
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Text(l10n.locationSavedCityFeedback(displayName)),
+        ),
+      );
+  }
+
   @override
   Widget build(
     BuildContext context,
@@ -462,6 +511,37 @@ class _LocationSection extends ConsumerWidget {
                         '${location.longitude.toStringAsFixed(4)}'
                     : '-',
               ),
+              if (kIsWeb) ...[
+                const SizedBox(height: AppSpacing.md),
+                Container(
+                  padding: const EdgeInsets.all(AppSpacing.sm),
+                  decoration: BoxDecoration(
+                    color: colorScheme.surfaceContainerHighest
+                        .withValues(alpha: 0.6),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Icon(
+                        Icons.info_outline,
+                        size: 18,
+                        color: colorScheme.primary,
+                      ),
+                      const SizedBox(width: AppSpacing.sm),
+                      Expanded(
+                        child: Text(
+                          l10n.locationWebBrowserNote,
+                          style: textTheme.bodySmall?.copyWith(
+                            color: colorScheme.onSurfaceVariant,
+                            height: 1.4,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
               if (locationState.failure != null) ...[
                 const SizedBox(
                   height: AppSpacing.md,
@@ -496,6 +576,24 @@ class _LocationSection extends ConsumerWidget {
                   onPressed: () => _refreshLocation(
                     ref,
                   ),
+                ),
+              ),
+              const SizedBox(
+                height: AppSpacing.sm,
+              ),
+              SizedBox(
+                width: double.infinity,
+                child: PrimaryButton(
+                  key: const ValueKey('settingsCityPickerButton'),
+                  text: l10n.cityPickerButton,
+                  icon: Icons.location_city_outlined,
+                  isOutlined: true,
+                  onPressed: isLoading
+                      ? null
+                      : () => _showCityPicker(
+                            context,
+                            ref,
+                          ),
                 ),
               ),
               const SizedBox(

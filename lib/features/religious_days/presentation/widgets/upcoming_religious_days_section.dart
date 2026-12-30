@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../core/extensions/context_extensions.dart';
+import '../../../../core/routing/app_routes.dart';
 import '../../../../shared/design_system/tokens/app_border_radius.dart';
 import '../../../../shared/design_system/tokens/app_spacing.dart';
 import '../../application/providers/religious_days_provider.dart';
@@ -24,9 +26,25 @@ class UpcomingReligiousDaysSection extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          l10n.homeUpcomingReligiousDaysTitle,
-          style: textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Expanded(
+              child: Text(
+                l10n.homeUpcomingReligiousDaysTitle,
+                style:
+                    textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
+              ),
+            ),
+            const SizedBox(width: AppSpacing.xs),
+            TextButton(
+              key: const ValueKey('homeViewFullReligiousCalendarButton'),
+              onPressed: () {
+                GoRouter.maybeOf(context)?.push(AppRoutes.religiousDays);
+              },
+              child: Text(l10n.religiousDaysViewFullCalendar),
+            ),
+          ],
         ),
         summaryAsync.when(
           data: (summary) {

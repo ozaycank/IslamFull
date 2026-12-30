@@ -38,6 +38,7 @@ import '../../features/qurban/presentation/screens/qurban_guide_screen.dart';
 import '../../features/qurban/presentation/screens/qurban_hub_screen.dart';
 import '../../features/ramadan/presentation/screens/ramadan_guide_screen.dart';
 import '../../features/ramadan/presentation/screens/ramadan_hub_screen.dart';
+import '../../features/religious_days/presentation/screens/religious_days_calendar_screen.dart';
 import '../../features/settings/presentation/screens/settings_screen.dart';
 import '../../features/shell/presentation/screens/app_shell_screen.dart';
 import '../../features/splash/presentation/splash_screen.dart';
@@ -242,6 +243,11 @@ class AppRouter {
             state,
           ) =>
               const InfoCenterScreen(),
+        ),
+        GoRoute(
+          parentNavigatorKey: _rootNavigatorKey,
+          path: AppRoutes.religiousDays,
+          builder: (context, state) => const ReligiousDaysCalendarScreen(),
         ),
         GoRoute(
           parentNavigatorKey: _rootNavigatorKey,
