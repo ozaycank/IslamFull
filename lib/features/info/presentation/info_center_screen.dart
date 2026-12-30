@@ -1,19 +1,41 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/constants/app_assets.dart';
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/routing/app_routes.dart';
+import '../../../../shared/design_system/tokens/app_border_radius.dart';
 import '../../../../shared/design_system/tokens/app_spacing.dart';
 import '../../../../shared/widgets/app_card.dart';
 
 class InfoCenterScreen extends StatelessWidget {
   const InfoCenterScreen({super.key});
 
+  Widget _leadingBadge(ColorScheme colorScheme, IconData icon) {
+    return ExcludeSemantics(
+      child: Container(
+        width: 36,
+        height: 36,
+        decoration: BoxDecoration(
+          color: colorScheme.primaryContainer.withValues(alpha: 0.45),
+          borderRadius: BorderRadius.circular(10),
+        ),
+        alignment: Alignment.center,
+        child: Icon(
+          icon,
+          size: 20,
+          color: colorScheme.primary,
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final colorScheme = context.colorScheme;
     final textTheme = context.textTheme;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Scaffold(
       appBar: AppBar(
@@ -27,31 +49,65 @@ class InfoCenterScreen extends StatelessWidget {
         ),
         children: [
           AppCard(
+            padding: EdgeInsets.zero,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Icon(
-                  Icons.menu_book_outlined,
-                  color: colorScheme.primary,
-                  size: 30,
-                ),
-                const SizedBox(
-                  height: AppSpacing.sm,
-                ),
-                Text(
-                  l10n.infoCenterWelcomeTitle,
-                  style: textTheme.titleLarge?.copyWith(
-                    fontWeight: FontWeight.w700,
+                ClipRRect(
+                  borderRadius: const BorderRadius.vertical(
+                    top: Radius.circular(AppBorderRadius.lg),
+                  ),
+                  child: SizedBox(
+                    height: 140,
+                    width: double.infinity,
+                    child: Stack(
+                      fit: StackFit.expand,
+                      children: [
+                        Image.asset(
+                          AppAssets.infoCenterHero,
+                          fit: BoxFit.cover,
+                          excludeFromSemantics: true,
+                          errorBuilder: (_, __, ___) => Container(
+                            color: colorScheme.primaryContainer
+                                .withValues(alpha: 0.55),
+                            alignment: Alignment.center,
+                            child: Icon(
+                              Icons.menu_book_outlined,
+                              color: colorScheme.primary,
+                              size: 40,
+                            ),
+                          ),
+                        ),
+                        if (isDark)
+                          ColoredBox(
+                            color: colorScheme.surface.withValues(alpha: 0.25),
+                          ),
+                      ],
+                    ),
                   ),
                 ),
-                const SizedBox(
-                  height: AppSpacing.xs,
-                ),
-                Text(
-                  l10n.infoCenterWelcomeDesc,
-                  style: textTheme.bodyMedium?.copyWith(
-                    color: colorScheme.onSurfaceVariant,
-                    height: 1.4,
+                Padding(
+                  padding: const EdgeInsets.all(AppSpacing.lg),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        l10n.infoCenterWelcomeTitle,
+                        style: textTheme.titleLarge?.copyWith(
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      const SizedBox(
+                        height: AppSpacing.xs,
+                      ),
+                      Text(
+                        l10n.infoCenterWelcomeDesc,
+                        style: textTheme.bodyMedium?.copyWith(
+                          color: colorScheme.onSurfaceVariant,
+                          height: 1.4,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ],
@@ -74,10 +130,7 @@ class InfoCenterScreen extends StatelessWidget {
             child: Column(
               children: [
                 ListTile(
-                  leading: Icon(
-                    Icons.explore_outlined,
-                    color: colorScheme.primary,
-                  ),
+                  leading: _leadingBadge(colorScheme, Icons.explore_outlined),
                   title: Text(
                     l10n.newMuslimJourneyTitle,
                   ),
@@ -93,10 +146,8 @@ class InfoCenterScreen extends StatelessWidget {
                 ),
                 const Divider(height: 1),
                 ListTile(
-                  leading: Icon(
-                    Icons.auto_stories_outlined,
-                    color: colorScheme.primary,
-                  ),
+                  leading:
+                      _leadingBadge(colorScheme, Icons.auto_stories_outlined),
                   title: Text(
                     l10n.islamFoundationsTitle,
                   ),
@@ -113,10 +164,7 @@ class InfoCenterScreen extends StatelessWidget {
                 const Divider(height: 1),
                 ListTile(
                   key: const ValueKey('infoCenterElifbaTile'),
-                  leading: Icon(
-                    Icons.school_outlined,
-                    color: colorScheme.primary,
-                  ),
+                  leading: _leadingBadge(colorScheme, Icons.school_outlined),
                   title: Text(
                     l10n.elifbaTitle,
                   ),
@@ -150,10 +198,8 @@ class InfoCenterScreen extends StatelessWidget {
             child: Column(
               children: [
                 ListTile(
-                  leading: Icon(
-                    Icons.calendar_month_outlined,
-                    color: colorScheme.primary,
-                  ),
+                  leading:
+                      _leadingBadge(colorScheme, Icons.calendar_month_outlined),
                   title: Text(
                     l10n.ramadanGuideTitle,
                   ),
@@ -169,9 +215,9 @@ class InfoCenterScreen extends StatelessWidget {
                 ),
                 const Divider(height: 1),
                 ListTile(
-                  leading: Icon(
+                  leading: _leadingBadge(
+                    colorScheme,
                     Icons.volunteer_activism_outlined,
-                    color: colorScheme.primary,
                   ),
                   title: Text(
                     l10n.qurbanGuideTitle,
@@ -188,10 +234,8 @@ class InfoCenterScreen extends StatelessWidget {
                 ),
                 const Divider(height: 1),
                 ListTile(
-                  leading: Icon(
-                    Icons.celebration_outlined,
-                    color: colorScheme.primary,
-                  ),
+                  leading:
+                      _leadingBadge(colorScheme, Icons.celebration_outlined),
                   title: Text(
                     l10n.qurbanEidGuideTitle,
                   ),
@@ -207,10 +251,7 @@ class InfoCenterScreen extends StatelessWidget {
                 ),
                 const Divider(height: 1),
                 ListTile(
-                  leading: Icon(
-                    Icons.mosque_outlined,
-                    color: colorScheme.primary,
-                  ),
+                  leading: _leadingBadge(colorScheme, Icons.mosque_outlined),
                   title: Text(
                     l10n.hajjFundamentalsTitle,
                   ),
@@ -226,10 +267,7 @@ class InfoCenterScreen extends StatelessWidget {
                 ),
                 const Divider(height: 1),
                 ListTile(
-                  leading: Icon(
-                    Icons.flag_outlined,
-                    color: colorScheme.primary,
-                  ),
+                  leading: _leadingBadge(colorScheme, Icons.flag_outlined),
                   title: Text(
                     l10n.ihramRulesTitle,
                   ),
@@ -245,10 +283,8 @@ class InfoCenterScreen extends StatelessWidget {
                 ),
                 const Divider(height: 1),
                 ListTile(
-                  leading: Icon(
-                    Icons.compare_arrows_outlined,
-                    color: colorScheme.primary,
-                  ),
+                  leading:
+                      _leadingBadge(colorScheme, Icons.compare_arrows_outlined),
                   title: Text(
                     l10n.hajjTypesTitle,
                   ),
@@ -264,10 +300,8 @@ class InfoCenterScreen extends StatelessWidget {
                 ),
                 const Divider(height: 1),
                 ListTile(
-                  leading: Icon(
-                    Icons.calendar_month_outlined,
-                    color: colorScheme.primary,
-                  ),
+                  leading:
+                      _leadingBadge(colorScheme, Icons.calendar_month_outlined),
                   title: Text(
                     l10n.hajjDaysTitle,
                   ),
@@ -283,9 +317,9 @@ class InfoCenterScreen extends StatelessWidget {
                 ),
                 const Divider(height: 1),
                 ListTile(
-                  leading: Icon(
+                  leading: _leadingBadge(
+                    colorScheme,
                     Icons.directions_walk_outlined,
-                    color: colorScheme.primary,
                   ),
                   title: Text(
                     l10n.umrahGuideTitle,
@@ -302,10 +336,7 @@ class InfoCenterScreen extends StatelessWidget {
                 ),
                 const Divider(height: 1),
                 ListTile(
-                  leading: Icon(
-                    Icons.help_outline,
-                    color: colorScheme.primary,
-                  ),
+                  leading: _leadingBadge(colorScheme, Icons.help_outline),
                   title: Text(
                     l10n.hajjSpecialCasesTitle,
                   ),
@@ -321,10 +352,7 @@ class InfoCenterScreen extends StatelessWidget {
                 ),
                 const Divider(height: 1),
                 ListTile(
-                  leading: Icon(
-                    Icons.mosque_outlined,
-                    color: colorScheme.primary,
-                  ),
+                  leading: _leadingBadge(colorScheme, Icons.mosque_outlined),
                   title: Text(
                     l10n.prayerGuideTitle,
                   ),
@@ -340,10 +368,8 @@ class InfoCenterScreen extends StatelessWidget {
                 ),
                 const Divider(height: 1),
                 ListTile(
-                  leading: Icon(
-                    Icons.clean_hands_outlined,
-                    color: colorScheme.primary,
-                  ),
+                  leading:
+                      _leadingBadge(colorScheme, Icons.clean_hands_outlined),
                   title: Text(
                     l10n.wuduGuideTitle,
                   ),
@@ -359,10 +385,7 @@ class InfoCenterScreen extends StatelessWidget {
                 ),
                 const Divider(height: 1),
                 ListTile(
-                  leading: Icon(
-                    Icons.shower_outlined,
-                    color: colorScheme.primary,
-                  ),
+                  leading: _leadingBadge(colorScheme, Icons.shower_outlined),
                   title: Text(
                     l10n.ghuslGuideTitle,
                   ),
@@ -378,9 +401,9 @@ class InfoCenterScreen extends StatelessWidget {
                 ),
                 const Divider(height: 1),
                 ListTile(
-                  leading: Icon(
+                  leading: _leadingBadge(
+                    colorScheme,
                     Icons.volunteer_activism_outlined,
-                    color: colorScheme.primary,
                   ),
                   title: Text(
                     l10n.duasTitle,
@@ -398,10 +421,8 @@ class InfoCenterScreen extends StatelessWidget {
                 const Divider(height: 1),
                 ListTile(
                   key: const ValueKey('infoCenterReligiousDaysTile'),
-                  leading: Icon(
-                    Icons.event_note_outlined,
-                    color: colorScheme.primary,
-                  ),
+                  leading:
+                      _leadingBadge(colorScheme, Icons.event_note_outlined),
                   title: Text(
                     l10n.religiousDaysCalendarTitle,
                   ),

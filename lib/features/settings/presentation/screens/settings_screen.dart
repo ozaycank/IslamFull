@@ -1018,12 +1018,12 @@ class _ThemeSection extends ConsumerWidget {
                     title: l10n.themeTitle,
                     items: [
                       SelectionItem(
-                        ThemeMode.system.name,
-                        l10n.themeSystem,
-                      ),
-                      SelectionItem(
                         ThemeMode.light.name,
                         l10n.themeLight,
+                      ),
+                      SelectionItem(
+                        ThemeMode.system.name,
+                        l10n.themeSystem,
                       ),
                       SelectionItem(
                         ThemeMode.dark.name,
@@ -1033,9 +1033,9 @@ class _ThemeSection extends ConsumerWidget {
                     selectedId: themeMode.name,
                     onSelected: (id) async {
                       final selectedMode = switch (id) {
-                        'light' => ThemeMode.light,
+                        'system' => ThemeMode.system,
                         'dark' => ThemeMode.dark,
-                        _ => ThemeMode.system,
+                        _ => ThemeMode.light,
                       };
 
                       try {

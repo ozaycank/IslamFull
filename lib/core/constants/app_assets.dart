@@ -29,6 +29,14 @@ class AppAssets {
 // Empty States
   static const String emptyBookmark = '$_illustrationPath/empty_bookmark.png';
 
-// ElifBa
+  // ElifBa
   static const String elifbaHero = '$_illustrationPath/elifba_hero.png';
+
+  // Subtle decorative hero & header artwork
+  static const String prayerArchMotif =
+      '$_illustrationPath/prayer_arch_motif.jpg';
+  static const String infoCenterHero =
+      '$_illustrationPath/info_center_hero.jpg';
+  static const String religiousDaysBanner =
+      '$_illustrationPath/religious_days_banner.jpg';
 }

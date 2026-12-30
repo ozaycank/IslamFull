@@ -26,6 +26,7 @@ import '../../../qurban/application/qurban_season_provider.dart';
 import '../../../qurban/domain/qurban_season_state.dart';
 import '../widgets/home_onboarding_cards.dart';
 import '../../../../core/constants/app_assets.dart';
+import '../../../../shared/widgets/app_logo.dart';
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
@@ -37,11 +38,23 @@ class HomeScreen extends ConsumerWidget {
   ) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(
-          context.l10n.homeDailyOverview,
-          style: const TextStyle(
-            fontWeight: FontWeight.bold,
-          ),
+        title: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const ExcludeSemantics(
+              child: AppLogo(size: 28),
+            ),
+            const SizedBox(width: AppSpacing.sm),
+            Flexible(
+              child: Text(
+                context.l10n.appTitle,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ),
+          ],
         ),
         centerTitle: false,
         elevation: 0,
@@ -148,6 +161,16 @@ class _HomeHeader extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        Text(
+          l10n.homeDailyOverview,
+          style: textTheme.labelLarge?.copyWith(
+            color: colorScheme.primary,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+        const SizedBox(
+          height: AppSpacing.xs,
+        ),
         Row(
           children: [
             Icon(
@@ -246,136 +269,175 @@ class _NextPrayerHero extends ConsumerWidget {
         ? Duration.zero
         : liveState.timeRemaining;
 
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final isRtl = Directionality.of(context) == TextDirection.rtl;
+
     return Card(
       elevation: 0,
+      clipBehavior: Clip.antiAlias,
       color: colorScheme.primary,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(
           24,
         ),
       ),
-      child: Padding(
-        padding: const EdgeInsets.all(
-          AppSpacing.xl,
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              l10n.prayerNextPrayer,
-              style: textTheme.titleMedium?.copyWith(
-                color: colorScheme.onPrimary.withValues(
-                  alpha: 0.8,
+      child: Stack(
+        children: [
+          Positioned.fill(
+            child: ExcludeSemantics(
+              child: Opacity(
+                opacity: isDark ? 0.24 : 0.42,
+                child: Transform.flip(
+                  flipX: isRtl,
+                  child: Image.asset(
+                    AppAssets.prayerArchMotif,
+                    fit: BoxFit.cover,
+                    alignment: Alignment.centerRight,
+                    excludeFromSemantics: true,
+                    errorBuilder: (_, __, ___) => const SizedBox.shrink(),
+                  ),
                 ),
               ),
             ),
-            const SizedBox(
-              height: AppSpacing.sm,
-            ),
-            LayoutBuilder(
-              builder: (
-                context,
-                constraints,
-              ) {
-                final baseFontSize = textTheme.bodyMedium?.fontSize ?? 14;
-
-                final scaledFontSize = MediaQuery.textScalerOf(
-                  context,
-                ).scale(
-                  baseFontSize,
-                );
-
-                final shouldStack =
-                    constraints.maxWidth < 360 || scaledFontSize >= 20;
-
-                final prayerNameWidget = Text(
-                  _getLocalizedPrayerName(
-                    context,
-                    nextPrayer.name,
-                  ),
-                  style: textTheme.displaySmall?.copyWith(
-                    color: colorScheme.onPrimary,
-                    fontWeight: FontWeight.bold,
-                  ),
-                );
-
-                final timeWidget = Text(
-                  DateFormat.Hm().format(
-                    nextPrayer.time,
-                  ),
-                  style: textTheme.headlineMedium?.copyWith(
-                    color: colorScheme.onPrimary,
-                    fontWeight: FontWeight.bold,
-                  ),
-                );
-
-                if (shouldStack) {
-                  return Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      prayerNameWidget,
-                      const SizedBox(
-                        height: AppSpacing.sm,
-                      ),
-                      timeWidget,
-                    ],
-                  );
-                }
-
-                return Row(
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  children: [
-                    Expanded(
-                      child: prayerNameWidget,
-                    ),
-                    const SizedBox(
-                      width: AppSpacing.md,
-                    ),
-                    timeWidget,
-                  ],
-                );
-              },
-            ),
-            const SizedBox(
-              height: AppSpacing.lg,
-            ),
-            Container(
-              padding: const EdgeInsets.symmetric(
-                horizontal: AppSpacing.md,
-                vertical: AppSpacing.sm,
-              ),
+          ),
+          Positioned.fill(
+            child: DecoratedBox(
               decoration: BoxDecoration(
-                color: colorScheme.onPrimary.withValues(
-                  alpha: 0.2,
+                gradient: LinearGradient(
+                  begin: isRtl ? Alignment.centerRight : Alignment.centerLeft,
+                  end: isRtl ? Alignment.centerLeft : Alignment.centerRight,
+                  colors: [
+                    colorScheme.primary.withValues(alpha: 0.78),
+                    colorScheme.primary.withValues(alpha: 0.18),
+                  ],
                 ),
-                borderRadius: BorderRadius.circular(
-                  12,
-                ),
-              ),
-              child: Wrap(
-                crossAxisAlignment: WrapCrossAlignment.center,
-                spacing: AppSpacing.sm,
-                runSpacing: AppSpacing.xs,
-                children: [
-                  Icon(
-                    Icons.timer_outlined,
-                    color: colorScheme.onPrimary,
-                    size: 18,
-                  ),
-                  Text(
-                    l10n.homeRemaining(
-                      _formatDuration(remaining),
-                    ),
-                    style: textTheme.labelLarge?.copyWith(
-                      color: colorScheme.onPrimary,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                ],
               ),
             ),
-          ],
-        ),
+          ),
+          Padding(
+            padding: const EdgeInsets.all(
+              AppSpacing.xl,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  l10n.prayerNextPrayer,
+                  style: textTheme.titleMedium?.copyWith(
+                    color: colorScheme.onPrimary.withValues(
+                      alpha: 0.85,
+                    ),
+                  ),
+                ),
+                const SizedBox(
+                  height: AppSpacing.sm,
+                ),
+                LayoutBuilder(
+                  builder: (
+                    context,
+                    constraints,
+                  ) {
+                    final baseFontSize = textTheme.bodyMedium?.fontSize ?? 14;
+
+                    final scaledFontSize = MediaQuery.textScalerOf(
+                      context,
+                    ).scale(
+                      baseFontSize,
+                    );
+
+                    final shouldStack =
+                        constraints.maxWidth < 360 || scaledFontSize >= 20;
+
+                    final prayerNameWidget = Text(
+                      _getLocalizedPrayerName(
+                        context,
+                        nextPrayer.name,
+                      ),
+                      style: textTheme.displaySmall?.copyWith(
+                        color: colorScheme.onPrimary,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    );
+
+                    final timeWidget = Text(
+                      DateFormat.Hm().format(
+                        nextPrayer.time,
+                      ),
+                      style: textTheme.headlineMedium?.copyWith(
+                        color: colorScheme.onPrimary,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    );
+
+                    if (shouldStack) {
+                      return Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          prayerNameWidget,
+                          const SizedBox(
+                            height: AppSpacing.sm,
+                          ),
+                          timeWidget,
+                        ],
+                      );
+                    }
+
+                    return Row(
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children: [
+                        Expanded(
+                          child: prayerNameWidget,
+                        ),
+                        const SizedBox(
+                          width: AppSpacing.md,
+                        ),
+                        timeWidget,
+                      ],
+                    );
+                  },
+                ),
+                const SizedBox(
+                  height: AppSpacing.lg,
+                ),
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppSpacing.md,
+                    vertical: AppSpacing.sm,
+                  ),
+                  decoration: BoxDecoration(
+                    color: colorScheme.onPrimary.withValues(
+                      alpha: 0.2,
+                    ),
+                    borderRadius: BorderRadius.circular(
+                      12,
+                    ),
+                  ),
+                  child: Wrap(
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    spacing: AppSpacing.sm,
+                    runSpacing: AppSpacing.xs,
+                    children: [
+                      Icon(
+                        Icons.timer_outlined,
+                        color: colorScheme.onPrimary,
+                        size: 18,
+                      ),
+                      Text(
+                        l10n.homeRemaining(
+                          _formatDuration(remaining),
+                        ),
+                        style: textTheme.labelLarge?.copyWith(
+                          color: colorScheme.onPrimary,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -1341,25 +1403,56 @@ class _QuickActionCard extends StatelessWidget {
       child: Ink(
         padding: const EdgeInsets.symmetric(
           vertical: AppSpacing.lg,
+          horizontal: AppSpacing.xs,
         ),
         decoration: BoxDecoration(
-          color: colorScheme.surfaceContainerHighest,
+          color: colorScheme.surfaceContainerLow,
           borderRadius: BorderRadius.circular(16),
+          border: Border.all(
+            color: colorScheme.outlineVariant.withValues(alpha: 0.45),
+          ),
         ),
         child: Column(
           children: [
             imageAssetPath != null
-                ? Image.asset(
-                    imageAssetPath!,
-                    width: 28,
-                    height: 28,
-                    fit: BoxFit.contain,
-                    excludeFromSemantics: true,
+                ? ClipOval(
+                    child: Image.asset(
+                      imageAssetPath!,
+                      width: 44,
+                      height: 44,
+                      fit: BoxFit.cover,
+                      excludeFromSemantics: true,
+                      errorBuilder: (_, __, ___) => Container(
+                        width: 44,
+                        height: 44,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: colorScheme.primaryContainer
+                              .withValues(alpha: 0.55),
+                        ),
+                        alignment: Alignment.center,
+                        child: Icon(
+                          icon,
+                          size: 22,
+                          color: colorScheme.primary,
+                        ),
+                      ),
+                    ),
                   )
-                : Icon(
-                    icon,
-                    size: 28,
-                    color: colorScheme.onSurface,
+                : Container(
+                    width: 44,
+                    height: 44,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color:
+                          colorScheme.primaryContainer.withValues(alpha: 0.55),
+                    ),
+                    alignment: Alignment.center,
+                    child: Icon(
+                      icon,
+                      size: 22,
+                      color: colorScheme.primary,
+                    ),
                   ),
             const SizedBox(
               height: AppSpacing.sm,
@@ -1367,7 +1460,7 @@ class _QuickActionCard extends StatelessWidget {
             Text(
               label,
               textAlign: TextAlign.center,
-              style: textTheme.titleMedium?.copyWith(
+              style: textTheme.titleSmall?.copyWith(
                 fontWeight: FontWeight.bold,
               ),
             ),

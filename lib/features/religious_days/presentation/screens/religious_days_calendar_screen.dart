@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/constants/app_assets.dart';
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../shared/design_system/tokens/app_border_radius.dart';
 import '../../../../shared/design_system/tokens/app_spacing.dart';
@@ -36,6 +37,7 @@ class _ReligiousDaysCalendarScreenState
     final l10n = context.l10n;
     final colorScheme = context.colorScheme;
     final textTheme = context.textTheme;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     final calendarAsync = ref.watch(religiousDaysCalendarProvider);
     final referenceDate = ref.watch(religiousDaysReferenceDateProvider);
 
@@ -89,23 +91,46 @@ class _ReligiousDaysCalendarScreenState
                   padding: const EdgeInsets.all(AppSpacing.lg),
                   children: [
                     AppCard(
-                      child: Row(
+                      padding: EdgeInsets.zero,
+                      child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Container(
-                            width: 44,
-                            height: 44,
-                            decoration: BoxDecoration(
-                              color: colorScheme.primaryContainer,
-                              borderRadius: AppBorderRadius.medium,
+                          ClipRRect(
+                            borderRadius: const BorderRadius.vertical(
+                              top: Radius.circular(AppBorderRadius.lg),
                             ),
-                            child: Icon(
-                              Icons.calendar_month_outlined,
-                              color: colorScheme.onPrimaryContainer,
+                            child: SizedBox(
+                              height: 132,
+                              width: double.infinity,
+                              child: Stack(
+                                fit: StackFit.expand,
+                                children: [
+                                  Image.asset(
+                                    AppAssets.religiousDaysBanner,
+                                    fit: BoxFit.cover,
+                                    excludeFromSemantics: true,
+                                    errorBuilder: (_, __, ___) => Container(
+                                      color: colorScheme.primaryContainer
+                                          .withValues(alpha: 0.55),
+                                      alignment: Alignment.center,
+                                      child: Icon(
+                                        Icons.calendar_month_outlined,
+                                        color: colorScheme.onPrimaryContainer,
+                                        size: 36,
+                                      ),
+                                    ),
+                                  ),
+                                  if (isDark)
+                                    ColoredBox(
+                                      color: colorScheme.surface
+                                          .withValues(alpha: 0.25),
+                                    ),
+                                ],
+                              ),
                             ),
                           ),
-                          const SizedBox(width: AppSpacing.md),
-                          Expanded(
+                          Padding(
+                            padding: const EdgeInsets.all(AppSpacing.lg),
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [

@@ -21,7 +21,7 @@ class ThemeModeNotifier extends Notifier<ThemeMode> {
 
     Future.microtask(_loadThemeMode);
 
-    return ThemeMode.system;
+    return ThemeMode.light;
   }
 
   Future<void> setThemeMode(
@@ -60,7 +60,7 @@ class ThemeModeNotifier extends Notifier<ThemeMode> {
       );
     } catch (_) {
       if (!_disposed) {
-        state = ThemeMode.system;
+        state = ThemeMode.light;
       }
     }
   }
@@ -71,7 +71,8 @@ class ThemeModeNotifier extends Notifier<ThemeMode> {
     return switch (value) {
       'light' => ThemeMode.light,
       'dark' => ThemeMode.dark,
-      _ => ThemeMode.system,
+      'system' => ThemeMode.system,
+      _ => ThemeMode.light,
     };
   }
 }

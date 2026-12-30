@@ -5,6 +5,7 @@ import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/routing/app_routes.dart';
 import '../../../../shared/design_system/tokens/app_spacing.dart';
 import '../../../../shared/widgets/app_card.dart';
+import '../../../../shared/widgets/app_logo.dart';
 import '../../../../shared/widgets/section_header.dart';
 
 /// Central hub for application settings, personalization, tools,
@@ -17,6 +18,8 @@ class MenuScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final colorScheme = context.colorScheme;
+    final textTheme = context.textTheme;
 
     return Scaffold(
       appBar: AppBar(
@@ -177,6 +180,25 @@ class MenuScreen extends StatelessWidget {
                 const SizedBox(
                   height: AppSpacing.xxl,
                 ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    const ExcludeSemantics(
+                      child: AppLogo(size: 22),
+                    ),
+                    const SizedBox(width: AppSpacing.sm),
+                    Text(
+                      l10n.appTitle,
+                      style: textTheme.labelLarge?.copyWith(
+                        color: colorScheme.onSurfaceVariant,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(
+                  height: AppSpacing.lg,
+                ),
               ],
             ),
           ),
@@ -199,11 +221,23 @@ class _MenuTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = context.colorScheme;
+
     return ListTile(
       leading: ExcludeSemantics(
-        child: Icon(
-          icon,
-          color: context.colorScheme.primary,
+        child: Container(
+          width: 36,
+          height: 36,
+          decoration: BoxDecoration(
+            color: colorScheme.primaryContainer.withValues(alpha: 0.45),
+            borderRadius: BorderRadius.circular(10),
+          ),
+          alignment: Alignment.center,
+          child: Icon(
+            icon,
+            size: 20,
+            color: colorScheme.primary,
+          ),
         ),
       ),
       title: Text(

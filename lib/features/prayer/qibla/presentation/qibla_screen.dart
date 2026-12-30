@@ -357,21 +357,38 @@ class QiblaScreen extends ConsumerWidget {
                 ),
                 ExcludeSemantics(
                   child: Container(
-                    padding: const EdgeInsets.all(
-                      AppSpacing.xl,
-                    ),
+                    width: 204,
+                    height: 204,
+                    padding: const EdgeInsets.all(4),
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      color: colorScheme.primaryContainer.withValues(
-                        alpha: 0.5,
+                      color: colorScheme.surface,
+                      border: Border.all(
+                        color: colorScheme.primary.withValues(alpha: 0.16),
                       ),
+                      boxShadow: [
+                        BoxShadow(
+                          color: colorScheme.primary.withValues(alpha: 0.08),
+                          blurRadius: 18,
+                          offset: const Offset(0, 6),
+                        ),
+                      ],
                     ),
-                    child: Image.asset(
-                      AppAssets.kaaba,
-                      width: 224,
-                      height: 224,
-                      fit: BoxFit.contain,
-                      excludeFromSemantics: true,
+                    child: ClipOval(
+                      child: Image.asset(
+                        AppAssets.kaaba,
+                        width: 196,
+                        height: 196,
+                        fit: BoxFit.cover,
+                        excludeFromSemantics: true,
+                        errorBuilder: (_, __, ___) => Center(
+                          child: Icon(
+                            Icons.mosque_outlined,
+                            size: 64,
+                            color: colorScheme.primary,
+                          ),
+                        ),
+                      ),
                     ),
                   ),
                 ),
