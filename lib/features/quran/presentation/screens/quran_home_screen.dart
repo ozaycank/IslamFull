@@ -527,7 +527,7 @@ class _QuranHomeScreenState extends ConsumerState<QuranHomeScreen> {
       quranVerseSearchProvider((
         query: query,
         languageCode: languageCode,
-      )),
+      ),),
     );
 
     return searchAsync.when(

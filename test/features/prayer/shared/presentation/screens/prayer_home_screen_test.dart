@@ -51,11 +51,15 @@ void main() {
       prayerTimes: [
         PrayerTime(name: PrayerName.fajr, time: DateTime(2026, 9, 18, 5, 10)),
         PrayerTime(
-            name: PrayerName.sunrise, time: DateTime(2026, 9, 18, 6, 40)),
+          name: PrayerName.sunrise,
+          time: DateTime(2026, 9, 18, 6, 40),
+        ),
         PrayerTime(name: PrayerName.dhuhr, time: DateTime(2026, 9, 18, 13, 0)),
         PrayerTime(name: PrayerName.asr, time: DateTime(2026, 9, 18, 16, 20)),
         PrayerTime(
-            name: PrayerName.maghrib, time: DateTime(2026, 9, 18, 19, 15)),
+          name: PrayerName.maghrib,
+          time: DateTime(2026, 9, 18, 19, 15),
+        ),
         PrayerTime(name: PrayerName.isha, time: DateTime(2026, 9, 18, 20, 40)),
       ],
     );
@@ -94,7 +98,8 @@ void main() {
     );
   }
 
-  testWidgets('renders prayer schedule, live countdown, and guide shortcut cleanly across EN, TR, AR',
+  testWidgets(
+      'renders prayer schedule, live countdown, and guide shortcut cleanly across EN, TR, AR',
       (tester) async {
     final schedule = sampleSchedule();
     final live = PrayerLiveState(
